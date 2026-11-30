@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PD Guardian | AIoT Peritoneal Dialysis Platform</title>
+<style>
+:root{--bg:#f4f7f8;--panel:#fff;--ink:#172b3a;--muted:#71818d;--line:#e5ecef;--teal:#087f83;--teal2:#e6f4f2;--navy:#102b3a;--amber:#b7791f;--red:#c34e4e;--shadow:0 12px 34px rgba(22,52,67,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC",Arial,sans-serif}button{font:inherit;cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:var(--navy);color:#eaf2f4;padding:28px 18px;display:flex;flex-direction:column}.brand{display:flex;gap:12px;align-items:center;padding:0 10px 30px}.logo{width:42px;height:42px;border-radius:13px;background:#d9f0eb;color:#087f83;display:grid;place-items:center;font-size:22px;font-weight:800}.brand strong{font-size:17px;letter-spacing:.3px}.brand small{display:block;color:#9fb5bf;font-size:10px;letter-spacing:1.4px;margin-top:4px}.nav-label{color:#819ba6;font-size:10px;letter-spacing:1.7px;padding:16px 12px 9px}.nav button{border:0;background:transparent;color:#b9cbd1;width:100%;text-align:left;padding:12px;border-radius:10px;margin:2px 0;display:flex;gap:12px;align-items:center;font-size:13px}.nav button.active,.nav button:hover{background:#214454;color:#fff}.nav .ico{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid #31505e;padding:18px 10px 0;color:#9fb5bf;font-size:11px;line-height:1.7}.main{padding:30px 38px 50px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.eyebrow{color:var(--teal);font-size:11px;font-weight:700;letter-spacing:1.6px}.top h1{font-size:26px;margin:7px 0 5px;letter-spacing:-.6px}.sub{color:var(--muted);font-size:13px}.top-right{display:flex;align-items:center;gap:12px}.demo-pill{border:1px solid #cce6e1;background:#eff9f6;color:#16746f;padding:8px 12px;border-radius:30px;font-size:11px;font-weight:700}.avatar{width:38px;height:38px;border-radius:50%;background:#dce9ed;display:grid;place-items:center;color:#365766;font-weight:700}.hero{background:linear-gradient(115deg,#103847,#126a6c);color:#fff;border-radius:18px;padding:27px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff20;border-radius:50%;right:9%;top:-150px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}.hero-copy{position:relative;z-index:1}.hero .tag{font-size:10px;letter-spacing:1.5px;color:#a8d9d2;font-weight:700}.hero h2{font-size:22px;margin:10px 0 7px}.hero p{margin:0;color:#c6dadd;font-size:12px;max-width:570px;line-height:1.7}.hero-actions{display:flex;gap:9px;position:relative;z-index:1}.btn{border:0;border-radius:9px;padding:11px 15px;font-size:12px;font-weight:700}.btn-light{background:#fff;color:#125b61}.btn-outline{background:#ffffff12;color:#fff;border:1px solid #ffffff55}.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.section-head h3{font-size:15px;margin:0}.section-head span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:0 3px 12px #17394a05}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.metric-icon{width:30px;height:30px;background:#edf6f5;color:var(--teal);border-radius:9px;display:grid;place-items:center;font-size:15px}.metric-value{font-size:25px;font-weight:750;letter-spacing:-.7px;margin:13px 0 4px}.metric-unit{font-size:11px;color:var(--muted);font-weight:500}.metric-foot{font-size:10px;color:#82919a}.lower{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-top:14px}.chart-card{min-height:270px}.chart-head{display:flex;justify-content:space-between;align-items:center}.chart-head h3{font-size:14px;margin:0}.chart-head select{border:1px solid var(--line);border-radius:7px;padding:7px;color:#536873;background:#fff;font-size:11px}.chart{height:190px;margin-top:18px;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.chart-labels{display:flex;justify-content:space-between;color:#9aa8af;font-size:9px;margin-top:4px}.alert{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.alert:last-child{border:0}.alert-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;background:#d69a3b;flex:none}.alert strong{font-size:11px;display:block;margin-bottom:4px}.alert p{font-size:10px;color:var(--muted);margin:0;line-height:1.6}.alert-time{margin-left:auto;color:#9aa8af;font-size:9px;white-space:nowrap}.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.module{padding:18px;display:flex;gap:13px;align-items:flex-start}.module-icon{width:38px;height:38px;border-radius:11px;background:#edf6f5;color:var(--teal);display:grid;place-items:center;font-size:18px;flex:none}.module h4{font-size:12px;margin:2px 0 6px}.module p{font-size:10px;color:var(--muted);line-height:1.6;margin:0}.module a{display:inline-block;margin-top:10px;color:var(--teal);font-size:10px;font-weight:700;text-decoration:none}.footer{font-size:10px;color:#98a6ad;margin-top:28px;line-height:1.7}.page{display:none}.page.active{display:block}.sim-controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.sim-controls select,.sim-controls button{border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:white;color:var(--ink);font-size:12px}.sim-controls .primary{background:var(--teal);color:white;border-color:var(--teal)}.notice{padding:13px 15px;border-radius:10px;background:#fff7e8;border:1px solid #f1dfbd;color:#805b21;font-size:11px;line-height:1.7;margin-top:16px}.empty{padding:35px;text-align:center;color:var(--muted);font-size:13px}.hidden{display:none!important}
+.vital-card{padding:15px 16px;min-height:118px}.vital-card .metric-value{margin:8px 0 3px}.normal-range{font-size:10px;color:#9aa6ad;line-height:1.5}.status-tag{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:4px 7px;font-size:9px;font-weight:700;background:#edf6f1;color:#32805d}.status-tag.warn{background:#fff5e5;color:#a66a12}.status-tag.danger{background:#fff0ef;color:#bf4545}.reading-warn{color:#b7791f!important}.reading-danger{color:#c34e4e!important}.pd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}.pd-card{border:1px solid var(--line);background:#fff;border-radius:14px;padding:17px;position:relative;overflow:hidden}.pd-card .metric-value{margin:10px 0 5px}.fluid-visual{height:9px;border-radius:10px;background:#edf1f2;overflow:hidden;margin-top:12px}.fluid-fill{height:100%;border-radius:10px;transition:width .35s,background .35s}.appearance-icon{font-size:24px;margin-right:7px}
+.bag-row{display:flex;align-items:center;gap:13px;margin-top:12px;min-height:94px}
+.dialysis-bag{width:64px;height:82px;position:relative;border:2px solid #aebdc3;border-radius:8px 8px 11px 11px;background:linear-gradient(90deg,#ffffffaa,#ffffff22);overflow:hidden;flex:none;box-shadow:inset 0 0 0 3px #ffffff70}
+.dialysis-bag:before{content:"";position:absolute;top:-2px;left:18px;width:25px;height:7px;border:2px solid #aebdc3;border-bottom:0;border-radius:5px 5px 0 0;background:#fff;z-index:2}
+.dialysis-bag:after{content:"";position:absolute;bottom:-5px;left:26px;width:10px;height:8px;border:2px solid #aebdc3;border-top:0;border-radius:0 0 4px 4px;background:#fff;z-index:2}
+.bag-liquid{position:absolute;left:2px;right:2px;bottom:2px;height:90%;border-radius:2px 2px 7px 7px;background:rgba(95,196,178,.35);transition:background .5s,height .5s;overflow:hidden}
+.bag-liquid:before{content:"";position:absolute;left:-10%;top:0;width:120%;height:8px;background:#ffffff70;border-radius:50%;animation:liquid-wave 2.4s ease-in-out infinite alternate}
+.bag-liquid.cloudy:after{content:"";position:absolute;inset:8px 0 0;background-image:radial-gradient(#ffffff80 1px,transparent 2px);background-size:9px 11px;animation:particles 3s linear infinite}
+@keyframes liquid-wave{from{transform:translateX(-5px)}to{transform:translateX(5px)}}@keyframes particles{from{background-position:0 0}to{background-position:9px 22px}}
+.bag-caption{font-size:10px;color:var(--muted);line-height:1.6}.bag-caption strong{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}
+.uf-flow{display:flex;align-items:center;gap:8px;margin-top:12px;color:#328b79;font-size:11px}.uf-drop{font-size:20px;display:inline-block;animation:drop-flow 1.3s ease-in-out infinite}.uf-drop:nth-child(2){animation-delay:.25s}.uf-drop:nth-child(3){animation-delay:.5s}@keyframes drop-flow{0%,100%{transform:translateY(-3px);opacity:.45}50%{transform:translateY(5px);opacity:1}}
+.monitor-screen{background:#081820;border-radius:15px;padding:15px;color:#d7f5ef;overflow:hidden}.monitor-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:11px;color:#a9c7c7;margin-bottom:8px}.monitor-screen canvas{width:100%;height:190px;display:block}.monitor-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:10px;color:#a9c7c7;margin-top:7px}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.monitor-note{font-size:10px;color:#93a9aa;margin-top:7px}@media(max-width:700px){.pd-grid{grid-template-columns:1fr}.monitor-screen canvas{height:155px}}
+@media(max-width:1050px){.app{grid-template-columns:210px 1fr}.main{padding:25px 22px}.grid{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.app{display:block}.sidebar{padding:14px;position:static}.brand{padding:0 6px 12px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.side-bottom{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.main{padding:22px 15px}.top{align-items:flex-start}.top h1{font-size:22px}.top-right{gap:6px}.demo-pill{font-size:9px}.hero{padding:22px;display:block}.hero-actions{margin-top:17px}.grid{gap:9px}.card{padding:13px}.metric-value{font-size:21px}.lower{grid-template-columns:1fr}.modules{grid-template-columns:1fr}.section-head{margin-top:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">+</div><div><strong>PD Guardian</strong><small>AIoT CARE PLATFORM</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+    <button data-page="monitor"><span class="ico">◉</span>Patient Monitoring</button>
+    <button data-page="simulator"><span class="ico">⌁</span>Virtual Simulator</button>
+    <button data-page="ai"><span class="ico">✳</span>AI Analysis</button>
+    <button data-page="education"><span class="ico">▤</span>Patient Education</button>
+    <button data-page="history"><span class="ico">◷</span>History & Reports</button>
+  </nav>
+  <div class="side-bottom">SOFTWARE PROTOTYPE<br>All displayed patient values are synthetic.<br>Not for clinical decision-making.</div>
+</aside>
+<main class="main">
+  <div class="top">
+    <div><div class="eyebrow">PERITONEAL DIALYSIS · SMART CARE</div><h1 id="pageTitle">Overview</h1><div class="sub">智慧腹膜透析監測與情境模擬平台</div></div>
+    <div class="top-right"><span class="demo-pill">● SIMULATION MODE</span><div class="avatar">PD</div></div>
+  </div>
+
+  <section class="page active" id="overview">
+    <div class="hero">
+      <div class="hero-copy"><div class="tag">WELCOME TO PD GUARDIAN</div><h2>Understand your data. Recognize the changes.</h2><p>整合 IoT 監測、AI 異常偵測與患者衛教，協助理解腹膜透析過程中的數據變化與重要警訊。</p></div>
+      <div class="hero-actions"><button class="btn btn-light" onclick="showPage('simulator')">Open Simulator ↗</button><button class="btn btn-outline" onclick="showPage('monitor')">View Monitoring</button></div>
+    </div>
+    <div class="section-head"><h3>Patient Snapshot <span style="font-weight:400;color:#8b9aa2"> / 虛擬患者即時概況</span></h3><span id="lastUpdate">Last update —</span></div>
+    <div class="grid">
+      <div class="card"><div class="metric-top">Heart Rate <span class="metric-icon">♡</span></div><div class="metric-value" id="hr">76 <span class="metric-unit">bpm</span></div><div class="metric-foot">心率</div></div>
+      <div class="card"><div class="metric-top">SpO₂ <span class="metric-icon">◉</span></div><div class="metric-value" id="spo2">98 <span class="metric-unit">%</span></div><div class="metric-foot">血氧飽和度</div></div>
+      <div class="card"><div class="metric-top">Blood Pressure <span class="metric-icon">⌁</span></div><div class="metric-value" id="bp">120/78 <span class="metric-unit">mmHg</span></div><div class="metric-foot">血壓</div></div>
+      <div class="card"><div class="metric-top">Body Temperature <span class="metric-icon">♨</span></div><div class="metric-value" id="temp">36.6 <span class="metric-unit">°C</span></div><div class="metric-foot">體溫</div></div>
+      <div class="card"><div class="metric-top">Body Weight <span class="metric-icon">⚖</span></div><div class="metric-value" id="weight">70.0 <span class="metric-unit">kg</span></div><div class="metric-foot">體重</div></div>
+      <div class="card"><div class="metric-top">Effluent Turbidity <span class="metric-icon">◌</span></div><div class="metric-value" id="turbidity">8 <span class="metric-unit">index</span></div><div class="metric-foot">透析液混濁指數</div></div>
+      <div class="card"><div class="metric-top">Net Ultrafiltration <span class="metric-icon">⇵</span></div><div class="metric-value" id="uf">200 <span class="metric-unit">mL</span></div><div class="metric-foot">Drain − Fill</div></div>
+      <div class="card"><div class="metric-top">Effluent Appearance <span class="metric-icon">◍</span></div><div class="metric-value" id="effluent" style="font-size:21px">Clear</div><div class="metric-foot">影像分類示意標籤</div></div>
+    </div>
+    <div class="lower">
+      <div class="card chart-card"><div class="chart-head"><h3>Vital Sign Trend</h3><span style="font-size:10px;color:#8a9aa2">Simulated · Last 12 readings</span></div><div class="chart"><svg viewBox="0 0 600 190" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#168c89" stop-opacity=".2"/><stop offset="1" stop-color="#168c89" stop-opacity="0"/></linearGradient></defs><g stroke="#edf1f3" stroke-width="1"><path d="M0 25H600M0 70H600M0 115H600M0 160H600"/></g><path id="areaPath" d="" fill="url(#area)"/><path id="linePath" d="" fill="none" stroke="#168c89" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chart-labels"><span>Earlier</span><span>Recent</span></div></div>
+      <div class="card"><div class="chart-head"><h3>Recent System Alerts</h3><span style="font-size:10px;color:#8a9aa2">Demo log</span></div><div id="alerts"><div class="alert"><span class="alert-dot"></span><div><strong>System initialized</strong><p>Virtual patient simulation is ready.</p></div><span class="alert-time">Now</span></div><div class="alert"><span class="alert-dot" style="background:#39a18b"></span><div><strong>No active critical alerts</strong><p>Scenario-based alerts will appear here.</p></div><span class="alert-time">—</span></div></div></div>
+    </div>
+    <div class="section-head"><h3>Platform Modules</h3><span>Explore the prototype</span></div>
+    <div class="modules">
+      <div class="card module"><div class="module-icon">⌁</div><div><h4>Virtual Patient Simulator</h4><p>建立虛擬患者並切換不同透析情境。</p><a href="#" onclick="showPage('simulator');return false">Explore simulator →</a></div></div>
+      <div class="card module"><div class="module-icon">✳</div><div><h4>AI Analysis</h4><p>規劃影像辨識、趨勢分析與異常偵測。</p><a href="#" onclick="showPage('ai');return false">Explore AI →</a></div></div>
+      <div class="card module"><div class="module-icon">▤</div><div><h4>Patient Education</h4><p>將監測結果轉化為易理解的衛教資訊。</p><a href="#" onclick="showPage('education');return false">Explore education →</a></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="monitor">
+    <div class="hero"><div class="hero-copy"><div class="tag">PATIENT MONITORING</div><h2>Virtual Patient · SYNTHETIC_PD_001</h2><p>目前展示由瀏覽器即時產生的合成生命徵象與透析數據。尚未連接真實感測器或雲端平台。</p></div><div class="hero-actions"><button class="btn btn-light" onclick="showPage('simulator')">Configure simulation</button></div></div>
+    <div class="section-head"><h3>Monitoring Overview</h3><span>Live synthetic readings</span></div><div class="grid" id="monitorGrid"></div>
+    <div class="notice">重要提醒：透析液混濁可能是腹膜炎的重要警訊。若患者發現透析液混濁，應立即依透析中心指示聯絡醫療團隊，不可等待 AI 判讀。此頁面僅供原型展示。</div>
+  </section>
+
+  <section class="page" id="simulator">
+    <div class="hero"><div class="hero-copy"><div class="tag">VIRTUAL PATIENT LAB</div><h2>Explore different dialysis scenarios.</h2><p>選擇模擬情境，觀察生命徵象、透析液與超濾量如何隨時間變化。</p></div><div class="hero-actions"><span class="demo-pill">● BROWSER-BASED</span></div></div>
+    <div class="section-head"><h3>Simulation Controls</h3><span>All data are synthetic</span></div>
+    <div class="card">
+      <div class="sim-controls"><select id="scenario"><option value="normal">Normal · 正常透析</option><option value="cloudy">Cloudy Effluent · 透析液混濁</option><option value="uf">Reduced UF Trend · 超濾量下降</option><option value="fluid">Weight / BP Rise · 體重與血壓上升</option><option value="fever">Fever Alert · 體溫升高</option><option value="dropout">Sensor Dropout · 感測器中斷</option></select><select id="speed"><option value="1000">每 1 秒更新</option><option value="3000">每 3 秒更新</option><option value="5000" selected>每 5 秒更新</option><option value="10000">每 10 秒更新</option></select><button class="primary" id="startBtn" onclick="toggleSimulation()">▶ Start</button><button onclick="resetSimulation()">↺ Reset</button><button onclick="downloadCSV()">↓ Export CSV</button></div>
+      <div class="section-head" style="margin-top:8px"><h3>Bedside Patient Monitor <span style="font-weight:400;color:#8b9aa2"> / 模擬病患監視器</span></h3><span>1-second capable · Synthetic waveform</span></div>
+      <div class="monitor-screen"><div class="monitor-head"><span>● VIRTUAL PATIENT · SYNTHETIC_PD_001</span><span id="monitorClock">MONITOR STANDBY</span></div><canvas id="bedsideCanvas" width="1000" height="220" aria-label="模擬心電圖、血氧與呼吸波形"></canvas><div class="monitor-legend"><span><i class="legend-dot" style="background:#55e6a5"></i>ECG / HR</span><span><i class="legend-dot" style="background:#54c9ef"></i>SpO₂ waveform</span><span><i class="legend-dot" style="background:#f3c76b"></i>Respiratory trend (illustrative)</span></div><div class="monitor-note">波形為視覺化合成訊號，非真實 ECG、Pleth 或診斷級監測資料。</div></div>
+      <div class="section-head"><h3>Vital Signs</h3><span>灰字為參考範圍；依個人醫囑及臨床情境判讀</span></div>
+      <div class="grid" id="simVitalGrid">
+        <div class="card vital-card"><div class="metric-top">Heart Rate</div><div class="metric-value" id="s_hr">76 <span class="metric-unit">bpm</span></div><div class="normal-range">成人靜息參考：60–100 bpm</div><span class="status-tag" id="st_hr">● In range</span></div>
+        <div class="card vital-card"><div class="metric-top">SpO₂</div><div class="metric-value" id="s_spo2">98 <span class="metric-unit">%</span></div><div class="normal-range">一般參考：95–100%</div><span class="status-tag" id="st_spo2">● In range</span></div>
+        <div class="card vital-card"><div class="metric-top">Blood Pressure</div><div class="metric-value" id="s_bp">120/78 <span class="metric-unit">mmHg</span></div><div class="normal-range">成人常見參考：低於 120/80 mmHg</div><span class="status-tag" id="st_bp">● In range</span></div>
+        <div class="card vital-card"><div class="metric-top">Temperature</div><div class="metric-value" id="s_temp">36.6 <span class="metric-unit">°C</span></div><div class="normal-range">常見參考：約 36.1–37.2 °C</div><span class="status-tag" id="st_temp">● In range</span></div>
+        <div class="card vital-card"><div class="metric-top">Body Weight</div><div class="metric-value" id="s_weight">70.0 <span class="metric-unit">kg</span></div><div class="normal-range">應與個人乾體重／基準值比較</div><span class="status-tag" id="st_weight">● Baseline</span></div>
+      </div>
+      <div class="section-head"><h3>Peritoneal Dialysis Indicators</h3><span>Prototype visual thresholds · Not clinical cut-offs</span></div>
+      <div class="pd-grid">
+        <div class="pd-card" id="turbCard"><div class="metric-top">Effluent Turbidity Index <span id="turbIcon">💧</span></div><div class="metric-value" id="s_turb">8 <span class="metric-unit">/ 100</span></div><div class="normal-range">模擬指數，非標準化臨床檢驗值</div><div class="bag-row"><div class="dialysis-bag"><div class="bag-liquid" id="turbBagLiquid"></div></div><div class="bag-caption"><strong id="turbBagLabel">清澈透析液</strong><span>顏色隨混濁指數連續變化</span></div></div><div class="fluid-visual"><div class="fluid-fill" id="turbFill" style="width:8%;background:#45b7a4"></div></div><div style="margin-top:9px"><span class="status-tag" id="st_turb">● Low turbidity</span></div></div>
+        <div class="pd-card" id="effCard"><div class="metric-top">Effluent Appearance <span id="effIcon" class="appearance-icon">💧</span></div><div class="metric-value" id="s_effluent">Clear</div><div class="normal-range">外觀分類為模擬結果；混濁需立即聯絡 PD 團隊</div><div class="bag-row"><div class="dialysis-bag"><div class="bag-liquid" id="effBagLiquid"></div></div><div class="bag-caption"><strong id="effBagLabel">Clear appearance</strong><span>透析液外觀視覺示意</span></div></div><div style="margin-top:8px"><span class="status-tag" id="st_eff">● Clear appearance</span></div></div>
+        <div class="pd-card" id="ufCard"><div class="metric-top">Net Ultrafiltration <span id="ufIcon">↕</span></div><div class="metric-value" id="s_uf">200 <span class="metric-unit">mL</span></div><div class="normal-range">需依個人處方與平日趨勢判讀，無通用正常值</div><div class="uf-flow"><span class="uf-drop">💧</span><span class="uf-drop">💧</span><span class="uf-drop">💧</span><span id="ufFlowLabel">Positive net UF</span></div><div class="fluid-visual"><div class="fluid-fill" id="ufFill" style="width:50%;background:#45b7a4"></div></div><div style="margin-top:9px"><span class="status-tag" id="st_uf">● Positive UF</span></div></div>
+      </div>
+      <div class="notice" id="scenarioNote">正常情境：觀察日常數值波動與趨勢。</div>
+      <div class="notice" style="background:#f1f6fa;border-color:#dce8ef;color:#526b79">更新策略：本機畫面可每 1 秒更新；ThingSpeak 雲端上傳另行設定為至少每 15 秒一次（依帳戶方案及 API 限制），兩者不必同步。</div>
+    </div>
+    <div class="section-head"><h3>Simulation Log</h3><span id="recordCount">0 records</span></div>
+    <div class="card" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:11px;min-width:650px"><thead><tr style="color:#82929b;text-align:left"><th style="padding:10px">Time</th><th>HR</th><th>BP</th><th>Temp</th><th>Turbidity</th><th>Net UF</th><th>Scenario</th></tr></thead><tbody id="log"><tr><td colspan="7" class="empty">按下 Start 開始模擬</td></tr></tbody></table></div>
+  </section>
+
+  <section class="page" id="ai">
+    <div class="hero"><div class="hero-copy"><div class="tag">AI INTELLIGENCE</div><h2>From signals to understandable insights.</h2><p>規劃中的 AI 模組：透析液影像分類、生命徵象與超濾量異常偵測，以及經審核的患者衛教說明。</p></div></div>
+    <div class="section-head"><h3>AI Modules</h3><span>Development roadmap</span></div><div class="modules">
+      <div class="card module"><div class="module-icon">▧</div><div><h4>Effluent Image Classification</h4><p>CNN 分類 Clear / Cloudy / Other。影像結果不能單獨排除或確診腹膜炎。</p></div></div>
+      <div class="card module"><div class="module-icon">⌁</div><div><h4>Trend Anomaly Detection</h4><p>以 Isolation Forest 等方法探索趨勢異常，搭配獨立臨床安全規則。</p></div></div>
+      <div class="card module"><div class="module-icon">✳</div><div><h4>Patient-friendly Explanation</h4><p>根據經審核的規則與衛教內容，將異常資訊轉成容易理解的說明。</p></div></div>
+    </div><div class="notice">AI 分析尚未接入。本頁為功能規劃展示；任何模型均不得取代醫療團隊評估或延誤必要求助。</div>
+  </section>
+
+  <section class="page" id="education">
+    <div class="hero"><div class="hero-copy"><div class="tag">PATIENT EDUCATION</div><h2>Learn what to watch. Know when to ask for help.</h2><p>以患者能理解的方式呈現腹膜透析居家照護知識與異常應對。</p></div></div>
+    <div class="section-head"><h3>Learning Topics</h3><span>Educational content framework</span></div><div class="modules">
+      <div class="card module"><div class="module-icon">◉</div><div><h4>透析液外觀</h4><p>認識清澈與混濁透析液。混濁時立即依透析中心指示聯絡醫療團隊。</p></div></div>
+      <div class="card module"><div class="module-icon">⚖</div><div><h4>體重與超濾量</h4><p>了解每日紀錄與連續趨勢的重要性，不自行調整處方。</p></div></div>
+      <div class="card module"><div class="module-icon">♡</div><div><h4>生命徵象</h4><p>認識血壓、體溫與其他身體訊號，並依照照護團隊建議回報。</p></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="history">
+    <div class="hero"><div class="hero-copy"><div class="tag">HISTORY & REPORTS</div><h2>Simulation records and event history.</h2><p>集中檢視模擬資料、情境紀錄與後續雲端資料整合結果。</p></div><div class="hero-actions"><button class="btn btn-light" onclick="showPage('simulator')">Open Simulator</button></div></div>
+    <div class="section-head"><h3>Local Session Records</h3><span>Current browser session</span></div><div class="card"><div id="historySummary" class="empty">目前尚無模擬紀錄。請至 Virtual Simulator 開始產生資料。</div></div>
+  </section>
+  <div class="footer">PD GUARDIAN · AIoT PERITONEAL DIALYSIS MONITORING & SIMULATION PLATFORM<br>Prototype only · Synthetic data · Not a medical device · Not intended for diagnosis or treatment decisions.</div>
+</main>
+</div>
+<script>
+const state={running:false,timer:null,records:[],n:0,base:{hr:76,spo2:98,sys:120,dia:78,temp:36.6,weight:70,turb:8,uf:200}};
+let current={...state.base};
+function rand(a){return (Math.random()*2-1)*a}
+function scenarioData(){
+ const s=document.getElementById('scenario').value,p=Math.min(state.n/18,1),b={...state.base};
+ b.hr=Math.round(b.hr+rand(4));b.spo2=+(b.spo2+rand(.7)).toFixed(1);b.sys=Math.round(b.sys+rand(4));b.dia=Math.round(b.dia+rand(3));b.temp=+(b.temp+rand(.15)).toFixed(1);b.weight=+(b.weight+rand(.08)).toFixed(2);b.turb=+(b.turb+rand(2)).toFixed(1);b.uf=Math.round(b.uf+rand(35));
+ let note='正常情境：觀察日常數值波動與趨勢。';
+ if(s==='cloudy'){b.turb=+(70+Math.random()*20).toFixed(1);b.temp=+(37.2+Math.random()*.5).toFixed(1);note='重要警示：透析液混濁可能是腹膜炎的重要警訊。患者應立即依照透析中心指示聯絡醫療團隊，不可等待 AI 判讀。'}
+ if(s==='uf'){b.uf=Math.round(200-150*p+rand(15));note='超濾量下降情境：持續下降值得進一步評估，不能單憑此數據判定原因。'}
+ if(s==='fluid'){b.weight=+(70+1.8*p+rand(.08)).toFixed(2);b.sys=Math.round(120+15*p+rand(3));b.dia=Math.round(78+8*p+rand(2));note='體重與血壓上升情境：需結合症狀及臨床紀錄，由醫療團隊評估。'}
+ if(s==='fever'){b.temp=+(37.7+Math.random()*.7).toFixed(1);b.hr=Math.round(85+rand(7));note='體溫升高情境：發燒可能有多種原因，請依照醫療團隊指示尋求評估。'}
+ if(s==='dropout'){if(state.n%2===0)b.turb=null;else b.hr=null;note='感測器資料中斷情境：缺失值應明確標記，不可當作正常值。'}
+ current=b;document.getElementById('scenarioNote').textContent=note;
+ return {scenario:s,...b,time:new Date().toISOString()};
+}
+function val(id,v,unit=''){document.getElementById(id).innerHTML=(v===null?'—':v)+(unit?` <span class="metric-unit">${unit}</span>`:'')}
+function setStatus(id, level, text){const el=document.getElementById(id);el.className='status-tag'+(level==='danger'?' danger':level==='warn'?' warn':'');el.textContent=(level==='danger'?'▲ ':level==='warn'?'◆ ':'● ')+text;}
+function setReading(id, value, unit, level){const el=document.getElementById(id);el.innerHTML=(value===null?'—':value)+(unit?` <span class="metric-unit">${unit}</span>`:'');el.className='metric-value'+(level==='danger'?' reading-danger':level==='warn'?' reading-warn':'');}
+function updateUI(d){
+ val('hr',d.hr,'bpm');val('spo2',d.spo2,'%');val('bp',`${d.sys}/${d.dia}`,'mmHg');val('temp',d.temp,'°C');val('weight',d.weight,'kg');val('turbidity',d.turb,'index');val('uf',d.uf,'mL');document.getElementById('effluent').textContent=d.turb===null?'Unavailable':d.turb>50?'Cloudy':'Clear';
+ const hrL=d.hr===null?'warn':(d.hr<60||d.hr>100?'danger':'ok');setReading('s_hr',d.hr,'bpm',hrL);setStatus('st_hr',hrL,d.hr===null?'Data unavailable':hrL==='danger'?'Outside reference':'In range');
+ const oL=d.spo2===null?'warn':(d.spo2<95?'danger':'ok');setReading('s_spo2',d.spo2,'% ',oL);setStatus('st_spo2',oL,d.spo2===null?'Data unavailable':oL==='danger'?'Below reference':'In range');
+ const bL=(d.sys>=140||d.sys<90||d.dia>=90)?'danger':(d.sys>=120||d.dia>=80?'warn':'ok');setReading('s_bp',`${d.sys}/${d.dia}`,'mmHg',bL);setStatus('st_bp',bL,bL==='danger'?'Review BP':bL==='warn'?'Above optimal reference':'In range');
+ const tL=d.temp>=38?'danger':(d.temp>=37.3?'warn':'ok');setReading('s_temp',d.temp,'°C',tL);setStatus('st_temp',tL,tL==='danger'?'Fever-range value':tL==='warn'?'Elevated':'In range');
+ const wL=d.weight>=71?'warn':'ok';setReading('s_weight',d.weight,'kg',wL);setStatus('st_weight',wL,wL==='warn'?'Above demo baseline':'Baseline');
+ setReading('s_turb',d.turb,'/ 100',d.turb===null?'warn':d.turb>50?'danger':d.turb>25?'warn':'ok');
+ const turbPct=d.turb===null?0:Math.max(0,Math.min(100,d.turb));
+ const turbColor=d.turb===null?'#cbd3d7':mixColor('#b9e6dc','#b87962',turbPct/100);
+ const turbLiquid=document.getElementById('turbBagLiquid');turbLiquid.style.background=`linear-gradient(180deg,${turbColor}bb,${turbColor})`;turbLiquid.classList.toggle('cloudy',d.turb!==null&&d.turb>35);
+ document.getElementById('turbBagLabel').textContent=d.turb===null?'資料不可用':d.turb<25?'清澈透析液':d.turb<55?'略顯混濁':'明顯混濁';
+ document.getElementById('turbFill').style.width=turbPct+'%';document.getElementById('turbFill').style.background=turbColor;document.getElementById('turbIcon').textContent=d.turb===null?'⚪':d.turb>55?'⚠️':d.turb>25?'🌫️':'💧';setStatus('st_turb',d.turb===null?'warn':d.turb>50?'danger':d.turb>25?'warn':'ok',d.turb===null?'Unavailable':d.turb>50?'High turbidity':d.turb>25?'Increased turbidity':'Low turbidity');
+ const cloudy=d.turb!==null&&d.turb>50;const effColor=d.turb===null?'#cbd3d7':mixColor('#b9e6dc','#9b765f',turbPct/100);document.getElementById('effBagLiquid').style.background=`linear-gradient(180deg,${effColor}bb,${effColor})`;document.getElementById('effBagLiquid').classList.toggle('cloudy',d.turb!==null&&d.turb>35);document.getElementById('effBagLabel').textContent=d.turb===null?'資料不可用':cloudy?'Cloudy appearance':'Clear appearance';document.getElementById('s_effluent').textContent=d.turb===null?'Unavailable':cloudy?'Cloudy':'Clear';document.getElementById('effIcon').textContent=d.turb===null?'⚪':cloudy?'⚠️':'💧';setStatus('st_eff',d.turb===null?'warn':cloudy?'danger':'ok',d.turb===null?'Unavailable':cloudy?'Cloudy · Contact PD team':'Clear appearance');
+ const uL=d.uf<=0?'danger':d.uf<100?'warn':'ok';setReading('s_uf',d.uf,'mL',uL);document.getElementById('ufFill').style.width=Math.max(0,Math.min(100,(d.uf+100)/6))+'%';document.getElementById('ufFill').style.background=uL==='danger'?'#d9534f':uL==='warn'?'#d69a3b':'#45b7a4';document.getElementById('ufIcon').textContent=d.uf<=0?'⚠️':d.uf<100?'↘':'↕';document.getElementById('ufFlowLabel').textContent=d.uf<=0?'No positive net UF':d.uf<100?'Reduced net UF':'Positive net UF';document.getElementById('ufFlowLabel').style.color=uL==='danger'?'#c34e4e':uL==='warn'?'#b7791f':'#328b79';setStatus('st_uf',uL,uL==='danger'?'Non-positive UF':uL==='warn'?'Low demo value':'Positive UF');
+ document.getElementById('monitorClock').textContent=state.running?'● LIVE SIMULATION':'MONITOR STANDBY';
+ document.getElementById('lastUpdate').textContent='Last update '+new Date().toLocaleTimeString('zh-TW');drawChart();drawBedsideMonitor(d);
+}
+function mixColor(a,b,t){const pa=a.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16)),pb=b.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16));return '#'+pa.map((v,i)=>Math.round(v+(pb[i]-v)*Math.max(0,Math.min(1,t))).toString(16).padStart(2,'0')).join('')}
+function gaussian(x,mu,sigma){const z=(x-mu)/sigma;return Math.exp(-0.5*z*z)}
+function ecgBeat(phase){ // Stylized P-Q-R-S-T morphology, repeated once per cardiac cycle.
+ return 0.13*gaussian(phase,.18,.035)-0.16*gaussian(phase,.365,.012)+1.05*gaussian(phase,.40,.010)-0.27*gaussian(phase,.435,.014)+0.34*gaussian(phase,.69,.085);
+}
+function drawBedsideMonitor(d=current){const c=document.getElementById('bedsideCanvas');if(!c)return;const ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#081820';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#17343b';ctx.lineWidth=1;for(let x=0;x<=w;x+=25){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<=h;y+=22){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ const hr=d.hr??76,secondsShown=5.2,beatsPerSecond=hr/60;
+ const traces=[{y:48,color:'#55e6a5',amp:28,type:'ecg'},{y:112,color:'#54c9ef',amp:17,type:'pleth'},{y:176,color:'#f3c76b',amp:9,type:'resp'}];
+ traces.forEach(tr=>{ctx.beginPath();ctx.strokeStyle=tr.color;ctx.lineWidth=2;for(let x=0;x<w;x+=2){const seconds=(x/w)*secondsShown;const phase=(seconds*beatsPerSecond)%1;let v=0;if(tr.type==='ecg'){v=ecgBeat(phase)*tr.amp}else if(tr.type==='pleth'){const p=(seconds*beatsPerSecond+.12)%1;v=(.78*gaussian(p,.30,.10)+.18*gaussian(p,.48,.055))*tr.amp}else{v=Math.sin(seconds*2*Math.PI*.25)*tr.amp}const yy=tr.y-v;if(x===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy)}ctx.stroke()});
+ // P-Q-R-S-T labels on the first representative beat for educational orientation.
+ const labels=[['P',.18],['Q',.365],['R',.40],['S',.435],['T',.69]];ctx.font='10px Arial';ctx.fillStyle='#a8d9c5';labels.forEach(([label,phase])=>{const x=phase/beatsPerSecond/secondsShown*w;if(x>12&&x<w-125)ctx.fillText(label,x-3,12)});
+ ctx.fillStyle='#d7f5ef';ctx.font='bold 22px Arial';ctx.fillText(d.hr==null?'--':String(d.hr),w-105,42);ctx.font='11px Arial';ctx.fillStyle='#8fcdb3';ctx.fillText('HR',w-105,58);ctx.fillStyle='#54c9ef';ctx.font='bold 20px Arial';ctx.fillText(d.spo2==null?'--':String(d.spo2),w-105,108);ctx.font='11px Arial';ctx.fillText('SpO₂',w-105,123);ctx.fillStyle='#f3c76b';ctx.font='bold 18px Arial';ctx.fillText(`${d.sys??'--'}/${d.dia??'--'}`,w-105,174);ctx.font='11px Arial';ctx.fillText('NIBP*',w-105,190);
+}
+
+function drawChart(){let arr=state.records.slice(-12);if(arr.length<2)return;let vals=arr.map(x=>x.hr??0),min=Math.min(...vals)-5,max=Math.max(...vals)+5;let pts=vals.map((v,i)=>[i*600/(vals.length-1),160-(v-min)/(max-min||1)*125]);let d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');document.getElementById('linePath').setAttribute('d',d);document.getElementById('areaPath').setAttribute('d',d+' L600 180 L0 180 Z')}
+function tick(){let d=scenarioData();state.records.push(d);state.n++;updateUI(d);const row=document.createElement('tr');row.innerHTML=`<td style="padding:9px;border-top:1px solid #eef2f3">${new Date(d.time).toLocaleTimeString()}</td><td>${d.hr??'—'}</td><td>${d.sys}/${d.dia}</td><td>${d.temp}</td><td>${d.turb??'—'}</td><td>${d.uf}</td><td>${d.scenario}</td>`;const log=document.getElementById('log');if(state.records.length===1)log.innerHTML='';log.prepend(row);while(log.children.length>30)log.removeChild(log.lastChild);document.getElementById('recordCount').textContent=state.records.length+' records';document.getElementById('historySummary').textContent=`本次瀏覽器工作階段已產生 ${state.records.length} 筆合成資料。可至 Simulator 匯出 CSV。`}
+function toggleSimulation(){if(state.running){clearInterval(state.timer);state.running=false;document.getElementById('startBtn').textContent='▶ Resume'}else{tick();state.running=true;document.getElementById('startBtn').textContent='Ⅱ Pause';state.timer=setInterval(tick,+document.getElementById('speed').value)}}
+function resetSimulation(){clearInterval(state.timer);state.running=false;state.records=[];state.n=0;current={...state.base};document.getElementById('startBtn').textContent='▶ Start';document.getElementById('log').innerHTML='<tr><td colspan="7" class="empty">按下 Start 開始模擬</td></tr>';document.getElementById('recordCount').textContent='0 records';document.getElementById('historySummary').textContent='目前尚無模擬紀錄。請至 Virtual Simulator 開始產生資料。';updateUI({...state.base,sys:120,dia:78});}
+document.getElementById('speed').addEventListener('change',()=>{if(state.running){clearInterval(state.timer);state.timer=setInterval(tick,+document.getElementById('speed').value)}});
+function downloadCSV(){if(!state.records.length){alert('請先開始模擬，產生資料後再匯出。');return}const keys=['time','scenario','hr','spo2','sys','dia','temp','weight','turb','uf'];const lines=[keys.join(','),...state.records.map(r=>keys.map(k=>r[k]??'').join(','))];const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pd_guardian_simulation.csv';a.click();URL.revokeObjectURL(a.href)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const names={overview:'Overview',monitor:'Patient Monitoring',simulator:'Virtual Patient Simulator',ai:'AI Analysis',education:'Patient Education',history:'History & Reports'};document.getElementById('pageTitle').textContent=names[id];if(id==='monitor')renderMonitor()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function renderMonitor(){const vals=[['Heart Rate',current.hr,'bpm'],['SpO₂',current.spo2,'%'],['Blood Pressure',`${current.sys}/${current.dia}`,'mmHg'],['Temperature',current.temp,'°C'],['Body Weight',current.weight,'kg'],['Turbidity',current.turb,'index'],['Net UF',current.uf,'mL'],['Effluent',current.turb===null?'Unavailable':current.turb>50?'Cloudy':'Clear','']];document.getElementById('monitorGrid').innerHTML=vals.map(v=>`<div class="card"><div class="metric-top">${v[0]}</div><div class="metric-value">${v[1]??'—'} <span class="metric-unit">${v[2]}</span></div></div>`).join('')}
+updateUI({...state.base,sys:120,dia:78});
+</script>
+</body>
+</html>
