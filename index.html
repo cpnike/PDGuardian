@@ -271,17 +271,25 @@ body{font-size:14px}
 
 
   <section class="page" id="ai">
-    <div class="hero"><div class="hero-copy"><div class="tag">AI INTELLIGENCE</div><h2>From signals to understandable insights.</h2><p>規劃中的 AI 模組：透析液影像分類、生命徵象與超濾量異常偵測，以及經審核的患者衛教說明。</p></div></div>
-    <div class="sim-controls" style="margin-top:14px"><button class="primary" onclick="analyzeCurrentData()">✳ Analyze Current Data</button><span style="align-self:center;color:var(--muted);font-size:11px">以目前數據或最新模擬紀錄進行分析</span></div>
-    <div class="section-head"><h3>Rule-based Simulation Insight</h3><span>Live synthetic data</span></div>
-    <div class="card" style="padding:16px;margin-bottom:14px"><div id="ruleAiStatus" style="font-weight:800;color:#317d73;margin-bottom:8px">等待模擬數據</div><div id="ruleAiSummary" style="line-height:1.6">開始模擬後，這裡會依當前合成數值更新規則提示。</div><ul id="ruleAiFlags" style="margin:8px 0;padding-left:20px;line-height:1.65"></ul><div class="notice" style="margin-top:10px">此為可解釋的示範規則，不是機器學習模型、診斷或治療建議。透析液混濁若為真實情況，請立即聯絡 PD 照護團隊，勿等待 AI。</div></div>
-    <div class="section-head"><h3>AI Modules</h3><span>Integration status</span></div><div class="modules">
-      <div class="card module"><div class="module-icon">▧</div><div><h4>Effluent Image Classification</h4><p>影像分類模型介面已規劃；尚未訓練或驗證 CNN，也不會把影像結果當作腹膜炎診斷。</p></div></div>
-      <div class="card module"><div class="module-icon">⌁</div><div><h4>Trend Anomaly Detection</h4><p>目前提供透明規則提示與API分析端點。統計／ML模型需先收集標註資料並驗證後再接入。</p></div></div>
-      <div class="card module"><div class="module-icon">✳</div><div><h4>Patient-friendly Explanation</h4><p>以規則旗標與衛教提醒呈現，避免用模型分數取代照護團隊判斷。</p></div></div>
-    </div><div class="notice">API、SQLite session/device 管理、資料匯出與規則分析已整合至 ZIP 專案。雲端 Firebase 需要自行設定憑證；本版不連接真實醫療設備。</div>
+    <div class="hero"><div class="hero-copy"><div class="tag">AI INTELLIGENCE</div><h2>From signals to understandable insights.</h2><p>依據最新模擬數值提供規則式分析、趨勢摘要與照護提醒；本頁目前使用透明規則，尚非訓練完成的機器學習模型。</p></div></div>
+    <div class="sim-controls" style="margin-top:14px"><button class="primary" onclick="analyzeCurrentData()">✳ Analyze Current Data</button><button onclick="showPage('monitor')">↗ Live Monitoring</button><span style="align-self:center;color:var(--muted);font-size:11px">可先啟動 Simulation，再執行分析</span></div>
+    <div class="section-head"><h3>Latest Vital Snapshot</h3><span id="aiSnapshotTime">Waiting for data</span></div>
+    <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr))" id="aiSnapshotCards">
+      <div class="card"><div class="metric-top">Heart Rate</div><div class="metric-value" id="aiHR">— <span class="metric-unit">bpm</span></div><div class="metric-foot" id="aiHRStatus">No data</div></div>
+      <div class="card"><div class="metric-top">Blood Pressure</div><div class="metric-value" id="aiBP">— <span class="metric-unit">mmHg</span></div><div class="metric-foot" id="aiBPStatus">No data</div></div>
+      <div class="card"><div class="metric-top">Temperature</div><div class="metric-value" id="aiTemp">— <span class="metric-unit">°C</span></div><div class="metric-foot" id="aiTempStatus">No data</div></div>
+      <div class="card"><div class="metric-top">SpO₂</div><div class="metric-value" id="aiSpO2">— <span class="metric-unit">%</span></div><div class="metric-foot" id="aiSpO2Status">No data</div></div>
+    </div>
+    <div class="section-head"><h3>Rule-based Simulation Insight</h3><span>Explainable rule flags</span></div>
+    <div class="card" style="padding:16px;margin-bottom:14px"><div id="ruleAiStatus" style="font-weight:800;color:#317d73;margin-bottom:8px">等待分析</div><div id="ruleAiSummary" style="line-height:1.7">請啟動模擬或按 Analyze Current Data，系統將分析最新數值並列出規則提示。</div><ul id="ruleAiFlags" style="margin:8px 0;padding-left:20px;line-height:1.75"></ul><div class="notice" style="margin-top:10px">此為示範規則，不是機器學習模型、診斷或治療建議。若為真實患者且透析液混濁，請立即聯絡 PD 照護團隊，不可等待 AI 判讀。</div></div>
+    <div class="section-head"><h3>Trend Comparison</h3><span id="aiTrendCount">0 records</span></div>
+    <div class="card" style="margin-bottom:14px"><div id="aiTrendSummary" style="line-height:1.7;color:var(--muted)">累積至少兩筆模擬資料後，分析按鈕會提供首末筆變化摘要。</div></div>
+    <div class="section-head"><h3>AI Modules</h3><span>Readiness</span></div><div class="modules">
+      <div class="card module"><div class="module-icon">▧</div><div><h4>Effluent Image Classification</h4><p><b>Not trained.</b> 影像分類介面規劃中；尚未訓練或驗證 CNN，不提供診斷。</p></div></div>
+      <div class="card module"><div class="module-icon">⌁</div><div><h4>Trend Anomaly Detection</h4><p><b>Rule engine active.</b> 目前執行可解釋規則提示；統計／ML 模型需標註資料與驗證。</p></div></div>
+      <div class="card module"><div class="module-icon">✳</div><div><h4>Patient-friendly Explanation</h4><p><b>Prototype active.</b> 根據旗標產生簡明提示，不能取代醫療團隊評估。</p></div></div>
+    </div><div class="notice">本機規則分析可在無網路下運作。API 與 Firebase 串接需依 README 設定服務與憑證；本版未連接真實醫療設備。</div>
   </section>
-
   <section class="page" id="education">
     <div class="hero"><div class="hero-copy"><div class="tag">PATIENT EDUCATION</div><h2>Learn what to watch. Know when to ask for help.</h2><p>以患者能理解的方式呈現腹膜透析居家照護知識與異常應對。</p></div></div>
     <div class="section-head"><h3>Learning Topics</h3><span>Educational content framework</span></div><div class="modules">
@@ -405,7 +413,7 @@ function updatePatientScene(d){
  setText('patientMonitorClock',state.running?'LIVE · '+new Date().toLocaleTimeString('en-US',{hour12:false}):'STANDBY');setText('patientMonitorState',state.running?'● LIVE SYNTHETIC DATA':'● SIMULATION PAUSED');
  if($('sceneTurbValue'))$('sceneTurbValue').style.fill=t===null?'#71818d':t>50?'#b84343':'#173b48';if($('sceneUfValue'))$('sceneUfValue').style.fill=d.uf<0?'#b84343':'#173b48';
 }
-function updateUI(d){current={...d};
+function updateUI(d){updateAIOverview(d);current={...d};
  const cloudy=d.turb!==null&&d.turb>50, t=d.turb===null?null:clamp(d.turb,0,100), tp=t===null?0:t/100;
  const ec=d.turb===null?'#cbd3d7':mixColor('#b9e6dc','#9b765f',tp), ufLevel=d.uf===null?50:clamp(25+Math.max(0,Number(d.uf)||0)*.25,10,85);
  setText('effluent',d.turb===null?'Unavailable':cloudy?'Cloudy':'Clear');
@@ -434,9 +442,10 @@ function updateUI(d){current={...d};
 }
 function drawChart(){const a=state.records.slice(-12);if(a.length<2)return;const v=a.map(x=>x.hr??0),mn=Math.min(...v)-5,mx=Math.max(...v)+5,p=v.map((x,i)=>[i*600/(v.length-1),160-(x-mn)/(mx-mn||1)*125]),d=p.map((x,i)=>(i?'L':'M')+x[0]+' '+x[1]).join(' ');$('linePath')?.setAttribute('d',d);$('areaPath')?.setAttribute('d',d+' L600 180 L0 180 Z')}
 function ruleAnalyzeLocal(d){const flags=[];if(d.hr!==null&&(d.hr<50||d.hr>120))flags.push('HR 超出模擬提示區間');if(d.spo2!==null&&d.spo2<92)flags.push('SpO₂ 低於 92% 模擬門檻');if(d.sys!==null&&d.dia!==null){if(d.sys>=180||d.dia>=120)flags.push('血壓達模擬危急範圍');else if(d.sys>=140||d.dia>=90)flags.push('血壓達模擬偏高範圍');else if(d.sys>=130||d.dia>=80)flags.push('血壓達模擬警示範圍');else if(d.sys<90||d.dia<60)flags.push('血壓偏低模擬提示')}if(d.temp!==null&&d.temp>=38)flags.push('體溫 ≥ 38°C 模擬提示');if(d.turb!==null&&d.turb>=55)flags.push('透析液混濁型態：真實情況請立即聯絡PD團隊');if(d.uf!==null&&d.uf<0)flags.push('合成淨超濾量為負值');else if(d.uf!==null&&d.uf<80)flags.push('合成淨超濾量偏低提示');const box=$('ruleAiFlags'),summary=$('ruleAiSummary'),status=$('ruleAiStatus');if(box){box.innerHTML='';flags.forEach(f=>{const li=document.createElement('li');li.textContent=f;box.appendChild(li)});}if(summary)summary.textContent=flags.length?`目前觸發 ${flags.length} 項規則提示。請搭配症狀、數據趨勢與量測品質解讀。`:'目前沒有觸發模擬規則；這不代表可確認病人狀況正常。';if(status)status.textContent=flags.length?'規則提示更新 · '+flags.length+' flag(s)':'未觸發規則 · 僅供模擬';}
+function updateAIOverview(d){if(!d)return;const put=(id,val)=>{const el=$(id);if(el)el.textContent=val};put('aiHR',d.hr==null?'—':`${d.hr} bpm`);put('aiBP',d.sys==null||d.dia==null?'—':`${d.sys}/${d.dia}`);put('aiTemp',d.temp==null?'—':`${Number(d.temp).toFixed(1)} °C`);put('aiSpO2',d.spo2==null?'—':`${d.spo2} %`);put('aiHRStatus',d.hr==null?'Unavailable':d.hr<50||d.hr>120?'Rule threshold crossed':'Available');put('aiBPStatus',d.sys==null||d.dia==null?'Unavailable':d.sys>=140||d.dia>=90?'Rule threshold crossed':d.sys<90||d.dia<60?'Low range flag':'Available');put('aiTempStatus',d.temp==null?'Unavailable':d.temp<35?'Low temperature flag':d.temp>=39?'High fever flag':d.temp>=38?'Fever flag':d.temp>=37.5?'Elevated flag':'Available');put('aiSpO2Status',d.spo2==null?'No signal':d.spo2<92?'Low SpO₂ flag':'Available');put('aiSnapshotTime',d.time?new Date(d.time).toLocaleTimeString('zh-TW'):'Latest simulation value');put('aiTrendCount',`${state.records.length} records`);const t=$('aiTrendSummary');if(t){if(state.records.length<2)t.textContent='累積至少兩筆模擬資料後，按 Analyze Current Data 可查看首末筆變化摘要。';else{const a=state.records[0],b=state.records[state.records.length-1],delta=(x,y)=>x==null||y==null?'—':`${Number(y)-Number(x)>0?'+':''}${Number(y)-Number(x)}`;t.textContent=`目前 ${state.records.length} 筆資料：HR ${delta(a.hr,b.hr)} bpm；SBP ${delta(a.sys,b.sys)} mmHg；DBP ${delta(a.dia,b.dia)} mmHg；體溫 ${delta(a.temp,b.temp)} °C。`;}}}
 function analyzeCurrentData(){
  const d=state.records.length?state.records[state.records.length-1]:current||{...state.base};
- ruleAnalyzeLocal(d);
+ updateAIOverview(d);ruleAnalyzeLocal(d);
  const status=$('ruleAiStatus'),summary=$('ruleAiSummary');
  if(status)status.textContent='分析完成 · '+new Date().toLocaleTimeString('zh-TW');
  const trend=state.records.length>=2?(()=>{const first=state.records[0],last=state.records[state.records.length-1];const delta=(a,b)=>a==null||b==null?'—':(Number(b)-Number(a)>0?'+':'')+(Number(b)-Number(a));return `趨勢摘要（${state.records.length} 筆）：HR ${delta(first.hr,last.hr)} bpm；SBP ${delta(first.sys,last.sys)} mmHg；DBP ${delta(first.dia,last.dia)} mmHg；體溫 ${delta(first.temp,last.temp)} °C。`;})():'目前資料筆數不足以建立趨勢比較，已針對最新數值執行規則分析。';
