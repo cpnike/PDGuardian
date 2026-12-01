@@ -1,96 +1,22 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pd-guardian.local/schema/patient-record-v1.1.json",
-  "title": "PD Guardian Patient Data Record",
+  "" : "PD Guardian normalized record schema reference v1.1 (prototype subset)",
   "type": "object",
-  "required": ["schema_version", "record_id", "patient_id", "session_id", "timestamp", "source", "vitals", "dialysis", "body", "sensors", "simulation", "data_quality"],
+  "required": ["schema_version", "record_id", "patient_id", "session_id", "timestamp", "vitals", "dialysis", "simulation", "ai", "alerts"],
   "properties": {
-    "schema_version": {"const": "1.1.0"},
-    "record_id": {"type": "string", "minLength": 1},
-    "patient_id": {"type": "string", "minLength": 1},
-    "session_id": {"type": "string", "minLength": 1},
+    "schema_version": {"type": "string", "const": "1.1"},
+    "record_id": {"type": "string"},
+    "patient_id": {"type": "string"},
+    "session_id": {"type": "string"},
     "timestamp": {"type": "string", "format": "date-time"},
     "elapsed_sec": {"type": "number", "minimum": 0},
-    "source": {"type": "string", "enum": ["virtual_simulator", "esp32", "manual", "cloud"]},
-    "vitals": {
-      "type": "object", "required": ["heart_rate_bpm", "systolic_bp_mmhg", "diastolic_bp_mmhg", "spo2_percent", "temperature_c"],
-      "properties": {
-        "heart_rate_bpm": {"type": ["number", "null"], "minimum": 0, "maximum": 300},
-        "systolic_bp_mmhg": {"type": ["number", "null"], "minimum": 0, "maximum": 350},
-        "diastolic_bp_mmhg": {"type": ["number", "null"], "minimum": 0, "maximum": 250},
-        "spo2_percent": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
-        "temperature_c": {"type": ["number", "null"], "minimum": 25, "maximum": 45}
-      }, "additionalProperties": false
-    },
-    "dialysis": {
-      "type": "object", "required": ["fill_volume_ml", "drain_volume_ml", "net_uf_ml", "effluent_status", "effluent_turbidity_index", "dialysis_phase"],
-      "properties": {
-        "fill_volume_ml": {"type": ["number", "null"], "minimum": 0},
-        "drain_volume_ml": {"type": ["number", "null"], "minimum": 0},
-        "net_uf_ml": {"type": ["number", "null"]},
-        "effluent_status": {"type": ["string", "null"], "enum": ["clear", "cloudy", "other", "unknown", null]},
-        "effluent_turbidity_index": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-        "dialysis_phase": {"type": "string", "enum": ["fill", "dwell", "drain", "idle", "unknown"]}
-      }, "additionalProperties": false
-    },
-    "body": {
-      "type": "object", "required": ["weight_kg", "height_cm", "bmi", "baseline_weight_kg", "weight_change_kg"],
-      "properties": {
-        "weight_kg": {"type": ["number", "null"], "minimum": 0},
-        "height_cm": {"type": ["number", "null"], "minimum": 0},
-        "bmi": {"type": ["number", "null"], "minimum": 0},
-        "baseline_weight_kg": {"type": ["number", "null"], "minimum": 0},
-        "weight_change_kg": {"type": ["number", "null"]}
-      }, "additionalProperties": false
-    },
-    "sensors": {
-      "type": "object", "additionalProperties": {"$ref": "#/$defs/sensor"},
-      "minProperties": 1
-    },
-    "simulation": {
-      "type": "object", "required": ["running", "update_interval_sec", "preset", "complications", "simulation_mode"],
-      "properties": {
-        "running": {"type": "boolean"},
-        "update_interval_sec": {"type": "number", "enum": [1, 3, 5, 10]},
-        "preset": {"type": ["string", "null"]},
-        "complications": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
-        "simulation_mode": {"type": "string", "enum": ["normal", "scenario", "manual"]}
-      }, "additionalProperties": false
-    },
-    "data_quality": {
-      "type": "object", "required": ["overall", "missing_fields", "warnings"],
-      "properties": {
-        "overall": {"type": "string", "enum": ["valid", "partial", "invalid"]},
-        "missing_fields": {"type": "array", "items": {"type": "string"}},
-        "warnings": {"type": "array", "items": {"type": "string"}}
-      }, "additionalProperties": false
-    },
-    "ai": {"type": ["object", "null"]},
-    "alerts": {"type": "array", "items": {"$ref": "#/$defs/alert"}}
-  },
-  "$defs": {
-    "sensor": {
-      "type": "object", "required": ["status", "last_update", "error_code", "quality"],
-      "properties": {
-        "status": {"type": "string", "enum": ["online", "degraded", "offline", "unknown"]},
-        "last_update": {"type": ["string", "null"], "format": "date-time"},
-        "error_code": {"type": ["string", "null"]},
-        "quality": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
-      }, "additionalProperties": false
-    },
-    "alert": {
-      "type": "object", "required": ["alert_id", "timestamp", "category", "severity", "title", "message", "source", "acknowledged"],
-      "properties": {
-        "alert_id": {"type": "string"},
-        "timestamp": {"type": "string", "format": "date-time"},
-        "category": {"type": "string"},
-        "severity": {"type": "string", "enum": ["info", "warning", "critical"]},
-        "title": {"type": "string"},
-        "message": {"type": "string"},
-        "source": {"type": "string", "enum": ["rule", "ai", "sensor", "system"]},
-        "acknowledged": {"type": "boolean"}
-      }, "additionalProperties": false
-    }
-  },
-  "additionalProperties": false
+    "source": {"type": "string"},
+    "vitals": {"type": "object", "properties": {"heart_rate_bpm": {"type": ["number", "null"]}, "blood_pressure_mmhg": {"type": "object", "properties": {"systolic": {"type": ["number", "null"]}, "diastolic": {"type": ["number", "null"]}}}, "spo2_pct": {"type": ["number", "null"]}, "temperature_c": {"type": ["number", "null"]}}},
+    "dialysis": {"type": "object", "properties": {"fill_volume_ml": {"type": ["number", "null"]}, "drain_volume_ml": {"type": ["number", "null"]}, "net_uf_ml": {"type": ["number", "null"]}, "effluent_status": {"type": ["string", "null"]}, "turbidity_pct": {"type": ["number", "null"]}}},
+    "body": {"type": "object", "properties": {"weight_kg": {"type": ["number", "null"]}}},
+    "sensors": {"type": "object"},
+    "simulation": {"type": "object"},
+    "ai": {"type": "object"},
+    "alerts": {"type": "array"}
+  }
 }

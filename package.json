@@ -1,0 +1,1 @@
+{"name":"pd-guardian-step1-complete","version":"1.0.0","type":"module","scripts":{"test":"node tests/smoke-test.mjs && python tests/test_analysis_rules.py"},"description":"PD Guardian simulator and local API prototype, Steps 1.1-1.10 consolidated"}
