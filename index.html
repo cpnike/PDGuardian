@@ -21,6 +21,43 @@
 .monitor-screen{background:#081820;border-radius:15px;padding:15px;color:#d7f5ef;overflow:hidden}.monitor-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:11px;color:#a9c7c7;margin-bottom:8px}.monitor-screen canvas{width:100%;height:190px;display:block}.monitor-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:10px;color:#a9c7c7;margin-top:7px}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.monitor-note{font-size:10px;color:#93a9aa;margin-top:7px}@media(max-width:700px){.pd-grid{grid-template-columns:1fr}.monitor-screen canvas{height:155px}}
 @media(max-width:1050px){.app{grid-template-columns:210px 1fr}.main{padding:25px 22px}.grid{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.app{display:block}.sidebar{padding:14px;position:static}.brand{padding:0 6px 12px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.side-bottom{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.main{padding:22px 15px}.top{align-items:flex-start}.top h1{font-size:22px}.top-right{gap:6px}.demo-pill{font-size:9px}.hero{padding:22px;display:block}.hero-actions{margin-top:17px}.grid{gap:9px}.card{padding:13px}.metric-value{font-size:21px}.lower{grid-template-columns:1fr}.modules{grid-template-columns:1fr}.section-head{margin-top:23px}}
+
+/* v4 virtual bedside patient scene */
+.patient-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:15px;align-items:stretch}
+.patient-scene-card,.patient-monitor-card,.profile-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px #17394a05;overflow:hidden}
+.scene-head,.device-head{padding:15px 17px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.scene-head h3,.device-head h3{font-size:13px;margin:0}.scene-head span,.device-head span{font-size:10px;color:var(--muted)}
+.patient-scene{position:relative;background:radial-gradient(ellipse at 53% 45%,#f7fbfb 0%,#f1f7f7 58%,#edf3f5 100%);min-height:420px;overflow:hidden}
+.patient-scene svg{width:100%;height:auto;min-height:390px;display:block}
+.patient-scene .scene-caption{position:absolute;left:14px;bottom:10px;font-size:9px;color:#81919a;background:#ffffffc9;padding:5px 8px;border-radius:6px}
+.patient-monitor-card{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+.patient-monitor-screen{background:#071a22;border-radius:13px;padding:12px;color:#d7f5ef;flex:1;min-height:230px}
+.patient-monitor-screen .monitor-head{font-size:10px}.patient-monitor-screen canvas{width:100%;height:118px;display:block}.patient-monitor-screen #patientBpCanvas{height:76px;margin-top:3px}.bp-trace-head{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#79c8d4;margin:5px 2px 0}.bp-trace-head strong{font-size:11px;color:#b6f0df}
+.monitor-readings{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.monitor-reading{background:#102b35;border:1px solid #24434b;border-radius:9px;padding:8px 9px;min-width:0}
+.monitor-reading span{display:block;color:#91aeb4;font-size:9px;margin-bottom:4px}.monitor-reading strong{font-size:18px;letter-spacing:-.4px;color:#f1fbf8}.monitor-reading small{font-size:9px;color:#9bb4b8;margin-left:3px}
+.monitor-reading.alert strong{color:#ff8d83}
+.patient-sensor-status{display:flex;flex-wrap:wrap;gap:7px}.sensor-chip{font-size:9px;border-radius:20px;padding:5px 8px;background:#edf6f3;color:#347963}.sensor-chip.warn{background:#fff3e5;color:#a66a12}.sensor-chip.danger{background:#fff0ef;color:#b84343}
+.profile-card{margin-top:14px;padding:15px 17px}.profile-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.profile-head h3{font-size:13px;margin:0}.profile-head span{font-size:10px;color:var(--muted)}
+.profile-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.profile-item{background:#f6f9fa;border-radius:9px;padding:10px 11px}.profile-item span{display:block;font-size:9px;color:#82919a;margin-bottom:5px}.profile-item strong{font-size:14px;color:#263f4b}
+.scene-callout{font-family:Inter,Arial,sans-serif;font-size:12px;fill:#294653}.scene-callout-value{font-size:15px;font-weight:750;fill:#173b48}.scene-callout-label{font-size:10px;fill:#6f858e}.scene-line{fill:none;stroke:#6e9696;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.scene-anchor{fill:#fff;stroke:#4c9690;stroke-width:2}.patient-svg-label{font:700 10px Inter,Arial,sans-serif;fill:#56727c;letter-spacing:.6px}
+@media(max-width:1050px){.patient-stage{grid-template-columns:1fr}.patient-scene{min-height:0}.patient-monitor-card{min-height:0}.profile-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.patient-scene svg{min-height:0}.patient-scene .scene-caption{position:static;display:inline-block;margin:0 10px 9px}.profile-grid{grid-template-columns:repeat(2,1fr)}.scene-callout{font-size:15px}.scene-callout-value{font-size:17px}.scene-callout-label{font-size:12px}}
+
+
+/* v5 unified monitoring refinements */
+#patientEcgCanvas{display:block;width:100%;height:170px}
+#patientBagLiquid,#patientBagWave{transition:all .75s ease}
+#turbBagLiquid,#effBagLiquid{transition:background .7s ease}
+.sim-controls{align-items:center}
+.sim-controls select{min-width:180px;max-width:100%}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:14px 16px}.brand{padding-bottom:12px}.nav{display:flex;flex-wrap:wrap;gap:4px}.nav button{width:auto;flex:1 1 auto}.side-bottom{display:none}.main{padding:22px 18px 38px}}
+@media(max-width:600px){.main{padding:18px 12px 30px}.top{align-items:flex-start;gap:10px}.top h1{font-size:22px}.patient-stage{grid-template-columns:1fr!important}.sim-controls select,.sim-controls button{flex:1 1 140px}.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+
+/* Multi-complication simulator: isolated additive UI extension */
+.multi-sim-config{display:flex;flex-direction:column;gap:14px}.preset-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.preset-row label{font-size:11px;font-weight:700;color:#536873}.preset-row select,.preset-row button{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink);font-size:11px}.preset-row select{flex:1;min-width:230px}.preset-row button{font-weight:700;color:var(--teal)}.complication-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.complication-heading span{font-size:10px;color:var(--muted)}.complication-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.comp-option{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);background:#f9fbfc;border-radius:9px;padding:10px;cursor:pointer;min-height:54px}.comp-option:has(input:checked){border-color:#68aaa3;background:#edf8f5;box-shadow:inset 0 0 0 1px #68aaa333}.comp-option input{accent-color:var(--teal);margin-top:3px}.comp-option b{display:block;font-size:10px;color:#24404d}.comp-option small{display:block;color:#7c8c95;font-size:9px;margin-top:3px}.multi-sim-config .sim-controls{margin:0}.multi-sim-config .sim-controls select{min-width:155px}
+@media(max-width:700px){.complication-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.complication-heading{align-items:flex-start;flex-direction:column}.preset-row select{min-width:100%}}
 </style>
 </head>
 <body>
@@ -29,9 +66,8 @@
   <div class="brand"><div class="logo">+</div><div><strong>PD Guardian</strong><small>AIoT CARE PLATFORM</small></div></div>
   <div class="nav-label">WORKSPACE</div>
   <nav class="nav">
-    <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
-    <button data-page="monitor"><span class="ico">◉</span>Patient Monitoring</button>
-    <button data-page="simulator"><span class="ico">⌁</span>Virtual Simulator</button>
+    <button class="active" data-page="overview"><span class="ico">⌂</span>Overview</button>
+    <button data-page="monitor"><span class="ico">◉</span>Live Monitoring</button>
     <button data-page="ai"><span class="ico">✳</span>AI Analysis</button>
     <button data-page="education"><span class="ico">▤</span>Patient Education</button>
     <button data-page="history"><span class="ico">◷</span>History & Reports</button>
@@ -46,65 +82,144 @@
 
   <section class="page active" id="overview">
     <div class="hero">
-      <div class="hero-copy"><div class="tag">WELCOME TO PD GUARDIAN</div><h2>Understand your data. Recognize the changes.</h2><p>整合 IoT 監測、AI 異常偵測與患者衛教，協助理解腹膜透析過程中的數據變化與重要警訊。</p></div>
-      <div class="hero-actions"><button class="btn btn-light" onclick="showPage('simulator')">Open Simulator ↗</button><button class="btn btn-outline" onclick="showPage('monitor')">View Monitoring</button></div>
-    </div>
-    <div class="section-head"><h3>Patient Snapshot <span style="font-weight:400;color:#8b9aa2"> / 虛擬患者即時概況</span></h3><span id="lastUpdate">Last update —</span></div>
-    <div class="grid">
-      <div class="card"><div class="metric-top">Heart Rate <span class="metric-icon">♡</span></div><div class="metric-value" id="hr">76 <span class="metric-unit">bpm</span></div><div class="metric-foot">心率</div></div>
-      <div class="card"><div class="metric-top">SpO₂ <span class="metric-icon">◉</span></div><div class="metric-value" id="spo2">98 <span class="metric-unit">%</span></div><div class="metric-foot">血氧飽和度</div></div>
-      <div class="card"><div class="metric-top">Blood Pressure <span class="metric-icon">⌁</span></div><div class="metric-value" id="bp">120/78 <span class="metric-unit">mmHg</span></div><div class="metric-foot">血壓</div></div>
-      <div class="card"><div class="metric-top">Body Temperature <span class="metric-icon">♨</span></div><div class="metric-value" id="temp">36.6 <span class="metric-unit">°C</span></div><div class="metric-foot">體溫</div></div>
-      <div class="card"><div class="metric-top">Body Weight <span class="metric-icon">⚖</span></div><div class="metric-value" id="weight">70.0 <span class="metric-unit">kg</span></div><div class="metric-foot">體重</div></div>
-      <div class="card"><div class="metric-top">Effluent Turbidity <span class="metric-icon">◌</span></div><div class="metric-value" id="turbidity">8 <span class="metric-unit">index</span></div><div class="metric-foot">透析液混濁指數</div></div>
-      <div class="card"><div class="metric-top">Net Ultrafiltration <span class="metric-icon">⇵</span></div><div class="metric-value" id="uf">200 <span class="metric-unit">mL</span></div><div class="metric-foot">Drain − Fill</div></div>
-      <div class="card"><div class="metric-top">Effluent Appearance <span class="metric-icon">◍</span></div><div class="metric-value" id="effluent" style="font-size:21px">Clear</div><div class="metric-foot">影像分類示意標籤</div></div>
-    </div>
-    <div class="lower">
-      <div class="card chart-card"><div class="chart-head"><h3>Vital Sign Trend</h3><span style="font-size:10px;color:#8a9aa2">Simulated · Last 12 readings</span></div><div class="chart"><svg viewBox="0 0 600 190" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#168c89" stop-opacity=".2"/><stop offset="1" stop-color="#168c89" stop-opacity="0"/></linearGradient></defs><g stroke="#edf1f3" stroke-width="1"><path d="M0 25H600M0 70H600M0 115H600M0 160H600"/></g><path id="areaPath" d="" fill="url(#area)"/><path id="linePath" d="" fill="none" stroke="#168c89" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chart-labels"><span>Earlier</span><span>Recent</span></div></div>
-      <div class="card"><div class="chart-head"><h3>Recent System Alerts</h3><span style="font-size:10px;color:#8a9aa2">Demo log</span></div><div id="alerts"><div class="alert"><span class="alert-dot"></span><div><strong>System initialized</strong><p>Virtual patient simulation is ready.</p></div><span class="alert-time">Now</span></div><div class="alert"><span class="alert-dot" style="background:#39a18b"></span><div><strong>No active critical alerts</strong><p>Scenario-based alerts will appear here.</p></div><span class="alert-time">—</span></div></div></div>
+      <div class="hero-copy"><div class="tag">WELCOME TO PD GUARDIAN</div><h2>Understand your data. Recognize the changes.</h2><p>整合 IoT 監測概念、情境模擬與患者衛教，協助理解腹膜透析過程中的數據變化與重要警訊。</p><h2 style="margin-top:18px">Patient Live Monitoring</h2><p>Real-time patient visualization and scenario-based simulation.</p></div>
+      <div class="hero-actions"><button class="btn btn-light" onclick="showPage('monitor')">View Live Monitoring →</button></div>
     </div>
     <div class="section-head"><h3>Platform Modules</h3><span>Explore the prototype</span></div>
     <div class="modules">
-      <div class="card module"><div class="module-icon">⌁</div><div><h4>Virtual Patient Simulator</h4><p>建立虛擬患者並切換不同透析情境。</p><a href="#" onclick="showPage('simulator');return false">Explore simulator →</a></div></div>
-      <div class="card module"><div class="module-icon">✳</div><div><h4>AI Analysis</h4><p>規劃影像辨識、趨勢分析與異常偵測。</p><a href="#" onclick="showPage('ai');return false">Explore AI →</a></div></div>
+      <div class="card module"><div class="module-icon">◉</div><div><h4>Live Monitoring</h4><p>觀察合成生命徵象、透析情境與床邊患者視覺化。</p><a href="#" onclick="showPage('monitor');return false">View monitoring →</a></div></div>
+      <div class="card module"><div class="module-icon">✳</div><div><h4>AI Analysis</h4><p>探索影像辨識、趨勢分析與異常偵測功能規劃。</p><a href="#" onclick="showPage('ai');return false">Explore AI →</a></div></div>
       <div class="card module"><div class="module-icon">▤</div><div><h4>Patient Education</h4><p>將監測結果轉化為易理解的衛教資訊。</p><a href="#" onclick="showPage('education');return false">Explore education →</a></div></div>
+      <div class="card module"><div class="module-icon">◷</div><div><h4>History & Reports</h4><p>查看模擬事件記錄並匯出 CSV。</p><a href="#" onclick="showPage('history');return false">View reports →</a></div></div>
     </div>
+    <div class="notice">本平台為合成資料原型，未連接真實醫療設備、未經臨床驗證，不能用於診斷或治療決策。</div>
   </section>
 
   <section class="page" id="monitor">
-    <div class="hero"><div class="hero-copy"><div class="tag">PATIENT MONITORING</div><h2>Virtual Patient · SYNTHETIC_PD_001</h2><p>目前展示由瀏覽器即時產生的合成生命徵象與透析數據。尚未連接真實感測器或雲端平台。</p></div><div class="hero-actions"><button class="btn btn-light" onclick="showPage('simulator')">Configure simulation</button></div></div>
-    <div class="section-head"><h3>Monitoring Overview</h3><span>Live synthetic readings</span></div><div class="grid" id="monitorGrid"></div>
-    <div class="notice">重要提醒：透析液混濁可能是腹膜炎的重要警訊。若患者發現透析液混濁，應立即依透析中心指示聯絡醫療團隊，不可等待 AI 判讀。此頁面僅供原型展示。</div>
-  </section>
+    <div class="hero"><div class="hero-copy"><div class="tag">LIVE MONITORING</div><h2>Virtual Patient · SYNTHETIC_PD_001</h2><p>目前展示由瀏覽器即時產生的合成生命徵象與透析數據。尚未連接真實感測器或雲端平台。</p></div><div class="hero-actions"><button class="btn btn-light" onclick="showPage('monitor')">Configure simulation</button></div></div>
+    <div class="section-head"><h3>Simulation Controls</h3><span>Scenario-driven synthetic patient data</span></div>
+    <div class="card"><div class="multi-sim-config">
+      <div class="preset-row"><label for="presetSelect">Quick presets · 快速複合情境</label><select id="presetSelect"><option value="">選擇預設臨床組合（套用會覆蓋目前勾選）</option><option value="peritonitis">疑似腹膜炎（Peritonitis）</option><option value="fluidOverload">體液過多／液體移除不足（Volume Overload）</option><option value="outflowProblem">引流異常（Outflow Dysfunction）</option><option value="ufFailure">超濾不足合併體液過多（UF Failure Pattern）</option><option value="combined">腹膜炎疑慮＋超濾下降（Combined Complications）</option></select></div>
+      <div class="complication-heading"><strong>Clinical complications · 臨床異常（可複選）</strong><span>自由組合；可同時發生</span></div>
+      <div class="complication-grid">
+       <label class="comp-option"><input type="checkbox" class="complication" value="cloudy"><span><b>Cloudy Effluent</b><small>透析液混濁</small></span></label>
+       <label class="comp-option"><input type="checkbox" class="complication" value="fever"><span><b>Fever</b><small>發燒／體溫升高</small></span></label>
+       <label class="comp-option"><input type="checkbox" class="complication" value="pain"><span><b>Abdominal Pain</b><small>腹痛</small></span></label>
+       <label class="comp-option"><input type="checkbox" class="complication" value="uf"><span><b>Reduced Net UF</b><small>淨超濾量下降</small></span></label>
+       <label class="comp-option"><input type="checkbox" class="complication" value="negative"><span><b>Negative Net UF</b><small>負超濾量</small></span></label>
+       <label class="comp-option"><input type="checkbox" class="complication" value="drainage"><span><b>Drainage Problem</b><small>引流異常</small></span></label>
+       <label class="comp-option"><input type="checkbox" class="complication" value="fluid"><span><b>Fluid Overload</b><small>體液過多</small></span></label>
+       <label class="comp-option"><input type="checkbox" class="complication" value="weight"><span><b>Weight Gain</b><small>體重增加</small></span></label>
+       <label class="comp-option"><input type="checkbox" class="complication" value="hypertension"><span><b>Hypertension</b><small>血壓升高</small></span></label>
+       <label class="comp-option"><input type="checkbox" class="complication" value="sensor"><span><b>Sensor Dropout</b><small>感測器訊號中斷（SpO₂ unavailable）</small></span></label>
+      </div>
+      <div class="notice" id="clinicalInsight" style="margin-top:8px;background:#f5f8fb;border-color:#dce8ef;color:#526b79"><strong>Clinical Combination Insight</strong><br>尚未選取異常。選擇 Preset 或自行勾選 complication，可查看目前臨床情境。</div>
+      <div class="sim-controls"><select id="speed"><option value="1000">每 1 秒更新</option><option value="3000">每 3 秒更新</option><option value="5000" selected>每 5 秒更新</option><option value="10000">每 10 秒更新</option></select><button class="primary" id="startBtn" onclick="toggleSimulation()">▶ Start</button><button onclick="resetSimulation()">↺ Reset</button><button onclick="downloadCSV()">↓ Export CSV</button><button onclick="downloadJSON()">↓ Export Data Contract JSON</button></div></div><div class="notice" id="scenarioNote">正常基準：未勾選異常。可自由選擇多項異常組合。</div><div class="notice" style="background:#f1f6fa;border-color:#dce8ef;color:#526b79">本平台僅使用合成資料，未連接真實醫療設備，亦未經臨床驗證。此原型不提供診斷或治療決策。</div></div>
 
-  <section class="page" id="simulator">
-    <div class="hero"><div class="hero-copy"><div class="tag">VIRTUAL PATIENT LAB</div><h2>Explore different dialysis scenarios.</h2><p>選擇模擬情境，觀察生命徵象、透析液與超濾量如何隨時間變化。</p></div><div class="hero-actions"><span class="demo-pill">● BROWSER-BASED</span></div></div>
-    <div class="section-head"><h3>Simulation Controls</h3><span>All data are synthetic</span></div>
-    <div class="card">
-      <div class="sim-controls"><select id="scenario"><option value="normal">Normal · 正常透析</option><option value="cloudy">Cloudy Effluent · 透析液混濁</option><option value="uf">Reduced UF Trend · 超濾量下降</option><option value="fluid">Weight / BP Rise · 體重與血壓上升</option><option value="fever">Fever Alert · 體溫升高</option><option value="dropout">Sensor Dropout · 感測器中斷</option></select><select id="speed"><option value="1000">每 1 秒更新</option><option value="3000">每 3 秒更新</option><option value="5000" selected>每 5 秒更新</option><option value="10000">每 10 秒更新</option></select><button class="primary" id="startBtn" onclick="toggleSimulation()">▶ Start</button><button onclick="resetSimulation()">↺ Reset</button><button onclick="downloadCSV()">↓ Export CSV</button></div>
-      <div class="section-head" style="margin-top:8px"><h3>Bedside Patient Monitor <span style="font-weight:400;color:#8b9aa2"> / 模擬病患監視器</span></h3><span>1-second capable · Synthetic waveform</span></div>
-      <div class="monitor-screen"><div class="monitor-head"><span>● VIRTUAL PATIENT · SYNTHETIC_PD_001</span><span id="monitorClock">MONITOR STANDBY</span></div><canvas id="bedsideCanvas" width="1000" height="220" aria-label="模擬心電圖、血氧與呼吸波形"></canvas><div class="monitor-legend"><span><i class="legend-dot" style="background:#55e6a5"></i>ECG / HR</span><span><i class="legend-dot" style="background:#54c9ef"></i>SpO₂ waveform</span><span><i class="legend-dot" style="background:#f3c76b"></i>Respiratory trend (illustrative)</span></div><div class="monitor-note">波形為視覺化合成訊號，非真實 ECG、Pleth 或診斷級監測資料。</div></div>
-      <div class="section-head"><h3>Vital Signs</h3><span>灰字為參考範圍；依個人醫囑及臨床情境判讀</span></div>
-      <div class="grid" id="simVitalGrid">
-        <div class="card vital-card"><div class="metric-top">Heart Rate</div><div class="metric-value" id="s_hr">76 <span class="metric-unit">bpm</span></div><div class="normal-range">成人靜息參考：60–100 bpm</div><span class="status-tag" id="st_hr">● In range</span></div>
-        <div class="card vital-card"><div class="metric-top">SpO₂</div><div class="metric-value" id="s_spo2">98 <span class="metric-unit">%</span></div><div class="normal-range">一般參考：95–100%</div><span class="status-tag" id="st_spo2">● In range</span></div>
-        <div class="card vital-card"><div class="metric-top">Blood Pressure</div><div class="metric-value" id="s_bp">120/78 <span class="metric-unit">mmHg</span></div><div class="normal-range">成人常見參考：低於 120/80 mmHg</div><span class="status-tag" id="st_bp">● In range</span></div>
-        <div class="card vital-card"><div class="metric-top">Temperature</div><div class="metric-value" id="s_temp">36.6 <span class="metric-unit">°C</span></div><div class="normal-range">常見參考：約 36.1–37.2 °C</div><span class="status-tag" id="st_temp">● In range</span></div>
-        <div class="card vital-card"><div class="metric-top">Body Weight</div><div class="metric-value" id="s_weight">70.0 <span class="metric-unit">kg</span></div><div class="normal-range">應與個人乾體重／基準值比較</div><span class="status-tag" id="st_weight">● Baseline</span></div>
+    <div class="section-head"><h3>Virtual Bedside Patient</h3><span>Interactive synthetic patient visualization</span></div>
+    <div class="patient-stage">
+      <div class="patient-scene-card">
+        <div class="scene-head"><h3>Peritoneal Dialysis Setup</h3><span>透析液袋與感測器即時視覺化</span></div>
+        <div class="patient-scene">
+          <svg id="patientSceneSvg" viewBox="0 0 820 500" role="img" aria-label="虛擬腹膜透析患者、透析液袋、腹部導管、血壓袖帶與指尖血氧感測器">
+            <defs>
+              <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1cbb5"/><stop offset=".55" stop-color="#e7b89d"/><stop offset="1" stop-color="#dba58c"/></linearGradient>
+              <linearGradient id="bagGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#eaf5f3" stop-opacity=".48"/><stop offset="1" stop-color="#d8e8e8" stop-opacity=".72"/></linearGradient>
+              <linearGradient id="effluentGradient" x1="0" y1="0" x2="0" y2="1"><stop id="bagGradTop" offset="0" stop-color="#e8d79a" stop-opacity=".82"/><stop id="bagGradBottom" offset="1" stop-color="#c8a65c" stop-opacity=".94"/></linearGradient>
+              <clipPath id="bagClip"><path d="M137 207 Q137 198 147 198 H217 Q227 198 227 208 V375 Q227 385 217 385 H147 Q137 385 137 375 Z"/></clipPath>
+              <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+            </defs>
+            <circle cx="420" cy="250" r="205" fill="#e8f1f1" opacity=".58"/>
+            <path d="M0 438 H820" stroke="#dce7e9" stroke-width="2"/>
+            <!-- Patient silhouette -->
+            <ellipse cx="448" cy="443" rx="170" ry="13" fill="#cbd9dc" opacity=".35" filter="url(#softShadow)"/>
+            <circle cx="423" cy="77" r="43" fill="url(#skinGrad)" stroke="#d4a28b" stroke-width="1.5"/>
+            <path d="M384 70 Q386 27 426 29 Q463 31 464 70 Q448 48 422 49 Q401 49 384 70" fill="#3b4b50"/>
+            <path d="M408 116 L408 144 Q423 157 439 144 L439 116" fill="url(#skinGrad)"/>
+            <path d="M328 165 Q349 143 394 140 L407 140 Q423 158 440 140 L454 140 Q498 143 526 167 L552 385 Q499 418 421 418 Q344 418 302 385 Z" transform="translate(420 0) scale(.82 1) translate(-420 0)" fill="url(#skinGrad)" stroke="#d5a48d" stroke-width="1.5"/>
+            <path d="M327 168 Q359 151 392 149 L421 166 L449 149 Q489 152 526 168 L514 226 Q465 246 420 246 Q375 246 338 226 Z" transform="translate(420 0) scale(.82 1) translate(-420 0)" fill="#e6b99f" opacity=".5"/>
+            <path d="M352 238 Q420 257 500 238 L511 382 Q464 405 421 405 Q365 405 316 382 Z" transform="translate(420 0) scale(.82 1) translate(-420 0)" fill="#e9c1aa" opacity=".35"/>
+            <!-- right arm with elbow and hand -->
+            <path d="M514 170 Q559 173 579 207 Q597 237 615 271 L650 324 Q661 343 646 354 Q631 365 618 348 L574 300 Q550 278 537 253 L503 224 Z" transform="translate(420 0) scale(.82 1) translate(-420 0)" fill="url(#skinGrad)" stroke="#d5a48d" stroke-width="1.5"/>
+            <path d="M615 340 Q641 338 655 353 L676 373 Q684 382 676 390 Q668 397 659 389 L640 376 Q649 391 640 397 Q631 402 624 392 L608 374 Q600 361 615 340" transform="translate(420 0) scale(.82 1) translate(-420 0)" fill="url(#skinGrad)" stroke="#d5a48d" stroke-width="1.2"/>
+            <!-- blood pressure cuff near elbow -->
+            <path d="M565 251 Q582 242 598 262 L614 286 Q597 301 580 291 Z" transform="translate(420 0) scale(.82 1) translate(-420 0)" fill="#426d82" stroke="#31586b" stroke-width="2"/>
+            <path d="M573 255 L603 287" transform="translate(420 0) scale(.82 1) translate(-420 0)" stroke="#a9c6d0" stroke-width="2" opacity=".8"/>
+            <rect x="583" y="260" width="22" height="17" rx="4" fill="#eaf2f3" stroke="#7e9da7" transform="translate(420 0) scale(.82 1) translate(-420 0)"/>
+            <path d="M598 269 C655 256 689 250 740 250" stroke="#73939b" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+            <!-- pulse oximeter on finger -->
+            <rect x="661" y="370" width="25" height="16" rx="5" fill="#d34f55" stroke="#a83f47" stroke-width="1.5" transform="translate(420 0) scale(.82 1) translate(-420 0) rotate(24 673 378)"/>
+            <path d="M676 382 C704 397 714 409 740 409" stroke="#73939b" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+            <!-- abdomen catheter -->
+            <circle cx="420" cy="310" r="10" fill="#f7f4ed" stroke="#8da3a5" stroke-width="2"/>
+            <circle cx="420" cy="310" r="4" fill="#6c9694"/>
+            <path d="M420 310 C370 329 333 332 298 314 C271 300 266 263 244 248 C232 240 225 238 217 238" fill="none" stroke="#8bb9b8" stroke-width="7" stroke-linecap="round"/>
+            <path d="M420 310 C370 329 333 332 298 314 C271 300 266 263 244 248 C232 240 225 238 217 238" fill="none" stroke="#e9f7f5" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="420" cy="310" r="15" fill="none" stroke="#8bb9b8" stroke-dasharray="3 3"/>
+            <!-- dialysis bag shadow, hanger and bag -->
+            <ellipse cx="181" cy="395" rx="54" ry="8" fill="#c5d5d7" opacity=".4"/>
+            <path d="M170 183 V193 M194 183 V193 M170 183 Q182 172 194 183" fill="none" stroke="#829da4" stroke-width="3" stroke-linecap="round"/>
+            <path d="M137 207 Q137 198 147 198 H217 Q227 198 227 208 V375 Q227 385 217 385 H147 Q137 385 137 375 Z" fill="url(#bagGlass)" stroke="#8ca9b0" stroke-width="2.2"/>
+            <g clip-path="url(#bagClip)">
+              <rect id="patientBagLiquid" x="139" y="252" width="86" height="131" fill="url(#effluentGradient)" style="transition:y .75s ease,height .75s ease"/>
+              <path id="patientBagWave" d="M139 252 Q158 246 180 252 T225 252" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="3" style="transition:transform .75s ease"/>
+              <g id="patientBagParticles" fill="#fff9df" opacity="0"><circle cx="154" cy="285" r="2.2"/><circle cx="184" cy="310" r="1.7"/><circle cx="205" cy="278" r="2"/><circle cx="169" cy="344" r="1.5"/><circle cx="197" cy="359" r="2.1"/><circle cx="150" cy="365" r="1.4"/><circle cx="212" cy="330" r="1.6"/></g>
+              <path d="M147 216 Q151 208 155 216 V365" stroke="#fff" stroke-width="5" opacity=".35" fill="none"/>
+            </g>
+            <path d="M147 385 V395 H217 V385" fill="none" stroke="#8ca9b0" stroke-width="2"/>
+            <rect x="173" y="390" width="18" height="10" rx="3" fill="#d9e8e8" stroke="#8ca9b0"/>
+            <text x="182" y="421" text-anchor="middle" class="patient-svg-label">EFFLUENT BAG</text>
+            <!-- bag callout leader lines -->
+            <path class="scene-line" d="M24 250 H95 L140 270"/><circle class="scene-anchor" cx="140" cy="270" r="4"/>
+            <text x="24" y="228" class="scene-callout-label">TURBIDITY INDEX</text><text id="sceneTurbValue" x="24" y="244" class="scene-callout-value">8 / 100</text>
+            <path class="scene-line" d="M24 320 H93 L140 326"/><circle class="scene-anchor" cx="140" cy="326" r="4"/>
+            <text x="24" y="298" class="scene-callout-label">EFFLUENT APPEARANCE</text><text id="sceneAppearanceValue" x="24" y="314" class="scene-callout-value">Clear</text>
+            <path class="scene-line" d="M24 390 H100 L145 365"/><circle class="scene-anchor" cx="145" cy="365" r="4"/>
+            <text x="24" y="368" class="scene-callout-label">NET UF · VISUAL LEVEL</text><text id="sceneUfValue" x="24" y="384" class="scene-callout-value">+200 mL</text>
+            <!-- sensor labels -->
+            <path class="scene-line" d="M610 226 L690 193 H790"/><circle class="scene-anchor" cx="610" cy="226" r="4"/>
+            <text x="694" y="177" class="scene-callout-label">BP CUFF</text><text x="694" y="190" class="scene-callout-label">血壓測量</text>
+            <path class="scene-line" d="M677 381 L720 350 H790"/><circle class="scene-anchor" cx="677" cy="381" r="4"/>
+            <text x="724" y="332" class="scene-callout-label">PULSE OXIMETER</text><text x="724" y="345" class="scene-callout-label">指尖血氧</text>
+            <text x="420" y="466" text-anchor="middle" class="patient-svg-label">VIRTUAL PATIENT · ANATOMICAL SCHEMATIC</text>
+          </svg>
+          <div class="scene-caption">液面高度為 Net UF 的視覺化示意，非實際袋內液量測量。</div>
+        </div>
       </div>
-      <div class="section-head"><h3>Peritoneal Dialysis Indicators</h3><span>Prototype visual thresholds · Not clinical cut-offs</span></div>
-      <div class="pd-grid">
-        <div class="pd-card" id="turbCard"><div class="metric-top">Effluent Turbidity Index <span id="turbIcon">💧</span></div><div class="metric-value" id="s_turb">8 <span class="metric-unit">/ 100</span></div><div class="normal-range">模擬指數，非標準化臨床檢驗值</div><div class="bag-row"><div class="dialysis-bag"><div class="bag-liquid" id="turbBagLiquid"></div></div><div class="bag-caption"><strong id="turbBagLabel">清澈透析液</strong><span>顏色隨混濁指數連續變化</span></div></div><div class="fluid-visual"><div class="fluid-fill" id="turbFill" style="width:8%;background:#45b7a4"></div></div><div style="margin-top:9px"><span class="status-tag" id="st_turb">● Low turbidity</span></div></div>
-        <div class="pd-card" id="effCard"><div class="metric-top">Effluent Appearance <span id="effIcon" class="appearance-icon">💧</span></div><div class="metric-value" id="s_effluent">Clear</div><div class="normal-range">外觀分類為模擬結果；混濁需立即聯絡 PD 團隊</div><div class="bag-row"><div class="dialysis-bag"><div class="bag-liquid" id="effBagLiquid"></div></div><div class="bag-caption"><strong id="effBagLabel">Clear appearance</strong><span>透析液外觀視覺示意</span></div></div><div style="margin-top:8px"><span class="status-tag" id="st_eff">● Clear appearance</span></div></div>
-        <div class="pd-card" id="ufCard"><div class="metric-top">Net Ultrafiltration <span id="ufIcon">↕</span></div><div class="metric-value" id="s_uf">200 <span class="metric-unit">mL</span></div><div class="normal-range">需依個人處方與平日趨勢判讀，無通用正常值</div><div class="uf-flow"><span class="uf-drop">💧</span><span class="uf-drop">💧</span><span class="uf-drop">💧</span><span id="ufFlowLabel">Positive net UF</span></div><div class="fluid-visual"><div class="fluid-fill" id="ufFill" style="width:50%;background:#45b7a4"></div></div><div style="margin-top:9px"><span class="status-tag" id="st_uf">● Positive UF</span></div></div>
+      <div class="patient-monitor-card">
+        <div class="device-head"><h3>Bedside Vital Signs Monitor</h3><span id="patientMonitorState">● LIVE SYNTHETIC DATA</span></div>
+        <div class="patient-monitor-screen">
+          <div class="monitor-head"><span>● SYNTHETIC_PD_001</span><span id="patientMonitorClock">MONITOR STANDBY</span></div>
+          <canvas id="patientEcgCanvas" width="620" height="170" aria-label="PQRST 合成心電圖波形"></canvas><div class="bp-trace-head"><span>BP TRACE · SYNTHETIC</span><strong id="bpTraceValue">120/78 mmHg</strong></div><canvas id="patientBpCanvas" width="620" height="92" aria-label="合成血壓脈波趨勢"></canvas>
+          <div class="monitor-readings">
+            <div class="monitor-reading" id="patientHrBox"><span>HEART RATE</span><strong id="patientHr">76</strong><small>bpm</small></div>
+            <div class="monitor-reading" id="patientSpo2Box"><span>SpO₂</span><strong id="patientSpo2">98</strong><small>%</small></div>
+            <div class="monitor-reading" id="patientBpBox"><span>BLOOD PRESSURE</span><strong id="patientBp">120/78</strong><small>mmHg</small></div>
+            <div class="monitor-reading" id="patientTempBox"><span>TEMPERATURE</span><strong id="patientTemp">36.6</strong><small>°C</small></div>
+          </div>
+          <div class="monitor-note">ECG 為規則 P–Q–R–S–T 數學合成波形；所有數據均為模擬值，非診斷級監測。</div>
+        </div>
+        <div class="patient-sensor-status"><span class="sensor-chip" id="bpSensorChip">● BP cuff connected</span><span class="sensor-chip" id="spoSensorChip">● Pulse oximeter connected</span></div>
+        <div class="notice" style="margin-top:0">血壓袖帶與指尖血氧夾為概念性設備示意；本原型數值由 Live Monitoring 產生。</div>
       </div>
-      <div class="notice" id="scenarioNote">正常情境：觀察日常數值波動與趨勢。</div>
-      <div class="notice" style="background:#f1f6fa;border-color:#dce8ef;color:#526b79">更新策略：本機畫面可每 1 秒更新；ThingSpeak 雲端上傳另行設定為至少每 15 秒一次（依帳戶方案及 API 限制），兩者不必同步。</div>
     </div>
+    <div class="profile-card">
+      <div class="profile-head"><h3>Patient Profile</h3><span>Demographic information · Synthetic patient</span></div>
+      <div class="profile-grid">
+        <div class="profile-item"><span>Patient ID</span><strong>PD-001</strong></div>
+        <div class="profile-item"><span>Age</span><strong>65 years</strong></div>
+        <div class="profile-item"><span>Sex</span><strong>Male</strong></div>
+        <div class="profile-item"><span>Height</span><strong id="patientHeight">170 cm</strong></div>
+        <div class="profile-item"><span>Weight</span><strong id="patientWeightScene">70.0 kg</strong></div>
+        <div class="profile-item"><span>BMI</span><strong id="patientBMI">24.2 kg/m²</strong></div>
+      </div>
+    </div>
+    <div class="notice">重要提醒：透析液混濁可能是腹膜炎的重要警訊。若患者發現透析液混濁，應立即依透析中心指示聯絡醫療團隊，不可等待 AI 判讀。此頁面僅供原型展示。</div>
+
+
     <div class="section-head"><h3>Simulation Log</h3><span id="recordCount">0 records</span></div>
     <div class="card" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:11px;min-width:650px"><thead><tr style="color:#82929b;text-align:left"><th style="padding:10px">Time</th><th>HR</th><th>BP</th><th>Temp</th><th>Turbidity</th><th>Net UF</th><th>Scenario</th></tr></thead><tbody id="log"><tr><td colspan="7" class="empty">按下 Start 開始模擬</td></tr></tbody></table></div>
-  </section>
+
 
   <section class="page" id="ai">
     <div class="hero"><div class="hero-copy"><div class="tag">AI INTELLIGENCE</div><h2>From signals to understandable insights.</h2><p>規劃中的 AI 模組：透析液影像分類、生命徵象與超濾量異常偵測，以及經審核的患者衛教說明。</p></div></div>
@@ -125,73 +240,165 @@
   </section>
 
   <section class="page" id="history">
-    <div class="hero"><div class="hero-copy"><div class="tag">HISTORY & REPORTS</div><h2>Simulation records and event history.</h2><p>集中檢視模擬資料、情境紀錄與後續雲端資料整合結果。</p></div><div class="hero-actions"><button class="btn btn-light" onclick="showPage('simulator')">Open Simulator</button></div></div>
-    <div class="section-head"><h3>Local Session Records</h3><span>Current browser session</span></div><div class="card"><div id="historySummary" class="empty">目前尚無模擬紀錄。請至 Virtual Simulator 開始產生資料。</div></div>
+    <div class="hero"><div class="hero-copy"><div class="tag">HISTORY & REPORTS</div><h2>Simulation records and event history.</h2><p>集中檢視模擬資料、情境紀錄與後續雲端資料整合結果。</p></div><div class="hero-actions"><button class="btn btn-light" onclick="showPage('monitor')">Open Simulator</button></div></div>
+    <div class="section-head"><h3>Local Session Records</h3><span>Current browser session</span></div><div class="card"><div id="historySummary" class="empty">目前尚無模擬紀錄。請至 Live Monitoring 開始產生資料。</div></div>
   </section>
   <div class="footer">PD GUARDIAN · AIoT PERITONEAL DIALYSIS MONITORING & SIMULATION PLATFORM<br>Prototype only · Synthetic data · Not a medical device · Not intended for diagnosis or treatment decisions.</div>
 </main>
 </div>
+<script src="js/pd_guardian_data_contract.js"></script>
 <script>
-const state={running:false,timer:null,records:[],n:0,base:{hr:76,spo2:98,sys:120,dia:78,temp:36.6,weight:70,turb:8,uf:200}};
+/* PD Guardian v5: Scenario Selection -> Simulation Engine -> Shared Patient State -> Live Monitoring. */
+const PATIENT_HEIGHT_CM=170;
+const state={running:false,timer:null,records:[],normalizedRecords:[],n:0,base:{hr:76,spo2:98,sys:120,dia:78,temp:36.6,weight:70,turb:8,uf:200}};
 let current={...state.base};
+const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function rand(a){return (Math.random()*2-1)*a}
+function mixColor(a,b,t){const x=a.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16)),y=b.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16));return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*clamp(t,0,1)).toString(16).padStart(2,'0')).join('')}
+function setText(id,v){const e=$(id);if(e)e.textContent=v}
+function setStatus(id,l,t){const e=$(id);if(!e)return;e.className='status-tag'+(l==='danger'?' danger':l==='warn'?' warn':'');e.textContent=(l==='danger'?'▲ ':l==='warn'?'◆ ':'● ')+t}
+function setReading(id,v,u,l){const e=$(id);if(!e)return;e.innerHTML=(v===null?'Unavailable':v)+(u?` <span class="metric-unit">${u}</span>`:'');e.className='metric-value'+(l==='danger'?' reading-danger':l==='warn'?' reading-warn':'')}
+const complicationLabels={cloudy:'Cloudy Effluent（透析液混濁）',fever:'Fever（發燒）',pain:'Abdominal Pain（腹痛）',uf:'Reduced Net UF（淨超濾量下降）',negative:'Negative Net UF（負超濾量）',drainage:'Drainage Problem（引流異常）',fluid:'Fluid Overload（體液過多）',weight:'Weight Gain（體重增加）',hypertension:'Hypertension（血壓升高）'};
+const presets={peritonitis:['cloudy','fever','pain'],fluidOverload:['uf','fluid','weight','hypertension'],outflowProblem:['drainage','uf'],ufFailure:['uf','negative','fluid','weight','hypertension'],combined:['cloudy','fever','pain','uf']};
+function selectedComplications(){return [...document.querySelectorAll('.complication:checked')].map(x=>x.value)}
+let activePresetKey='';
+const presetStories={
+ peritonitis:'病人出現腹痛與發燒，且排出透析液混濁。這些表現可能提示腹膜透析相關腹膜炎，應立即聯絡 PD 照護團隊並依照流程評估。',
+ fluidOverload:'病人淨超濾量下降，同時體重增加與血壓上升，可能反映液體移除不足或體液過多。需核對輸入輸出、透析處方、症狀與趨勢。',
+ outflowProblem:'病人出現引流不順並伴隨淨超濾量下降的表現。情境提醒需評估排出狀況、管路相關因素與紀錄，但不能由模擬數值單獨判定原因。',
+ ufFailure:'病人呈現淨超濾量下降／負超濾，並伴隨體液過多相關表現，例如體重增加或血壓升高。此組合需整體評估液體平衡與透析效能。',
+ combined:'病人同時出現感染相關警訊（混濁透析液、發燒、腹痛）及淨超濾量下降。感染警訊與透析液移除變化同時存在時，應優先聯絡 PD 團隊並立即評估。'
+};
+function getCombinationInsight(selected){
+ const has=(...keys)=>keys.every(k=>selected.includes(k));
+ if(!selected.length)return '尚未選取異常。選擇 Preset 或自行勾選 complication，可查看目前臨床情境。';
+ if(has('cloudy','fever','pain'))return '臨床關聯：混濁透析液、發燒與腹痛合併時，需高度警覺腹膜炎可能性。立即依 PD 照護流程聯絡照護團隊；不要只依模擬數據判斷。';
+ if(has('uf','negative','drainage'))return '臨床關聯：超濾下降、負超濾與引流異常可能涉及液體移除／排出問題，應一起檢視引流、輸入輸出、處方及病人狀況。';
+ if(has('uf','fluid')||has('uf','weight','hypertension')||has('negative','fluid'))return '臨床關聯：液體移除異常與體液過多相關指標共存，可能提示液體平衡問題。應結合症狀、輸入輸出與臨床資料評估。';
+ if(has('drainage','uf'))return '臨床關聯：引流異常與超濾下降同時出現，建議一併評估排出狀況與液體移除趨勢。';
+ if(selected.length>1)return '目前多項異常並存。需依症狀、數據趨勢與臨床背景綜合判斷，不能只依異常項目數量決定嚴重度。';
+ return '單一異常情境：請參閱下方個別解說，並結合病人整體狀態評估。';
+}
+function renderClinicalInsight(selected,key=activePresetKey){
+ const el=$('clinicalInsight');if(!el)return;
+ const story=key&&presetStories[key]?presetStories[key]:'';
+ const insight=getCombinationInsight(selected);
+ el.innerHTML='<strong>Clinical Combination Insight</strong>'+(story?'<div style="margin-top:7px;line-height:1.65"><strong>發生的情況：</strong>'+story+'</div>':'')+'<div style="margin-top:7px;line-height:1.65">'+insight+'</div><div style="margin-top:8px;font-size:10px;color:#748692">教學情境提示，非診斷或經驗驗證的臨床分級。</div>';
+}
+function renderComplicationNotes(notes){
+ const el=$('scenarioNote');if(!el)return;
+ if(!notes.length){el.textContent='正常基準：觀察日常數值波動與趨勢。未勾選臨床異常。';return;}
+ el.innerHTML='<strong>Active Complications · 個別異常解說</strong><ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:8px;line-height:1.6">'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul>';
+}
+function renderComplicationNotesForSelection(){
+ const selected=selectedComplications();
+ const descriptions={cloudy:'透析液混濁是腹膜炎重要警訊；需立即聯絡 PD 照護團隊。清澈透析液也不能排除腹膜炎。',fever:'發燒可能有感染或其他原因，需結合症狀與醫療評估。',pain:'腹痛需與透析液外觀及其他症狀一起評估，不宜單靠模擬數據判斷。',uf:'淨超濾量下降可能與處方、液體平衡或其他因素相關，需評估趨勢。',negative:'負超濾量表示合成輸出呈負值，需評估液體平衡與相關原因。',drainage:'引流異常可能影響排出量；需評估引流狀況及其他臨床因素。',fluid:'體液過多提示需綜合評估體重、血壓、症狀與液體平衡。',weight:'體重增加需與個人基準、輸入輸出及其他表現一起解讀。',hypertension:'血壓升高需確認量測並結合病人狀況評估。',sensor:'感測器訊號中斷：SpO₂ 顯示 Unavailable，不以 0 代替缺失資料。'};
+ renderComplicationNotes(selected.map(k=>descriptions[k]));renderClinicalInsight(selected);
+}
+function applyPreset(key){if(!key)return;activePresetKey=key;document.querySelectorAll('.complication').forEach(x=>x.checked=(presets[key]||[]).includes(x.value));state.n=0;renderComplicationNotesForSelection();renderClinicalInsight(selectedComplications(),key);}
 function scenarioData(){
- const s=document.getElementById('scenario').value,p=Math.min(state.n/18,1),b={...state.base};
- b.hr=Math.round(b.hr+rand(4));b.spo2=+(b.spo2+rand(.7)).toFixed(1);b.sys=Math.round(b.sys+rand(4));b.dia=Math.round(b.dia+rand(3));b.temp=+(b.temp+rand(.15)).toFixed(1);b.weight=+(b.weight+rand(.08)).toFixed(2);b.turb=+(b.turb+rand(2)).toFixed(1);b.uf=Math.round(b.uf+rand(35));
- let note='正常情境：觀察日常數值波動與趨勢。';
- if(s==='cloudy'){b.turb=+(70+Math.random()*20).toFixed(1);b.temp=+(37.2+Math.random()*.5).toFixed(1);note='重要警示：透析液混濁可能是腹膜炎的重要警訊。患者應立即依照透析中心指示聯絡醫療團隊，不可等待 AI 判讀。'}
- if(s==='uf'){b.uf=Math.round(200-150*p+rand(15));note='超濾量下降情境：持續下降值得進一步評估，不能單憑此數據判定原因。'}
- if(s==='fluid'){b.weight=+(70+1.8*p+rand(.08)).toFixed(2);b.sys=Math.round(120+15*p+rand(3));b.dia=Math.round(78+8*p+rand(2));note='體重與血壓上升情境：需結合症狀及臨床紀錄，由醫療團隊評估。'}
- if(s==='fever'){b.temp=+(37.7+Math.random()*.7).toFixed(1);b.hr=Math.round(85+rand(7));note='體溫升高情境：發燒可能有多種原因，請依照醫療團隊指示尋求評估。'}
- if(s==='dropout'){if(state.n%2===0)b.turb=null;else b.hr=null;note='感測器資料中斷情境：缺失值應明確標記，不可當作正常值。'}
- current=b;document.getElementById('scenarioNote').textContent=note;
- return {scenario:s,...b,time:new Date().toISOString()};
+ const selected=selectedComplications(),p=Math.min(state.n/18,1),d={...state.base};if(selected.includes('sensor'))d.spo2=null;
+ d.hr=Math.round(d.hr+rand(4));d.spo2=selected.includes('sensor')?null:+(+d.spo2+rand(.7)).toFixed(1);d.sys=Math.round(d.sys+rand(4));d.dia=Math.round(d.dia+rand(3));d.temp=+(d.temp+rand(.15)).toFixed(1);d.weight=+(d.weight+rand(.08)).toFixed(2);d.turb=+(d.turb+rand(2)).toFixed(1);d.uf=Math.round(d.uf+rand(35));
+ const notes=[];if(selected.includes('sensor'))notes.push('感測器訊號中斷：SpO₂ 顯示 Unavailable（不可用），不是 0；缺失資料不可解讀為正常或異常血氧。');
+ if(selected.includes('cloudy')){d.turb=+(70+Math.random()*20).toFixed(1);notes.push('透析液混濁可能是腹膜炎重要警訊，應立即聯絡 PD 照護團隊；清澈透析液也不能排除腹膜炎。')}
+ if(selected.includes('fever')){d.temp=+(38+Math.random()*.6).toFixed(1);d.hr=Math.round(d.hr+8+rand(3));notes.push('體溫升高：可能有多種原因，請依照醫療團隊指示尋求評估。')}
+ if(selected.includes('pain')){notes.push('腹痛：與其他症狀及透析液狀態一併評估，勿單靠模擬數據判斷。')}
+ if(selected.includes('uf')){d.uf=Math.round(35-18*p+rand(8));notes.push('淨超濾量下降：合成 UF 數值與袋內液位視覺會明顯降低；需結合透析處方、輸入輸出與臨床狀況評估。')}
+ if(selected.includes('negative')){d.uf=Math.round(-85+rand(12));notes.push('負超濾量：為合成數值示意，需臨床評估原因。')}
+ if(selected.includes('drainage')){if(!selected.includes('negative'))d.uf=Math.round(Math.min(d.uf,35+rand(20)));notes.push('引流異常：模擬引流不順／排出量不足的情境，數值並非真實量測。')}
+ if(selected.includes('fluid')){d.weight=+(d.weight+1.2+1.1*p).toFixed(2);d.sys=Math.round(d.sys+8+8*p);d.dia=Math.round(d.dia+4+5*p);notes.push('體液過多：體重、血壓及症狀需由照護團隊綜合評估。')}
+ if(selected.includes('weight')){d.weight=+(d.weight+1.0+1.2*p).toFixed(2);notes.push('體重增加：呈現合成趨勢，應參照個人基準及其他臨床資訊。')}
+ if(selected.includes('hypertension')){d.sys=Math.round(d.sys+15+rand(4));d.dia=Math.round(d.dia+8+rand(3));notes.push('血壓升高：模擬值不能取代正確量測或臨床評估。')}
+ const scenario=selected.length?selected.join('+'):'normal';
+ const note=notes.length?notes.join(' ｜ '):'正常基準：觀察日常數值波動與趨勢。未勾選臨床異常。';renderComplicationNotes(notes);renderClinicalInsight(selected);
+ return {scenario,complications:selected.map(k=>complicationLabels[k]),...d,time:new Date().toISOString(),note};
 }
-function val(id,v,unit=''){document.getElementById(id).innerHTML=(v===null?'—':v)+(unit?` <span class="metric-unit">${unit}</span>`:'')}
-function setStatus(id, level, text){const el=document.getElementById(id);el.className='status-tag'+(level==='danger'?' danger':level==='warn'?' warn':'');el.textContent=(level==='danger'?'▲ ':level==='warn'?'◆ ':'● ')+text;}
-function setReading(id, value, unit, level){const el=document.getElementById(id);el.innerHTML=(value===null?'—':value)+(unit?` <span class="metric-unit">${unit}</span>`:'');el.className='metric-value'+(level==='danger'?' reading-danger':level==='warn'?' reading-warn':'');}
-function updateUI(d){
- val('hr',d.hr,'bpm');val('spo2',d.spo2,'%');val('bp',`${d.sys}/${d.dia}`,'mmHg');val('temp',d.temp,'°C');val('weight',d.weight,'kg');val('turbidity',d.turb,'index');val('uf',d.uf,'mL');document.getElementById('effluent').textContent=d.turb===null?'Unavailable':d.turb>50?'Cloudy':'Clear';
- const hrL=d.hr===null?'warn':(d.hr<60||d.hr>100?'danger':'ok');setReading('s_hr',d.hr,'bpm',hrL);setStatus('st_hr',hrL,d.hr===null?'Data unavailable':hrL==='danger'?'Outside reference':'In range');
- const oL=d.spo2===null?'warn':(d.spo2<95?'danger':'ok');setReading('s_spo2',d.spo2,'% ',oL);setStatus('st_spo2',oL,d.spo2===null?'Data unavailable':oL==='danger'?'Below reference':'In range');
- const bL=(d.sys>=140||d.sys<90||d.dia>=90)?'danger':(d.sys>=120||d.dia>=80?'warn':'ok');setReading('s_bp',`${d.sys}/${d.dia}`,'mmHg',bL);setStatus('st_bp',bL,bL==='danger'?'Review BP':bL==='warn'?'Above optimal reference':'In range');
- const tL=d.temp>=38?'danger':(d.temp>=37.3?'warn':'ok');setReading('s_temp',d.temp,'°C',tL);setStatus('st_temp',tL,tL==='danger'?'Fever-range value':tL==='warn'?'Elevated':'In range');
- const wL=d.weight>=71?'warn':'ok';setReading('s_weight',d.weight,'kg',wL);setStatus('st_weight',wL,wL==='warn'?'Above demo baseline':'Baseline');
- setReading('s_turb',d.turb,'/ 100',d.turb===null?'warn':d.turb>50?'danger':d.turb>25?'warn':'ok');
- const turbPct=d.turb===null?0:Math.max(0,Math.min(100,d.turb));
- const turbColor=d.turb===null?'#cbd3d7':mixColor('#b9e6dc','#b87962',turbPct/100);
- const turbLiquid=document.getElementById('turbBagLiquid');turbLiquid.style.background=`linear-gradient(180deg,${turbColor}bb,${turbColor})`;turbLiquid.classList.toggle('cloudy',d.turb!==null&&d.turb>35);
- document.getElementById('turbBagLabel').textContent=d.turb===null?'資料不可用':d.turb<25?'清澈透析液':d.turb<55?'略顯混濁':'明顯混濁';
- document.getElementById('turbFill').style.width=turbPct+'%';document.getElementById('turbFill').style.background=turbColor;document.getElementById('turbIcon').textContent=d.turb===null?'⚪':d.turb>55?'⚠️':d.turb>25?'🌫️':'💧';setStatus('st_turb',d.turb===null?'warn':d.turb>50?'danger':d.turb>25?'warn':'ok',d.turb===null?'Unavailable':d.turb>50?'High turbidity':d.turb>25?'Increased turbidity':'Low turbidity');
- const cloudy=d.turb!==null&&d.turb>50;const effColor=d.turb===null?'#cbd3d7':mixColor('#b9e6dc','#9b765f',turbPct/100);document.getElementById('effBagLiquid').style.background=`linear-gradient(180deg,${effColor}bb,${effColor})`;document.getElementById('effBagLiquid').classList.toggle('cloudy',d.turb!==null&&d.turb>35);document.getElementById('effBagLabel').textContent=d.turb===null?'資料不可用':cloudy?'Cloudy appearance':'Clear appearance';document.getElementById('s_effluent').textContent=d.turb===null?'Unavailable':cloudy?'Cloudy':'Clear';document.getElementById('effIcon').textContent=d.turb===null?'⚪':cloudy?'⚠️':'💧';setStatus('st_eff',d.turb===null?'warn':cloudy?'danger':'ok',d.turb===null?'Unavailable':cloudy?'Cloudy · Contact PD team':'Clear appearance');
- const uL=d.uf<=0?'danger':d.uf<100?'warn':'ok';setReading('s_uf',d.uf,'mL',uL);document.getElementById('ufFill').style.width=Math.max(0,Math.min(100,(d.uf+100)/6))+'%';document.getElementById('ufFill').style.background=uL==='danger'?'#d9534f':uL==='warn'?'#d69a3b':'#45b7a4';document.getElementById('ufIcon').textContent=d.uf<=0?'⚠️':d.uf<100?'↘':'↕';document.getElementById('ufFlowLabel').textContent=d.uf<=0?'No positive net UF':d.uf<100?'Reduced net UF':'Positive net UF';document.getElementById('ufFlowLabel').style.color=uL==='danger'?'#c34e4e':uL==='warn'?'#b7791f':'#328b79';setStatus('st_uf',uL,uL==='danger'?'Non-positive UF':uL==='warn'?'Low demo value':'Positive UF');
- document.getElementById('monitorClock').textContent=state.running?'● LIVE SIMULATION':'MONITOR STANDBY';
- document.getElementById('lastUpdate').textContent='Last update '+new Date().toLocaleTimeString('zh-TW');drawChart();drawBedsideMonitor(d);
+function updatePatientScene(d){
+ const t=d.turb===null?null:clamp(d.turb,0,100),pct=t===null?0:t/100;
+ $('bagGradTop')?.setAttribute('stop-color',t===null?'#cbd3d7':mixColor('#f8edc6','#c18a62',pct));$('bagGradBottom')?.setAttribute('stop-color',t===null?'#cbd3d7':mixColor('#f0df9e','#9b654d',pct));
+ const level=clamp(25+Math.max(0,Number(d.uf)||0)*.25,10,85),y=385-177*level/100,liquid=$('patientBagLiquid');if(liquid){liquid.setAttribute('y',y);liquid.setAttribute('height',385-y)}
+ $('patientBagWave')?.setAttribute('d',`M139 ${y} Q158 ${y-6} 180 ${y} T225 ${y}`);$('patientBagParticles')?.setAttribute('opacity',t!==null&&t>30?Math.min(.9,(t-20)/75):0);
+ setText('sceneTurbValue',t===null?'Unavailable':`${t.toFixed(1)} / 100`);setText('sceneAppearanceValue',t===null?'Unavailable':t>50?'Cloudy':'Clear');setText('sceneUfValue',`${d.uf>0?'+':''}${d.uf} mL`);
+ setText('patientHr',d.hr??'—');setText('patientSpo2',d.spo2===null?'—':Number(d.spo2).toFixed(1));setText('patientBp',d.sys===null||d.dia===null?'—':`${d.sys}/${d.dia}`);setText('patientTemp',d.temp??'—');
+ setText('patientWeightScene',d.weight===null?'—':`${Number(d.weight).toFixed(1)} kg`);
+ setText('patientBMI',d.weight===null?'—':`${(Number(d.weight)/Math.pow(PATIENT_HEIGHT_CM/100,2)).toFixed(1)} kg/m²`);
+ $('patientHrBox')?.classList.toggle('alert',d.hr!==null&&(d.hr<50||d.hr>120));$('patientSpo2Box')?.classList.toggle('alert',d.spo2!==null&&d.spo2<92);$('patientBpBox')?.classList.toggle('alert',d.sys!==null&&(d.sys>180||d.sys<90));$('patientTempBox')?.classList.toggle('alert',d.temp!==null&&d.temp>=38);
+ const chip=(id,l,t)=>{const e=$(id);if(e){e.className='sensor-chip'+(l==='danger'?' danger':l==='warn'?' warn':'');e.textContent=(l==='danger'?'▲ ':l==='warn'?'◆ ':'● ')+t}};
+ chip('bpSensorChip','ok','BP cuff connected');chip('spoSensorChip',d.spo2===null?'warn':d.spo2<92?'danger':'ok',d.spo2===null?'Pulse oximeter · no signal':'Pulse oximeter connected');setText('bpTraceValue',d.sys===null||d.dia===null?'Unavailable':`${d.sys}/${d.dia} mmHg`);
+ setText('patientMonitorClock',state.running?'LIVE · '+new Date().toLocaleTimeString('en-US',{hour12:false}):'STANDBY');setText('patientMonitorState',state.running?'● LIVE SYNTHETIC DATA':'● SIMULATION PAUSED');
+ if($('sceneTurbValue'))$('sceneTurbValue').style.fill=t===null?'#71818d':t>50?'#b84343':'#173b48';if($('sceneUfValue'))$('sceneUfValue').style.fill=d.uf<0?'#b84343':'#173b48';
 }
-function mixColor(a,b,t){const pa=a.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16)),pb=b.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16));return '#'+pa.map((v,i)=>Math.round(v+(pb[i]-v)*Math.max(0,Math.min(1,t))).toString(16).padStart(2,'0')).join('')}
-function gaussian(x,mu,sigma){const z=(x-mu)/sigma;return Math.exp(-0.5*z*z)}
-function ecgBeat(phase){ // Stylized P-Q-R-S-T morphology, repeated once per cardiac cycle.
- return 0.13*gaussian(phase,.18,.035)-0.16*gaussian(phase,.365,.012)+1.05*gaussian(phase,.40,.010)-0.27*gaussian(phase,.435,.014)+0.34*gaussian(phase,.69,.085);
+function updateUI(d){current={...d};
+ const cloudy=d.turb!==null&&d.turb>50, t=d.turb===null?null:clamp(d.turb,0,100), tp=t===null?0:t/100;
+ const ec=d.turb===null?'#cbd3d7':mixColor('#b9e6dc','#9b765f',tp), ufLevel=d.uf===null?50:clamp(25+Math.max(0,Number(d.uf)||0)*.25,10,85);
+ setText('effluent',d.turb===null?'Unavailable':cloudy?'Cloudy':'Clear');
+ setText('lastUpdate','Last update '+new Date().toLocaleTimeString('zh-TW'));
+ const note=d.note||'正常情境：觀察日常數值波動與趨勢。';setText('scenarioNote',note);
+ const setBg=(id,val)=>{const el=$(id);if(el)el.style.background=val};
+ const toggleClass=(id,cls,on)=>{const el=$(id);if(el)el.classList.toggle(cls,on)};
+ setBg('turbBagLiquid',`linear-gradient(180,${ec}bb,${ec})`);toggleClass('turbBagLiquid','cloudy',t!==null&&t>35);
+ setText('turbBagLabel',t===null?'資料不可用':t<25?'清澈透析液':t<55?'略顯混濁':'明顯混濁');
+ const turbFill=$('turbFill');if(turbFill){turbFill.style.width=tp+'%';turbFill.style.background=ec;}
+ setText('turbIcon',t===null?'⚪':t>55?'⚠️':t>25?'🌫️':'💧');
+ setBg('effBagLiquid',`linear-gradient(180,${ec}bb,${ec})`);toggleClass('effBagLiquid','cloudy',t!==null&&t>35);
+ setText('effBagLabel',t===null?'資料不可用':cloudy?'Cloudy appearance':'Clear appearance');setText('s_effluent',t===null?'Unavailable':cloudy?'Cloudy':'Clear');setText('effIcon',t===null?'⚪':cloudy?'⚠️':'💧');
+ const bag=$('patientBagLiquid'),wave=$('patientBagWave');if(bag){const y=385-177*ufLevel/100;bag.setAttribute('y',y);bag.setAttribute('height',385-y);if(wave)wave.setAttribute('d',`M139 ${y} Q158 ${y-6} 180 ${y} T225 ${y}`)}
+ const particles=$('patientBagParticles');if(particles)particles.setAttribute('opacity',t!==null&&t>30?Math.min(.9,(t-20)/75):0);
+ setText('sceneTurbValue',t===null?'Unavailable':`${t.toFixed(1)} / 100`);setText('sceneAppearanceValue',t===null?'Unavailable':cloudy?'Cloudy':'Clear');setText('sceneUfValue',d.uf===null?'Unavailable':`${d.uf>0?'+':''}${d.uf} mL`);
+ setText('patientHr',d.hr??'—');setText('patientSpo2',d.spo2===null?'—':Number(d.spo2).toFixed(1));setText('patientBp',d.sys===null||d.dia===null?'—':`${d.sys}/${d.dia}`);setText('patientTemp',d.temp??'—');
+ setText('patientWeightScene',d.weight===null?'—':`${Number(d.weight).toFixed(1)} kg`);setText('patientBMI',d.weight===null?'—':`${(Number(d.weight)/Math.pow(PATIENT_HEIGHT_CM/100,2)).toFixed(1)} kg/m²`);
+ const alertClass=(id,on)=>toggleClass(id,'alert',on);
+ alertClass('patientHrBox',d.hr!==null&&(d.hr<50||d.hr>120));alertClass('patientSpo2Box',d.spo2!==null&&d.spo2<92);alertClass('patientBpBox',d.sys!==null&&(d.sys>180||d.sys<90));alertClass('patientTempBox',d.temp!==null&&d.temp>=38);
+ const chip=(id,l,label)=>{const el=$(id);if(el){el.className='sensor-chip'+(l==='danger'?' danger':l==='warn'?' warn':'');el.textContent=(l==='danger'?'▲ ':l==='warn'?'◆ ':'● ')+label}};
+ chip('bpSensorChip','ok','BP cuff connected');chip('spoSensorChip',d.spo2===null?'warn':d.spo2<92?'danger':'ok',d.spo2===null?'Pulse oximeter · no signal':'Pulse oximeter connected');setText('bpTraceValue',d.sys===null||d.dia===null?'Unavailable':`${d.sys}/${d.dia} mmHg`);
+ setText('patientMonitorClock',state.running?'LIVE · '+new Date().toLocaleTimeString('en-US',{hour12:false}):'STANDBY');setText('patientMonitorState',state.running?'● LIVE SYNTHETIC DATA':'● SIMULATION PAUSED');
+ const sceneT=$('sceneTurbValue'),sceneU=$('sceneUfValue');if(sceneT)sceneT.style.fill=t===null?'#71818d':t>50?'#b84343':'#173b48';if(sceneU)sceneU.style.fill=d.uf<0?'#b84343':'#173b48';
+ setText('monitorClock',state.running?'● LIVE SIMULATION':'MONITOR STANDBY');drawChart();
 }
-function drawBedsideMonitor(d=current){const c=document.getElementById('bedsideCanvas');if(!c)return;const ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#081820';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#17343b';ctx.lineWidth=1;for(let x=0;x<=w;x+=25){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<=h;y+=22){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
- const hr=d.hr??76,secondsShown=5.2,beatsPerSecond=hr/60;
- const traces=[{y:48,color:'#55e6a5',amp:28,type:'ecg'},{y:112,color:'#54c9ef',amp:17,type:'pleth'},{y:176,color:'#f3c76b',amp:9,type:'resp'}];
- traces.forEach(tr=>{ctx.beginPath();ctx.strokeStyle=tr.color;ctx.lineWidth=2;for(let x=0;x<w;x+=2){const seconds=(x/w)*secondsShown;const phase=(seconds*beatsPerSecond)%1;let v=0;if(tr.type==='ecg'){v=ecgBeat(phase)*tr.amp}else if(tr.type==='pleth'){const p=(seconds*beatsPerSecond+.12)%1;v=(.78*gaussian(p,.30,.10)+.18*gaussian(p,.48,.055))*tr.amp}else{v=Math.sin(seconds*2*Math.PI*.25)*tr.amp}const yy=tr.y-v;if(x===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy)}ctx.stroke()});
- // P-Q-R-S-T labels on the first representative beat for educational orientation.
- const labels=[['P',.18],['Q',.365],['R',.40],['S',.435],['T',.69]];ctx.font='10px Arial';ctx.fillStyle='#a8d9c5';labels.forEach(([label,phase])=>{const x=phase/beatsPerSecond/secondsShown*w;if(x>12&&x<w-125)ctx.fillText(label,x-3,12)});
- ctx.fillStyle='#d7f5ef';ctx.font='bold 22px Arial';ctx.fillText(d.hr==null?'--':String(d.hr),w-105,42);ctx.font='11px Arial';ctx.fillStyle='#8fcdb3';ctx.fillText('HR',w-105,58);ctx.fillStyle='#54c9ef';ctx.font='bold 20px Arial';ctx.fillText(d.spo2==null?'--':String(d.spo2),w-105,108);ctx.font='11px Arial';ctx.fillText('SpO₂',w-105,123);ctx.fillStyle='#f3c76b';ctx.font='bold 18px Arial';ctx.fillText(`${d.sys??'--'}/${d.dia??'--'}`,w-105,174);ctx.font='11px Arial';ctx.fillText('NIBP*',w-105,190);
-}
+function drawChart(){const a=state.records.slice(-12);if(a.length<2)return;const v=a.map(x=>x.hr??0),mn=Math.min(...v)-5,mx=Math.max(...v)+5,p=v.map((x,i)=>[i*600/(v.length-1),160-(x-mn)/(mx-mn||1)*125]),d=p.map((x,i)=>(i?'L':'M')+x[0]+' '+x[1]).join(' ');$('linePath')?.setAttribute('d',d);$('areaPath')?.setAttribute('d',d+' L600 180 L0 180 Z')}
+function tick(){const d=scenarioData();state.n++;state.records.push(d);if(window.PDGuardianDataContract){state.normalizedRecords.push(window.PDGuardianDataContract.buildRecord(d,{patient_id:'PD_SIM_001',session_id:'sess_local',elapsed_sec:state.n,complications:selectedComplications(),update_interval_sec:Number($('speed').value)/1000,running:state.running,source:'virtual_simulator'}));}updateUI(d);const r=document.createElement('tr');r.innerHTML=`<td style="padding:9px;border-top:1px solid #eef2f3">${new Date(d.time).toLocaleTimeString()}</td><td>${d.hr??'—'}</td><td>${d.sys===null||d.dia===null?'—':d.sys+'/'+d.dia}</td><td>${d.temp??'—'}</td><td>${d.turb??'—'}</td><td>${d.uf??'—'}</td><td>${d.scenario}</td>`;if(state.records.length===1)$('log').innerHTML='';$('log').prepend(r);while($('log').children.length>30)$('log').lastElementChild.remove();setText('recordCount',state.records.length+' records');setText('historySummary',`本次瀏覽器工作階段已產生 ${state.records.length} 筆合成資料。`)}
+function toggleSimulation(){if(state.running){clearInterval(state.timer);state.timer=null;state.running=false;$('startBtn').textContent='▶ Resume'}else{if(!state.records.length)tick();state.running=true;$('startBtn').textContent='Ⅱ Pause';state.timer=setInterval(tick,Number($('speed').value))}updatePatientScene(current);setText('monitorClock',state.running?'● LIVE SIMULATION':'MONITOR STANDBY')}
+function resetSimulation(){activePresetKey='';if($('presetSelect'))$('presetSelect').value='';document.querySelectorAll('.complication').forEach(x=>x.checked=false);renderComplicationNotesForSelection();clearInterval(state.timer);state.timer=null;state.running=false;state.records=[];state.normalizedRecords=[];state.n=0;current={...state.base};$('startBtn').textContent='▶ Start';$('log').innerHTML='<tr><td colspan="7" class="empty">按下 Start 開始模擬</td></tr>';setText('recordCount','0 records');setText('historySummary','目前尚無模擬紀錄。');updateUI({...state.base,note:'正常情境：觀察日常數值波動與趨勢。'})}
+$('speed').addEventListener('change',()=>{if(state.running){clearInterval(state.timer);state.timer=setInterval(tick,Number($('speed').value))}});
+document.querySelectorAll('.complication').forEach(x=>x.addEventListener('change',()=>{state.n=0;activePresetKey='';if($('presetSelect'))$('presetSelect').value='';renderComplicationNotesForSelection();if(!state.running)updateUI(scenarioData())}));$('presetSelect').addEventListener('change',e=>{const key=e.target.value;if(key){applyPreset(key);if(!state.running)updateUI(scenarioData())}});
+function downloadCSV(){if(!state.records.length){alert('請先開始模擬，產生資料後再匯出。');return}const keys=['time','scenario','hr','spo2','sys','dia','temp','weight','turb','uf'],lines=[keys.join(','),...state.records.map(r=>keys.map(k=>r[k]??'').join(','))],blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pd_guardian_simulation.csv';a.click();URL.revokeObjectURL(url)}
 
-function drawChart(){let arr=state.records.slice(-12);if(arr.length<2)return;let vals=arr.map(x=>x.hr??0),min=Math.min(...vals)-5,max=Math.max(...vals)+5;let pts=vals.map((v,i)=>[i*600/(vals.length-1),160-(v-min)/(max-min||1)*125]);let d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');document.getElementById('linePath').setAttribute('d',d);document.getElementById('areaPath').setAttribute('d',d+' L600 180 L0 180 Z')}
-function tick(){let d=scenarioData();state.records.push(d);state.n++;updateUI(d);const row=document.createElement('tr');row.innerHTML=`<td style="padding:9px;border-top:1px solid #eef2f3">${new Date(d.time).toLocaleTimeString()}</td><td>${d.hr??'—'}</td><td>${d.sys}/${d.dia}</td><td>${d.temp}</td><td>${d.turb??'—'}</td><td>${d.uf}</td><td>${d.scenario}</td>`;const log=document.getElementById('log');if(state.records.length===1)log.innerHTML='';log.prepend(row);while(log.children.length>30)log.removeChild(log.lastChild);document.getElementById('recordCount').textContent=state.records.length+' records';document.getElementById('historySummary').textContent=`本次瀏覽器工作階段已產生 ${state.records.length} 筆合成資料。可至 Simulator 匯出 CSV。`}
-function toggleSimulation(){if(state.running){clearInterval(state.timer);state.running=false;document.getElementById('startBtn').textContent='▶ Resume'}else{tick();state.running=true;document.getElementById('startBtn').textContent='Ⅱ Pause';state.timer=setInterval(tick,+document.getElementById('speed').value)}}
-function resetSimulation(){clearInterval(state.timer);state.running=false;state.records=[];state.n=0;current={...state.base};document.getElementById('startBtn').textContent='▶ Start';document.getElementById('log').innerHTML='<tr><td colspan="7" class="empty">按下 Start 開始模擬</td></tr>';document.getElementById('recordCount').textContent='0 records';document.getElementById('historySummary').textContent='目前尚無模擬紀錄。請至 Virtual Simulator 開始產生資料。';updateUI({...state.base,sys:120,dia:78});}
-document.getElementById('speed').addEventListener('change',()=>{if(state.running){clearInterval(state.timer);state.timer=setInterval(tick,+document.getElementById('speed').value)}});
-function downloadCSV(){if(!state.records.length){alert('請先開始模擬，產生資料後再匯出。');return}const keys=['time','scenario','hr','spo2','sys','dia','temp','weight','turb','uf'];const lines=[keys.join(','),...state.records.map(r=>keys.map(k=>r[k]??'').join(','))];const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pd_guardian_simulation.csv';a.click();URL.revokeObjectURL(a.href)}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const names={overview:'Overview',monitor:'Patient Monitoring',simulator:'Virtual Patient Simulator',ai:'AI Analysis',education:'Patient Education',history:'History & Reports'};document.getElementById('pageTitle').textContent=names[id];if(id==='monitor')renderMonitor()}
+function downloadJSON(){if(!state.normalizedRecords.length){alert('請先開始模擬，產生資料後再匯出。');return}const payload={schema_version:'1.1.0',exported_at:new Date().toISOString(),records:state.normalizedRecords},blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pd_guardian_data_contract.json';a.click();URL.revokeObjectURL(url)}
+function showPage(id){const pid=id==='simulator'?'monitor':id;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===pid));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===pid));const names={overview:'Overview',monitor:'Live Monitoring',ai:'AI Analysis',education:'Patient Education',history:'History & Reports'};setText('pageTitle',names[pid]||'Live Monitoring')}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function renderMonitor(){const vals=[['Heart Rate',current.hr,'bpm'],['SpO₂',current.spo2,'%'],['Blood Pressure',`${current.sys}/${current.dia}`,'mmHg'],['Temperature',current.temp,'°C'],['Body Weight',current.weight,'kg'],['Turbidity',current.turb,'index'],['Net UF',current.uf,'mL'],['Effluent',current.turb===null?'Unavailable':current.turb>50?'Cloudy':'Clear','']];document.getElementById('monitorGrid').innerHTML=vals.map(v=>`<div class="card"><div class="metric-top">${v[0]}</div><div class="metric-value">${v[1]??'—'} <span class="metric-unit">${v[2]}</span></div></div>`).join('')}
-updateUI({...state.base,sys:120,dia:78});
+/* Persistent rolling ECG buffer; RAF clock is independent of simulation timer. */
+const ecg={canvas:null,ctx:null,raf:0,lastSample:0,phase:0,rr:60000/76,buffer:[],rate:120};
+function beat(p){const g=(x,m,s)=>Math.exp(-.5*Math.pow((x-m)/s,2));return .13*g(p,.18,.035)-.16*g(p,.365,.012)+1.05*g(p,.40,.010)-.27*g(p,.435,.014)+.34*g(p,.69,.085)}
+function resizeECG(){if(!ecg.canvas)return;const r=ecg.canvas.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1),w=Math.max(320,Math.round(r.width*dpr)),h=Math.max(120,Math.round(r.height*dpr));if(ecg.canvas.width!==w||ecg.canvas.height!==h){ecg.canvas.width=w;ecg.canvas.height=h;ecg.buffer=Array.from({length:w},()=>0)}}
+function initECG(){ecg.canvas=$('patientEcgCanvas');if(!ecg.canvas)return;ecg.ctx=ecg.canvas.getContext('2d');resizeECG();ecg.buffer=Array.from({length:ecg.canvas.width},()=>0);ecg.lastSample=performance.now();ecg.rr=60000/clamp(current.hr??76,35,180);ecg.raf=requestAnimationFrame(ecgFrame)}
+
+const bpTrace={canvas:null,ctx:null,buffer:[],phase:0,lastTime:0,width:0};
+function resizeBPTrace(){const c=$('patientBpCanvas');if(!c)return;bpTrace.canvas=c;bpTrace.ctx=c.getContext('2d');const r=c.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1),w=Math.max(320,Math.round(r.width*dpr)),h=Math.max(80,Math.round(r.height*dpr));if(c.width!==w||c.height!==h){c.width=w;c.height=h;bpTrace.width=w;bpTrace.buffer=Array.from({length:w},()=>0)}}
+function drawBPTrace(now){
+ resizeBPTrace();const c=bpTrace.canvas;if(!c)return;const ctx=bpTrace.ctx,w=c.width,h=c.height;
+ const dt=bpTrace.lastTime?Math.min(100,now-bpTrace.lastTime):0;bpTrace.lastTime=now;
+ const hr=clamp(current.hr??76,35,180),period=60/hr;
+ const sys=current.sys??120,dia=current.dia??78,pulse=Math.max(12,sys-dia);
+ // Match ECG horizontal sweep rate (120 samples/s) and pulse frequency to HR.
+ const samplesPerFrame=Math.max(1,Math.round((dt/1000)*ecg.rate));
+ for(let k=0;k<samplesPerFrame;k++){bpTrace.phase=(bpTrace.phase+1/ecg.rate/period)%1;const phase=bpTrace.phase;let pressure;
+ // Stylized arterial pulse: sharp systolic rise, decay, dicrotic notch and rebound.
+ if(phase<.08){const q=phase/.08;pressure=dia+pulse*(.5-.5*Math.cos(Math.PI*q));}
+ else if(phase<.24){const q=(phase-.08)/.16;pressure=sys-pulse*.12*q;}
+ else if(phase<.40){const q=(phase-.24)/.16;pressure=sys-pulse*.12-pulse*.48*q;}
+ else if(phase<.46){const q=(phase-.40)/.06;pressure=sys-pulse*.60-pulse*.13*Math.sin(Math.PI*q);}
+ else {const q=(phase-.46)/.54;pressure=dia+pulse*.27*Math.exp(-4*q);}
+ bpTrace.buffer.push(clamp((pressure-40)/180,0,1));}
+ while(bpTrace.buffer.length>w)bpTrace.buffer.shift();
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#071a22';ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='#16333d';ctx.lineWidth=1;for(let yy=0;yy<=h;yy+=h/4){ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke()}
+ ctx.strokeStyle='#54c9ef';ctx.lineWidth=Math.max(1.3,w/650);ctx.beginPath();for(let i=0;i<bpTrace.buffer.length;i++){const px=w-bpTrace.buffer.length+i,py=h-(bpTrace.buffer[i]*(h*.78)+h*.1);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.stroke();
+ ctx.fillStyle='#9ed9e6';ctx.font=`${Math.max(10,h*.12)}px Arial`;ctx.fillText('SYNTHETIC ARTERIAL PULSE · HR-SYNCHRONIZED',10,h*.18);
+}
+function ecgFrame(now){resizeECG();drawBPTrace(now);const step=1000/ecg.rate;let n=Math.floor((now-ecg.lastSample)/step);n=Math.min(n,Math.ceil(ecg.rate*.25));for(let i=0;i<n;i++){ecg.phase+=step/ecg.rr;if(ecg.phase>=1){ecg.phase-=1;if(current.hr!==null)ecg.rr=60000/clamp(current.hr,35,180)}ecg.buffer.push(current.hr===null?null:beat(ecg.phase));if(ecg.buffer.length>ecg.canvas.width)ecg.buffer.shift()}ecg.lastSample+=n*step;drawECG();ecg.raf=requestAnimationFrame(ecgFrame)}
+function drawECG(){const c=ecg.canvas,x=ecg.ctx,w=c.width,h=c.height;x.clearRect(0,0,w,h);x.fillStyle='#081820';x.fillRect(0,0,w,h);x.strokeStyle='#17343b';x.lineWidth=1;for(let a=0;a<=w;a+=Math.max(12,w/50)){x.beginPath();x.moveTo(a,0);x.lineTo(a,h);x.stroke()}for(let a=0;a<=h;a+=Math.max(12,h/8)){x.beginPath();x.moveTo(0,a);x.lineTo(w,a);x.stroke()}if(current.hr===null){x.fillStyle='#f0c36b';x.font=`${Math.max(12,h*.09)}px Arial`;x.fillText('ECG / HR SIGNAL UNAVAILABLE',12,h/2)}else{x.beginPath();x.strokeStyle='#55e6a5';x.lineWidth=Math.max(1.5,w/500);x.lineJoin='round';x.lineCap='round';const start=Math.max(0,ecg.buffer.length-w);for(let a=0;a<w;a++){const v=ecg.buffer[start+a]??0,y=h*.48-v*h*.28;if(a===0)x.moveTo(a,y);else x.lineTo(a,y)}x.stroke()}x.fillStyle='#d7f5ef';x.font=`bold ${Math.max(16,h*.14)}px Arial`;x.fillText(current.hr===null?'--':String(current.hr),w-88,h*.30);x.fillStyle='#8fcdb3';x.font=`${Math.max(10,h*.07)}px Arial`;x.fillText('HR',w-88,h*.39);x.fillStyle='#54c9ef';x.font=`bold ${Math.max(15,h*.12)}px Arial`;x.fillText(current.spo2===null?'--':String(current.spo2),w-88,h*.77);x.font=`${Math.max(10,h*.07)}px Arial`;x.fillText('SpO₂',w-88,h*.86)}
+window.addEventListener('resize',()=>{resizeECG();resizeBPTrace()});
+function startApp(){renderComplicationNotesForSelection();renderClinicalInsight([]);updateUI({...state.base,note:'正常情境：觀察日常數值波動與趨勢。'});initECG()}startApp();
 </script>
 </body>
 </html>

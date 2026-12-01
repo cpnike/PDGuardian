@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "rec_demo_001",
+  "patient_id": "PD_SIM_001",
+  "session_id": "sess_demo_001",
+  "timestamp": "2026-12-02T00:00:00Z",
+  "elapsed_sec": 120,
+  "source": "virtual_simulator",
+  "vitals": {
+    "heart_rate_bpm": 82,
+    "systolic_bp_mmhg": 128,
+    "diastolic_bp_mmhg": 76,
+    "spo2_percent": 98,
+    "temperature_c": 36.8
+  },
+  "dialysis": {
+    "fill_volume_ml": 2000,
+    "drain_volume_ml": 2100,
+    "net_uf_ml": 100,
+    "effluent_status": "clear",
+    "effluent_turbidity_index": 0.08,
+    "dialysis_phase": "unknown"
+  },
+  "body": {
+    "weight_kg": 62.4,
+    "height_cm": 164,
+    "bmi": 23.2,
+    "baseline_weight_kg": 61.8,
+    "weight_change_kg": 0.6
+  },
+  "sensors": {
+    "ecg": {
+      "status": "online",
+      "last_update": "2026-12-02T00:00:00Z",
+      "error_code": null,
+      "quality": 1
+    },
+    "spo2": {
+      "status": "online",
+      "last_update": "2026-12-02T00:00:00Z",
+      "error_code": null,
+      "quality": 1
+    },
+    "bp": {
+      "status": "online",
+      "last_update": "2026-12-02T00:00:00Z",
+      "error_code": null,
+      "quality": 1
+    },
+    "temperature": {
+      "status": "online",
+      "last_update": "2026-12-02T00:00:00Z",
+      "error_code": null,
+      "quality": 1
+    },
+    "weight": {
+      "status": "online",
+      "last_update": "2026-12-02T00:00:00Z",
+      "error_code": null,
+      "quality": 1
+    },
+    "dialysis": {
+      "status": "online",
+      "last_update": "2026-12-02T00:00:00Z",
+      "error_code": null,
+      "quality": 1
+    }
+  },
+  "simulation": {
+    "running": true,
+    "update_interval_sec": 1,
+    "preset": null,
+    "complications": [],
+    "simulation_mode": "normal"
+  },
+  "data_quality": {
+    "overall": "valid",
+    "missing_fields": [],
+    "warnings": []
+  },
+  "ai": null,
+  "alerts": []
+}
