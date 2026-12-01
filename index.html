@@ -37,6 +37,14 @@
 .monitor-reading{background:#102b35;border:1px solid #24434b;border-radius:9px;padding:8px 9px;min-width:0}
 .monitor-reading span{display:block;color:#91aeb4;font-size:9px;margin-bottom:4px}.monitor-reading strong{font-size:18px;letter-spacing:-.4px;color:#f1fbf8}.monitor-reading small{font-size:9px;color:#9bb4b8;margin-left:3px}
 .monitor-reading.alert strong{color:#ff8d83}
+.bp-status-label{font-size:10px;font-weight:700;margin-top:5px;color:#a9c7c7}
+.monitor-reading.bp-normal .bp-status-label{color:#71d5a7}
+.monitor-reading.bp-elevated .bp-status-label{color:#e8c76c}
+.monitor-reading.bp-warning .bp-status-label{color:#f0ad5e}
+.monitor-reading.bp-abnormal .bp-status-label{color:#ff9a55}
+.monitor-reading.bp-critical .bp-status-label{color:#ff817e}
+.monitor-reading.bp-low .bp-status-label{color:#ff9a55}
+
 .patient-sensor-status{display:flex;flex-wrap:wrap;gap:7px}.sensor-chip{font-size:9px;border-radius:20px;padding:5px 8px;background:#edf6f3;color:#347963}.sensor-chip.warn{background:#fff3e5;color:#a66a12}.sensor-chip.danger{background:#fff0ef;color:#b84343}
 .profile-card{margin-top:14px;padding:15px 17px}.profile-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.profile-head h3{font-size:13px;margin:0}.profile-head span{font-size:10px;color:var(--muted)}
 .profile-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.profile-item{background:#f6f9fa;border-radius:9px;padding:10px 11px}.profile-item span{display:block;font-size:9px;color:#82919a;margin-bottom:5px}.profile-item strong{font-size:14px;color:#263f4b}
@@ -67,6 +75,14 @@ body{font-size:14px}
 .section-head h3{font-size:16px}.chart-head h3{font-size:15px}.alert strong{font-size:12px}.alert p{font-size:11px}.module h4{font-size:13px}.comp-option b{font-size:11px}.complication-heading{font-size:13px}
 .patient-monitor-screen .monitor-head{font-size:11px}.bp-trace-head{font-size:10px}.bp-trace-head strong{font-size:12px}.monitor-reading strong{font-size:19px}
 .monitor-reading.alert{background:#2b2026;border-color:#8f4144}.monitor-reading.alert strong{color:#ff8d83}
+.bp-status-label{font-size:10px;font-weight:700;margin-top:5px;color:#a9c7c7}
+.monitor-reading.bp-normal .bp-status-label{color:#71d5a7}
+.monitor-reading.bp-elevated .bp-status-label{color:#e8c76c}
+.monitor-reading.bp-warning .bp-status-label{color:#f0ad5e}
+.monitor-reading.bp-abnormal .bp-status-label{color:#ff9a55}
+.monitor-reading.bp-critical .bp-status-label{color:#ff817e}
+.monitor-reading.bp-low .bp-status-label{color:#ff9a55}
+
 /* Progressive BP monitor feedback */
 .monitor-reading.bp-elevated{background:#282a22;border-color:#8a783d}.monitor-reading.bp-elevated strong{color:#e8c76c}
 .monitor-reading.bp-warning{background:#302820;border-color:#b17a39}.monitor-reading.bp-warning strong{color:#f0ad5e}
@@ -213,7 +229,7 @@ body{font-size:14px}
           <div class="monitor-readings">
             <div class="monitor-reading" id="patientHrBox"><span>HEART RATE</span><strong id="patientHr">76</strong><small>bpm</small></div>
             <div class="monitor-reading" id="patientSpo2Box"><span>SpO₂</span><strong id="patientSpo2">98</strong><small>%</small></div>
-            <div class="monitor-reading" id="patientBpBox"><span>BLOOD PRESSURE</span><strong id="patientBp">120/78</strong><small>mmHg</small></div>
+            <div class="monitor-reading bp-normal" id="patientBpBox"><span>BLOOD PRESSURE</span><strong id="patientBp">120/78</strong><small>mmHg</small><div class="bp-status-label" id="patientBpStatus">● Normal</div></div>
             <div class="monitor-reading" id="patientTempBox"><span>TEMPERATURE</span><strong id="patientTemp">36.6</strong><small>°C</small></div>
           </div>
           <div class="monitor-note">ECG 為規則 P–Q–R–S–T 數學合成波形；所有數據均為模擬值，非診斷級監測。</div>
@@ -324,9 +340,9 @@ function scenarioData(){
  if(selected.includes('uf')){d.uf=Math.round(35-18*p+rand(8));notes.push('淨超濾量下降：合成 UF 數值與袋內液位視覺會明顯降低；需結合透析處方、輸入輸出與臨床狀況評估。')}
  if(selected.includes('negative')){d.uf=Math.round(-85+rand(12));notes.push('負超濾量：為合成數值示意，需臨床評估原因。')}
  if(selected.includes('drainage')){if(!selected.includes('negative'))d.uf=Math.round(Math.min(d.uf,35+rand(20)));notes.push('引流異常：模擬引流不順／排出量不足的情境，數值並非真實量測。')}
- if(selected.includes('fluid')){d.weight=+(d.weight+1.2+1.1*p).toFixed(2);d.sys=Math.round(d.sys+8+8*p);d.dia=Math.round(d.dia+4+5*p);notes.push('體液過多：體重、血壓及症狀需由照護團隊綜合評估。')}
+ if(selected.includes('fluid')){d.weight=+(d.weight+1.2+1.1*p).toFixed(2);d.sys=Math.round(d.sys+20+25*p);d.dia=Math.round(d.dia+10+15*p);notes.push('體液過多：體重、血壓及症狀需由照護團隊綜合評估。')}
  if(selected.includes('weight')){d.weight=+(d.weight+1.0+1.2*p).toFixed(2);notes.push('體重增加：呈現合成趨勢，應參照個人基準及其他臨床資訊。')}
- if(selected.includes('hypertension')){d.sys=Math.round(d.sys+15+rand(4));d.dia=Math.round(d.dia+8+rand(3));notes.push('血壓升高：模擬值不能取代正確量測或臨床評估。')}
+ if(selected.includes('hypertension')){d.sys=Math.round(d.sys+35+15*p+rand(3));d.dia=Math.round(d.dia+20+10*p+rand(2));notes.push('血壓升高：模擬值較基準明顯上升；模擬值不能取代正確量測或臨床評估。')}
  const scenario=selected.length?selected.join('+'):'normal';
  const note=notes.length?notes.join(' ｜ '):'正常基準：觀察日常數值波動與趨勢。未勾選臨床異常。';renderComplicationNotes(notes);renderClinicalInsight(selected);
  return {scenario,complications:selected.map(k=>complicationLabels[k]),...d,time:new Date().toISOString(),note};
@@ -345,7 +361,9 @@ function setBPMonitorLevel(sys,dia){
  const el=$('patientBpBox');if(!el)return;
  const levels=['bp-normal','bp-elevated','bp-warning','bp-abnormal','bp-critical','bp-low'];
  el.classList.remove('alert',...levels);
- el.classList.add(bpLevel(sys,dia));
+ const level=bpLevel(sys,dia);el.classList.add(level);
+ const labels={'bp-normal':'● Normal','bp-elevated':'● Mild Elevation','bp-warning':'◆ Warning','bp-abnormal':'▲ Abnormal','bp-critical':'▲ Critical','bp-low':'▼ Low'};
+ setText('patientBpStatus',labels[level]||'BP status');
 }
 function updatePatientScene(d){
  const t=d.turb===null?null:clamp(d.turb,0,100),pct=t===null?0:t/100;
@@ -404,30 +422,26 @@ function beat(p){const g=(x,m,s)=>Math.exp(-.5*Math.pow((x-m)/s,2));return .13*g
 function resizeECG(){if(!ecg.canvas)return;const r=ecg.canvas.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1),w=Math.max(320,Math.round(r.width*dpr)),h=Math.max(120,Math.round(r.height*dpr));if(ecg.canvas.width!==w||ecg.canvas.height!==h){ecg.canvas.width=w;ecg.canvas.height=h;ecg.buffer=Array.from({length:w},()=>0)}}
 function initECG(){ecg.canvas=$('patientEcgCanvas');if(!ecg.canvas)return;ecg.ctx=ecg.canvas.getContext('2d');resizeECG();ecg.buffer=Array.from({length:ecg.canvas.width},()=>0);ecg.lastSample=performance.now();ecg.rr=60000/clamp(current.hr??76,35,180);ecg.raf=requestAnimationFrame(ecgFrame)}
 
-const bpTrace={canvas:null,ctx:null,buffer:[],phase:0,lastTime:0,width:0};
+const bpTrace={canvas:null,ctx:null,buffer:[],width:0};
 function resizeBPTrace(){const c=$('patientBpCanvas');if(!c)return;bpTrace.canvas=c;bpTrace.ctx=c.getContext('2d');const r=c.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1),w=Math.max(320,Math.round(r.width*dpr)),h=Math.max(80,Math.round(r.height*dpr));if(c.width!==w||c.height!==h){c.width=w;c.height=h;bpTrace.width=w;bpTrace.buffer=Array.from({length:w},()=>0)}}
-function drawBPTrace(now){
- resizeBPTrace();const c=bpTrace.canvas;if(!c)return;const ctx=bpTrace.ctx,w=c.width,h=c.height;
- const dt=bpTrace.lastTime?Math.min(100,now-bpTrace.lastTime):0;bpTrace.lastTime=now;
- const hr=clamp(current.hr??76,35,180),period=60/hr;
- const sys=current.sys??120,dia=current.dia??78,pulse=Math.max(12,sys-dia);
- // Match ECG horizontal sweep rate (120 samples/s) and pulse frequency to HR.
- const samplesPerFrame=Math.max(1,Math.round((dt/1000)*ecg.rate));
- for(let k=0;k<samplesPerFrame;k++){bpTrace.phase=(bpTrace.phase+1/ecg.rate/period)%1;const phase=bpTrace.phase;let pressure;
- // Stylized arterial pulse: sharp systolic rise, decay, dicrotic notch and rebound.
+function arterialPulseAtPhase(phase,sys,dia){
+ const pulse=Math.max(12,sys-dia);let pressure;
  if(phase<.08){const q=phase/.08;pressure=dia+pulse*(.5-.5*Math.cos(Math.PI*q));}
  else if(phase<.24){const q=(phase-.08)/.16;pressure=sys-pulse*.12*q;}
  else if(phase<.40){const q=(phase-.24)/.16;pressure=sys-pulse*.12-pulse*.48*q;}
  else if(phase<.46){const q=(phase-.40)/.06;pressure=sys-pulse*.60-pulse*.13*Math.sin(Math.PI*q);}
  else {const q=(phase-.46)/.54;pressure=dia+pulse*.27*Math.exp(-4*q);}
- bpTrace.buffer.push(clamp((pressure-40)/180,0,1));}
+ return clamp((pressure-40)/180,0,1);
+}
+function drawBPTrace(){
+ resizeBPTrace();const c=bpTrace.canvas;if(!c)return;const ctx=bpTrace.ctx,w=c.width,h=c.height;
  while(bpTrace.buffer.length>w)bpTrace.buffer.shift();
  ctx.clearRect(0,0,w,h);ctx.fillStyle='#071a22';ctx.fillRect(0,0,w,h);
  ctx.strokeStyle='#16333d';ctx.lineWidth=1;for(let yy=0;yy<=h;yy+=h/4){ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke()}
  ctx.strokeStyle='#54c9ef';ctx.lineWidth=Math.max(1.3,w/650);ctx.beginPath();for(let i=0;i<bpTrace.buffer.length;i++){const px=w-bpTrace.buffer.length+i,py=h-(bpTrace.buffer[i]*(h*.78)+h*.1);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.stroke();
  ctx.fillStyle='#9ed9e6';ctx.font=`${Math.max(10,h*.12)}px Arial`;ctx.fillText('SYNTHETIC ARTERIAL PULSE · HR-SYNCHRONIZED',10,h*.18);
 }
-function ecgFrame(now){resizeECG();drawBPTrace(now);const step=1000/ecg.rate;let n=Math.floor((now-ecg.lastSample)/step);n=Math.min(n,Math.ceil(ecg.rate*.25));for(let i=0;i<n;i++){ecg.phase+=step/ecg.rr;if(ecg.phase>=1){ecg.phase-=1;if(current.hr!==null)ecg.rr=60000/clamp(current.hr,35,180)}ecg.buffer.push(current.hr===null?null:beat(ecg.phase));if(ecg.buffer.length>ecg.canvas.width)ecg.buffer.shift()}ecg.lastSample+=n*step;drawECG();ecg.raf=requestAnimationFrame(ecgFrame)}
+function ecgFrame(now){resizeECG();resizeBPTrace();const step=1000/ecg.rate;let n=Math.floor((now-ecg.lastSample)/step);n=Math.min(n,Math.ceil(ecg.rate*.25));for(let i=0;i<n;i++){ecg.phase+=step/ecg.rr;if(ecg.phase>=1){ecg.phase-=1;if(current.hr!==null)ecg.rr=60000/clamp(current.hr,35,180)}ecg.buffer.push(current.hr===null?null:beat(ecg.phase));const sys=current.sys??120,dia=current.dia??78;bpTrace.buffer.push(arterialPulseAtPhase(ecg.phase,sys,dia));if(ecg.buffer.length>ecg.canvas.width)ecg.buffer.shift();if(bpTrace.buffer.length>bpTrace.width)bpTrace.buffer.shift()}ecg.lastSample+=n*step;drawECG();drawBPTrace();ecg.raf=requestAnimationFrame(ecgFrame)}
 function drawECG(){const c=ecg.canvas,x=ecg.ctx,w=c.width,h=c.height;x.clearRect(0,0,w,h);x.fillStyle='#081820';x.fillRect(0,0,w,h);x.strokeStyle='#17343b';x.lineWidth=1;for(let a=0;a<=w;a+=Math.max(12,w/50)){x.beginPath();x.moveTo(a,0);x.lineTo(a,h);x.stroke()}for(let a=0;a<=h;a+=Math.max(12,h/8)){x.beginPath();x.moveTo(0,a);x.lineTo(w,a);x.stroke()}if(current.hr===null){x.fillStyle='#f0c36b';x.font=`${Math.max(12,h*.09)}px Arial`;x.fillText('ECG / HR SIGNAL UNAVAILABLE',12,h/2)}else{x.beginPath();x.strokeStyle='#55e6a5';x.lineWidth=Math.max(1.5,w/500);x.lineJoin='round';x.lineCap='round';const start=Math.max(0,ecg.buffer.length-w);for(let a=0;a<w;a++){const v=ecg.buffer[start+a]??0,y=h*.48-v*h*.28;if(a===0)x.moveTo(a,y);else x.lineTo(a,y)}x.stroke()}x.fillStyle='#d7f5ef';x.font=`bold ${Math.max(16,h*.14)}px Arial`;x.fillText(current.hr===null?'--':String(current.hr),w-88,h*.30);x.fillStyle='#8fcdb3';x.font=`${Math.max(10,h*.07)}px Arial`;x.fillText('HR',w-88,h*.39);x.fillStyle='#54c9ef';x.font=`bold ${Math.max(15,h*.12)}px Arial`;x.fillText(current.spo2===null?'--':String(current.spo2),w-88,h*.77);x.font=`${Math.max(10,h*.07)}px Arial`;x.fillText('SpO₂',w-88,h*.86)}
 window.addEventListener('resize',()=>{resizeECG();resizeBPTrace()});
 function startApp(){renderComplicationNotesForSelection();renderClinicalInsight([]);updateUI({...state.base,note:'正常情境：觀察日常數值波動與趨勢。'});initECG()}startApp();
