@@ -58,6 +58,25 @@
 /* Multi-complication simulator: isolated additive UI extension */
 .multi-sim-config{display:flex;flex-direction:column;gap:14px}.preset-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.preset-row label{font-size:11px;font-weight:700;color:#536873}.preset-row select,.preset-row button{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink);font-size:11px}.preset-row select{flex:1;min-width:230px}.preset-row button{font-weight:700;color:var(--teal)}.complication-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.complication-heading span{font-size:10px;color:var(--muted)}.complication-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.comp-option{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);background:#f9fbfc;border-radius:9px;padding:10px;cursor:pointer;min-height:54px}.comp-option:has(input:checked){border-color:#68aaa3;background:#edf8f5;box-shadow:inset 0 0 0 1px #68aaa333}.comp-option input{accent-color:var(--teal);margin-top:3px}.comp-option b{display:block;font-size:10px;color:#24404d}.comp-option small{display:block;color:#7c8c95;font-size:9px;margin-top:3px}.multi-sim-config .sim-controls{margin:0}.multi-sim-config .sim-controls select{min-width:155px}
 @media(max-width:700px){.complication-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.complication-heading{align-items:flex-start;flex-direction:column}.preset-row select{min-width:100%}}
+
+/* Accessibility refinement: slightly larger text and clearer alert styling */
+body{font-size:14px}
+.nav button{font-size:14px}
+.nav-label,.brand small,.side-bottom,.eyebrow,.demo-pill,.metric-top,.metric-unit,.metric-foot,.section-head span,.chart-labels,.alert-time,.module p,.module a,.footer,.notice,.normal-range,.status-tag,.bag-caption,.monitor-note,.monitor-legend,.monitor-head,.monitor-reading span,.monitor-reading small,.profile-item span,.scene-callout-label,.patient-svg-label,.preset-row label,.preset-row select,.preset-row button,.complication-heading span,.comp-option small{font-size:11px}
+.hero .tag{font-size:11px}.hero p{font-size:13px}.btn,.sim-controls select,.sim-controls button{font-size:13px}
+.section-head h3{font-size:16px}.chart-head h3{font-size:15px}.alert strong{font-size:12px}.alert p{font-size:11px}.module h4{font-size:13px}.comp-option b{font-size:11px}.complication-heading{font-size:13px}
+.patient-monitor-screen .monitor-head{font-size:11px}.bp-trace-head{font-size:10px}.bp-trace-head strong{font-size:12px}.monitor-reading strong{font-size:19px}
+.monitor-reading.alert{background:#2b2026;border-color:#8f4144}.monitor-reading.alert strong{color:#ff8d83}
+/* Progressive BP monitor feedback */
+.monitor-reading.bp-elevated{background:#282a22;border-color:#8a783d}.monitor-reading.bp-elevated strong{color:#e8c76c}
+.monitor-reading.bp-warning{background:#302820;border-color:#b17a39}.monitor-reading.bp-warning strong{color:#f0ad5e}
+.monitor-reading.bp-abnormal{background:#33251f;border-color:#bd6b37}.monitor-reading.bp-abnormal strong{color:#ff9a55}
+.monitor-reading.bp-critical{background:#2b2026;border-color:#a74249}.monitor-reading.bp-critical strong{color:#ff817e}
+.monitor-reading.bp-low{background:#302820;border-color:#bd6b37}.monitor-reading.bp-low strong{color:#ff9a55}
+.monitor-reading.bp-normal{background:#102b35;border-color:#24434b}.monitor-reading.bp-normal strong{color:#f1fbf8}
+
+@media(max-width:700px){.nav button{font-size:13px}.hero p{font-size:12px}.alert p{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -312,6 +331,22 @@ function scenarioData(){
  const note=notes.length?notes.join(' ｜ '):'正常基準：觀察日常數值波動與趨勢。未勾選臨床異常。';renderComplicationNotes(notes);renderClinicalInsight(selected);
  return {scenario,complications:selected.map(k=>complicationLabels[k]),...d,time:new Date().toISOString(),note};
 }
+function bpLevel(sys,dia){
+ if(sys===null||dia===null||sys===undefined||dia===undefined||!Number.isFinite(Number(sys))||!Number.isFinite(Number(dia)))return 'bp-normal';
+ sys=Number(sys);dia=Number(dia);
+ if(sys>=180||dia>=120)return 'bp-critical';
+ if(sys<90||dia<60)return 'bp-low';
+ if(sys>=140||dia>=90)return 'bp-abnormal';
+ if(sys>=130||dia>=80)return 'bp-warning';
+ if(sys>=120&&dia<80)return 'bp-elevated';
+ return 'bp-normal';
+}
+function setBPMonitorLevel(sys,dia){
+ const el=$('patientBpBox');if(!el)return;
+ const levels=['bp-normal','bp-elevated','bp-warning','bp-abnormal','bp-critical','bp-low'];
+ el.classList.remove('alert',...levels);
+ el.classList.add(bpLevel(sys,dia));
+}
 function updatePatientScene(d){
  const t=d.turb===null?null:clamp(d.turb,0,100),pct=t===null?0:t/100;
  $('bagGradTop')?.setAttribute('stop-color',t===null?'#cbd3d7':mixColor('#f8edc6','#c18a62',pct));$('bagGradBottom')?.setAttribute('stop-color',t===null?'#cbd3d7':mixColor('#f0df9e','#9b654d',pct));
@@ -321,7 +356,7 @@ function updatePatientScene(d){
  setText('patientHr',d.hr??'—');setText('patientSpo2',d.spo2===null?'—':Number(d.spo2).toFixed(1));setText('patientBp',d.sys===null||d.dia===null?'—':`${d.sys}/${d.dia}`);setText('patientTemp',d.temp??'—');
  setText('patientWeightScene',d.weight===null?'—':`${Number(d.weight).toFixed(1)} kg`);
  setText('patientBMI',d.weight===null?'—':`${(Number(d.weight)/Math.pow(PATIENT_HEIGHT_CM/100,2)).toFixed(1)} kg/m²`);
- $('patientHrBox')?.classList.toggle('alert',d.hr!==null&&(d.hr<50||d.hr>120));$('patientSpo2Box')?.classList.toggle('alert',d.spo2!==null&&d.spo2<92);$('patientBpBox')?.classList.toggle('alert',d.sys!==null&&(d.sys>180||d.sys<90));$('patientTempBox')?.classList.toggle('alert',d.temp!==null&&d.temp>=38);
+ $('patientHrBox')?.classList.toggle('alert',d.hr!==null&&(d.hr<50||d.hr>120));$('patientSpo2Box')?.classList.toggle('alert',d.spo2!==null&&d.spo2<92);setBPMonitorLevel(d.sys,d.dia);$('patientTempBox')?.classList.toggle('alert',d.temp!==null&&d.temp>=38);
  const chip=(id,l,t)=>{const e=$(id);if(e){e.className='sensor-chip'+(l==='danger'?' danger':l==='warn'?' warn':'');e.textContent=(l==='danger'?'▲ ':l==='warn'?'◆ ':'● ')+t}};
  chip('bpSensorChip','ok','BP cuff connected');chip('spoSensorChip',d.spo2===null?'warn':d.spo2<92?'danger':'ok',d.spo2===null?'Pulse oximeter · no signal':'Pulse oximeter connected');setText('bpTraceValue',d.sys===null||d.dia===null?'Unavailable':`${d.sys}/${d.dia} mmHg`);
  setText('patientMonitorClock',state.running?'LIVE · '+new Date().toLocaleTimeString('en-US',{hour12:false}):'STANDBY');setText('patientMonitorState',state.running?'● LIVE SYNTHETIC DATA':'● SIMULATION PAUSED');
@@ -347,7 +382,7 @@ function updateUI(d){current={...d};
  setText('patientHr',d.hr??'—');setText('patientSpo2',d.spo2===null?'—':Number(d.spo2).toFixed(1));setText('patientBp',d.sys===null||d.dia===null?'—':`${d.sys}/${d.dia}`);setText('patientTemp',d.temp??'—');
  setText('patientWeightScene',d.weight===null?'—':`${Number(d.weight).toFixed(1)} kg`);setText('patientBMI',d.weight===null?'—':`${(Number(d.weight)/Math.pow(PATIENT_HEIGHT_CM/100,2)).toFixed(1)} kg/m²`);
  const alertClass=(id,on)=>toggleClass(id,'alert',on);
- alertClass('patientHrBox',d.hr!==null&&(d.hr<50||d.hr>120));alertClass('patientSpo2Box',d.spo2!==null&&d.spo2<92);alertClass('patientBpBox',d.sys!==null&&(d.sys>180||d.sys<90));alertClass('patientTempBox',d.temp!==null&&d.temp>=38);
+ alertClass('patientHrBox',d.hr!==null&&(d.hr<50||d.hr>120));alertClass('patientSpo2Box',d.spo2!==null&&d.spo2<92);setBPMonitorLevel(d.sys,d.dia);alertClass('patientTempBox',d.temp!==null&&d.temp>=38);
  const chip=(id,l,label)=>{const el=$(id);if(el){el.className='sensor-chip'+(l==='danger'?' danger':l==='warn'?' warn':'');el.textContent=(l==='danger'?'▲ ':l==='warn'?'◆ ':'● ')+label}};
  chip('bpSensorChip','ok','BP cuff connected');chip('spoSensorChip',d.spo2===null?'warn':d.spo2<92?'danger':'ok',d.spo2===null?'Pulse oximeter · no signal':'Pulse oximeter connected');setText('bpTraceValue',d.sys===null||d.dia===null?'Unavailable':`${d.sys}/${d.dia} mmHg`);
  setText('patientMonitorClock',state.running?'LIVE · '+new Date().toLocaleTimeString('en-US',{hour12:false}):'STANDBY');setText('patientMonitorState',state.running?'● LIVE SYNTHETIC DATA':'● SIMULATION PAUSED');
