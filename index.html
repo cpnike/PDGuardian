@@ -269,6 +269,7 @@ body{font-size:14px}
     <div class="section-head"><h3>Simulation Log</h3><span id="recordCount">0 records</span></div>
     <div class="card" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:11px;min-width:650px"><thead><tr style="color:#82929b;text-align:left"><th style="padding:10px">Time</th><th>HR</th><th>BP</th><th>Temp</th><th>Turbidity</th><th>Net UF</th><th>Scenario</th></tr></thead><tbody id="log"><tr><td colspan="7" class="empty">按下 Start 開始模擬</td></tr></tbody></table></div>
 
+  </section>
 
   <section class="page" id="ai">
     <div class="hero"><div class="hero-copy"><div class="tag">AI INTELLIGENCE</div><h2>From signals to understandable insights.</h2><p>依據最新模擬數值提供規則式分析、趨勢摘要與照護提醒；本頁目前使用透明規則，尚非訓練完成的機器學習模型。</p></div></div>
@@ -302,7 +303,6 @@ body{font-size:14px}
   <section class="page" id="history">
     <div class="hero"><div class="hero-copy"><div class="tag">HISTORY & REPORTS</div><h2>Simulation records and event history.</h2><p>集中檢視模擬資料、情境紀錄與後續雲端資料整合結果。</p></div><div class="hero-actions"><button class="btn btn-light" onclick="showPage('monitor')">Open Simulator</button></div></div>
     <div class="section-head"><h3>Local Session Records</h3><span>Current browser session</span></div><div class="card"><div id="historySummary" class="empty">目前尚無模擬紀錄。請至 Live Monitoring 開始產生資料。</div></div>
-  </section>
   <div class="footer">PD GUARDIAN · AIoT PERITONEAL DIALYSIS MONITORING & SIMULATION PLATFORM<br>Prototype only · Synthetic data · Not a medical device · Not intended for diagnosis or treatment decisions.</div>
 </main>
 </div>
@@ -317,6 +317,7 @@ function mixColor(a,b,t){const x=a.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16))
 function setText(id,v){const e=$(id);if(e)e.textContent=v}
 function setStatus(id,l,t){const e=$(id);if(!e)return;e.className='status-tag'+(l==='danger'?' danger':l==='warn'?' warn':'');e.textContent=(l==='danger'?'▲ ':l==='warn'?'◆ ':'● ')+t}
 function setReading(id,v,u,l){const e=$(id);if(!e)return;e.innerHTML=(v===null?'Unavailable':v)+(u?` <span class="metric-unit">${u}</span>`:'');e.className='metric-value'+(l==='danger'?' reading-danger':l==='warn'?' reading-warn':'')}
+function updateSceneAlertColors(t,uf){const appearance=$('sceneAppearanceValue'),ufText=$('sceneUfValue');if(appearance){const cloudy=t!==null&&t>50,warning=t!==null&&t>=35&&t<=50;appearance.textContent=t===null?'Unavailable':cloudy?'⚠ Cloudy':warning?'◆ Slightly cloudy':'✓ Clear';appearance.style.fill=t===null?'#71818d':cloudy?'#b84343':warning?'#b7791f':'#24805b';appearance.setAttribute('font-weight','700')}if(ufText){const negative=uf!==null&&uf<0,low=uf!==null&&uf>=0&&uf<100;ufText.textContent=uf===null?'Unavailable':negative?'⚠ Negative UF':low?'◆ Low UF · '+uf+' mL':'✓ '+(uf>0?'+':'')+uf+' mL';ufText.style.fill=uf===null?'#71818d':negative?'#b84343':low?'#b7791f':'#24805b';ufText.setAttribute('font-weight','700')}}
 const complicationLabels={cloudy:'Cloudy Effluent（透析液混濁）',fever:'Fever（發燒）',pain:'Abdominal Pain（腹痛）',uf:'Reduced Net UF（淨超濾量下降）',negative:'Negative Net UF（負超濾量）',drainage:'Drainage Problem（引流異常）',fluid:'Fluid Overload（體液過多）',weight:'Weight Gain（體重增加）',hypertension:'Hypertension（血壓升高）'};
 const presets={peritonitis:['cloudy','fever','pain'],fluidOverload:['uf','fluid','weight','hypertension'],outflowProblem:['drainage','uf'],ufFailure:['uf','negative','fluid','weight','hypertension'],combined:['cloudy','fever','pain','uf']};
 function selectedComplications(){return [...document.querySelectorAll('.complication:checked')].map(x=>x.value)}
@@ -411,7 +412,7 @@ function updatePatientScene(d){
  const chip=(id,l,t)=>{const e=$(id);if(e){e.className='sensor-chip'+(l==='danger'?' danger':l==='warn'?' warn':'');e.textContent=(l==='danger'?'▲ ':l==='warn'?'◆ ':'● ')+t}};
  chip('bpSensorChip','ok','BP cuff connected');chip('spoSensorChip',d.spo2===null?'warn':d.spo2<92?'danger':'ok',d.spo2===null?'Pulse oximeter · no signal':'Pulse oximeter connected');setText('bpTraceValue',d.sys===null||d.dia===null?'Unavailable':`${d.sys}/${d.dia} mmHg`);
  setText('patientMonitorClock',state.running?'LIVE · '+new Date().toLocaleTimeString('en-US',{hour12:false}):'STANDBY');setText('patientMonitorState',state.running?'● LIVE SYNTHETIC DATA':'● SIMULATION PAUSED');
- if($('sceneTurbValue'))$('sceneTurbValue').style.fill=t===null?'#71818d':t>50?'#b84343':'#173b48';if($('sceneUfValue'))$('sceneUfValue').style.fill=d.uf<0?'#b84343':'#173b48';
+ updateSceneAlertColors(t,d.uf);
 }
 function updateUI(d){updateAIOverview(d);current={...d};
  const cloudy=d.turb!==null&&d.turb>50, t=d.turb===null?null:clamp(d.turb,0,100), tp=t===null?0:t/100;
@@ -437,7 +438,7 @@ function updateUI(d){updateAIOverview(d);current={...d};
  const chip=(id,l,label)=>{const el=$(id);if(el){el.className='sensor-chip'+(l==='danger'?' danger':l==='warn'?' warn':'');el.textContent=(l==='danger'?'▲ ':l==='warn'?'◆ ':'● ')+label}};
  chip('bpSensorChip','ok','BP cuff connected');chip('spoSensorChip',d.spo2===null?'warn':d.spo2<92?'danger':'ok',d.spo2===null?'Pulse oximeter · no signal':'Pulse oximeter connected');setText('bpTraceValue',d.sys===null||d.dia===null?'Unavailable':`${d.sys}/${d.dia} mmHg`);
  setText('patientMonitorClock',state.running?'LIVE · '+new Date().toLocaleTimeString('en-US',{hour12:false}):'STANDBY');setText('patientMonitorState',state.running?'● LIVE SYNTHETIC DATA':'● SIMULATION PAUSED');
- const sceneT=$('sceneTurbValue'),sceneU=$('sceneUfValue');if(sceneT)sceneT.style.fill=t===null?'#71818d':t>50?'#b84343':'#173b48';if(sceneU)sceneU.style.fill=d.uf<0?'#b84343':'#173b48';
+ updateSceneAlertColors(t,d.uf);
  setText('monitorClock',state.running?'● LIVE SIMULATION':'MONITOR STANDBY');drawChart();
 }
 function drawChart(){const a=state.records.slice(-12);if(a.length<2)return;const v=a.map(x=>x.hr??0),mn=Math.min(...v)-5,mx=Math.max(...v)+5,p=v.map((x,i)=>[i*600/(v.length-1),160-(x-mn)/(mx-mn||1)*125]),d=p.map((x,i)=>(i?'L':'M')+x[0]+' '+x[1]).join(' ');$('linePath')?.setAttribute('d',d);$('areaPath')?.setAttribute('d',d+' L600 180 L0 180 Z')}

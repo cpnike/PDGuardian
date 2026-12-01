@@ -65,3 +65,8 @@ This is a **development/education prototype**, not a medical device. All simulat
 These are prototype display thresholds only, not a diagnostic standard. Interpret temperature with measurement method, symptoms, and clinical context.
 
 AI Analysis page: click **Analyze Current Data** to run the local rule summary on the latest sample and show a basic session trend delta when multiple records exist. This is a rule-based demo, not a trained ML model.
+
+## UI hotfix (AI Analysis page + visual alerts)
+- Fixed page-section nesting so AI Analysis, Patient Education, and History & Reports render as independent navigation pages (not nested inside Live Monitoring).
+- Added visible colored warning states for the SVG patient scene: cloudy effluent (red), borderline turbidity (amber), clear effluent (green); negative UF (red), low UF (amber), and higher UF (green). These are simulator display thresholds only.
+- The AI Analysis page includes the Analyze Current Data action and local rule-based snapshot/trend outputs. It is not a trained clinical AI model.
