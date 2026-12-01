@@ -55,3 +55,13 @@ npm test
 
 ## Safety and limitations
 This is a **development/education prototype**, not a medical device. All simulation values are synthetic and rules are not clinically validated. No real patient data, live IoT devices, Firebase credentials, trained effluent-image model, or validated anomaly-detection model are included. Cloud integration requires your credentials, appropriate security rules, consent/privacy review, and testing. If real cloudy dialysate or concerning symptoms occur, follow PD team's instructions and contact the care team urgently—do not wait for software output.
+
+## Monitor temperature alert thresholds (simulation)
+- Normal: 35.0–37.4 °C
+- Elevated/caution: 37.5–37.9 °C
+- Fever alert: 38.0–38.9 °C
+- High fever alert: >=39.0 °C
+- Low temperature alert: <35.0 °C
+These are prototype display thresholds only, not a diagnostic standard. Interpret temperature with measurement method, symptoms, and clinical context.
+
+AI Analysis page: click **Analyze Current Data** to run the local rule summary on the latest sample and show a basic session trend delta when multiple records exist. This is a rule-based demo, not a trained ML model.

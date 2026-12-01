@@ -43,6 +43,20 @@
 .monitor-reading.bp-warning .bp-status-label{color:#f0ad5e}
 .monitor-reading.bp-abnormal .bp-status-label{color:#ff9a55}
 .monitor-reading.bp-critical .bp-status-label{color:#ff817e}
+/* Temperature monitor severity states */
+.monitor-reading.temp-normal .temp-status-label{color:#71d5a7}
+.monitor-reading.temp-elevated .temp-status-label{color:#f0ad5e}
+.monitor-reading.temp-fever .temp-status-label{color:#ff817e}
+.monitor-reading.temp-high .temp-status-label{color:#ff817e}
+.monitor-reading.temp-low .temp-status-label{color:#ff9a55}
+.monitor-reading.temp-elevated{background:#302820;border-color:#b17a39}
+.monitor-reading.temp-elevated strong{color:#f0ad5e}
+.monitor-reading.temp-fever,.monitor-reading.temp-high{background:#2b2026;border-color:#a74249}
+.monitor-reading.temp-fever strong,.monitor-reading.temp-high strong{color:#ff817e}
+.monitor-reading.temp-low{background:#2b2420;border-color:#b66a37}
+.monitor-reading.temp-low strong{color:#ff9a55}
+.temp-status-label{font-size:9px;font-weight:700;margin-top:5px}
+
 .monitor-reading.bp-low .bp-status-label{color:#ff9a55}
 
 .patient-sensor-status{display:flex;flex-wrap:wrap;gap:7px}.sensor-chip{font-size:9px;border-radius:20px;padding:5px 8px;background:#edf6f3;color:#347963}.sensor-chip.warn{background:#fff3e5;color:#a66a12}.sensor-chip.danger{background:#fff0ef;color:#b84343}
@@ -230,7 +244,7 @@ body{font-size:14px}
             <div class="monitor-reading" id="patientHrBox"><span>HEART RATE</span><strong id="patientHr">76</strong><small>bpm</small></div>
             <div class="monitor-reading" id="patientSpo2Box"><span>SpO₂</span><strong id="patientSpo2">98</strong><small>%</small></div>
             <div class="monitor-reading bp-normal" id="patientBpBox"><span>BLOOD PRESSURE</span><strong id="patientBp">120/78</strong><small>mmHg</small><div class="bp-status-label" id="patientBpStatus">● Normal</div></div>
-            <div class="monitor-reading" id="patientTempBox"><span>TEMPERATURE</span><strong id="patientTemp">36.6</strong><small>°C</small></div>
+            <div class="monitor-reading temp-normal" id="patientTempBox"><span>TEMPERATURE</span><strong id="patientTemp">36.6</strong><small>°C</small><div class="temp-status-label" id="patientTempStatus">● Normal</div></div>
           </div>
           <div class="monitor-note">ECG 為規則 P–Q–R–S–T 數學合成波形；所有數據均為模擬值，非診斷級監測。</div>
         </div>
@@ -258,6 +272,7 @@ body{font-size:14px}
 
   <section class="page" id="ai">
     <div class="hero"><div class="hero-copy"><div class="tag">AI INTELLIGENCE</div><h2>From signals to understandable insights.</h2><p>規劃中的 AI 模組：透析液影像分類、生命徵象與超濾量異常偵測，以及經審核的患者衛教說明。</p></div></div>
+    <div class="sim-controls" style="margin-top:14px"><button class="primary" onclick="analyzeCurrentData()">✳ Analyze Current Data</button><span style="align-self:center;color:var(--muted);font-size:11px">以目前數據或最新模擬紀錄進行分析</span></div>
     <div class="section-head"><h3>Rule-based Simulation Insight</h3><span>Live synthetic data</span></div>
     <div class="card" style="padding:16px;margin-bottom:14px"><div id="ruleAiStatus" style="font-weight:800;color:#317d73;margin-bottom:8px">等待模擬數據</div><div id="ruleAiSummary" style="line-height:1.6">開始模擬後，這裡會依當前合成數值更新規則提示。</div><ul id="ruleAiFlags" style="margin:8px 0;padding-left:20px;line-height:1.65"></ul><div class="notice" style="margin-top:10px">此為可解釋的示範規則，不是機器學習模型、診斷或治療建議。透析液混濁若為真實情況，請立即聯絡 PD 照護團隊，勿等待 AI。</div></div>
     <div class="section-head"><h3>AI Modules</h3><span>Integration status</span></div><div class="modules">
@@ -367,6 +382,14 @@ function setBPMonitorLevel(sys,dia){
  const labels={'bp-normal':'● Normal','bp-elevated':'● Mild Elevation','bp-warning':'◆ Warning','bp-abnormal':'▲ Abnormal','bp-critical':'▲ Critical','bp-low':'▼ Low'};
  setText('patientBpStatus',labels[level]||'BP status');
 }
+function temperatureLevel(temp){
+ if(temp===null||temp===undefined||!Number.isFinite(Number(temp)))return 'temp-normal';
+ temp=Number(temp);if(temp<35)return 'temp-low';if(temp>=39)return 'temp-high';if(temp>=38)return 'temp-fever';if(temp>=37.5)return 'temp-elevated';return 'temp-normal';
+}
+function setTemperatureMonitorLevel(temp){
+ const el=$('patientTempBox');if(!el)return;const levels=['temp-normal','temp-elevated','temp-fever','temp-high','temp-low'];el.classList.remove(...levels);const level=temperatureLevel(temp);el.classList.add(level);
+ const labels={'temp-normal':'● Normal','temp-elevated':'◆ Elevated','temp-fever':'▲ Fever','temp-high':'▲ High Fever','temp-low':'▼ Low Temperature'};setText('patientTempStatus',labels[level]||'Temperature status');
+}
 function updatePatientScene(d){
  const t=d.turb===null?null:clamp(d.turb,0,100),pct=t===null?0:t/100;
  $('bagGradTop')?.setAttribute('stop-color',t===null?'#cbd3d7':mixColor('#f8edc6','#c18a62',pct));$('bagGradBottom')?.setAttribute('stop-color',t===null?'#cbd3d7':mixColor('#f0df9e','#9b654d',pct));
@@ -376,7 +399,7 @@ function updatePatientScene(d){
  setText('patientHr',d.hr??'—');setText('patientSpo2',d.spo2===null?'—':Number(d.spo2).toFixed(1));setText('patientBp',d.sys===null||d.dia===null?'—':`${d.sys}/${d.dia}`);setText('patientTemp',d.temp??'—');
  setText('patientWeightScene',d.weight===null?'—':`${Number(d.weight).toFixed(1)} kg`);
  setText('patientBMI',d.weight===null?'—':`${(Number(d.weight)/Math.pow(PATIENT_HEIGHT_CM/100,2)).toFixed(1)} kg/m²`);
- $('patientHrBox')?.classList.toggle('alert',d.hr!==null&&(d.hr<50||d.hr>120));$('patientSpo2Box')?.classList.toggle('alert',d.spo2!==null&&d.spo2<92);setBPMonitorLevel(d.sys,d.dia);$('patientTempBox')?.classList.toggle('alert',d.temp!==null&&d.temp>=38);
+ $('patientHrBox')?.classList.toggle('alert',d.hr!==null&&(d.hr<50||d.hr>120));$('patientSpo2Box')?.classList.toggle('alert',d.spo2!==null&&d.spo2<92);setBPMonitorLevel(d.sys,d.dia);setTemperatureMonitorLevel(d.temp);
  const chip=(id,l,t)=>{const e=$(id);if(e){e.className='sensor-chip'+(l==='danger'?' danger':l==='warn'?' warn':'');e.textContent=(l==='danger'?'▲ ':l==='warn'?'◆ ':'● ')+t}};
  chip('bpSensorChip','ok','BP cuff connected');chip('spoSensorChip',d.spo2===null?'warn':d.spo2<92?'danger':'ok',d.spo2===null?'Pulse oximeter · no signal':'Pulse oximeter connected');setText('bpTraceValue',d.sys===null||d.dia===null?'Unavailable':`${d.sys}/${d.dia} mmHg`);
  setText('patientMonitorClock',state.running?'LIVE · '+new Date().toLocaleTimeString('en-US',{hour12:false}):'STANDBY');setText('patientMonitorState',state.running?'● LIVE SYNTHETIC DATA':'● SIMULATION PAUSED');
@@ -402,7 +425,7 @@ function updateUI(d){current={...d};
  setText('patientHr',d.hr??'—');setText('patientSpo2',d.spo2===null?'—':Number(d.spo2).toFixed(1));setText('patientBp',d.sys===null||d.dia===null?'—':`${d.sys}/${d.dia}`);setText('patientTemp',d.temp??'—');
  setText('patientWeightScene',d.weight===null?'—':`${Number(d.weight).toFixed(1)} kg`);setText('patientBMI',d.weight===null?'—':`${(Number(d.weight)/Math.pow(PATIENT_HEIGHT_CM/100,2)).toFixed(1)} kg/m²`);
  const alertClass=(id,on)=>toggleClass(id,'alert',on);
- alertClass('patientHrBox',d.hr!==null&&(d.hr<50||d.hr>120));alertClass('patientSpo2Box',d.spo2!==null&&d.spo2<92);setBPMonitorLevel(d.sys,d.dia);alertClass('patientTempBox',d.temp!==null&&d.temp>=38);
+ alertClass('patientHrBox',d.hr!==null&&(d.hr<50||d.hr>120));alertClass('patientSpo2Box',d.spo2!==null&&d.spo2<92);setBPMonitorLevel(d.sys,d.dia);setTemperatureMonitorLevel(d.temp);
  const chip=(id,l,label)=>{const el=$(id);if(el){el.className='sensor-chip'+(l==='danger'?' danger':l==='warn'?' warn':'');el.textContent=(l==='danger'?'▲ ':l==='warn'?'◆ ':'● ')+label}};
  chip('bpSensorChip','ok','BP cuff connected');chip('spoSensorChip',d.spo2===null?'warn':d.spo2<92?'danger':'ok',d.spo2===null?'Pulse oximeter · no signal':'Pulse oximeter connected');setText('bpTraceValue',d.sys===null||d.dia===null?'Unavailable':`${d.sys}/${d.dia} mmHg`);
  setText('patientMonitorClock',state.running?'LIVE · '+new Date().toLocaleTimeString('en-US',{hour12:false}):'STANDBY');setText('patientMonitorState',state.running?'● LIVE SYNTHETIC DATA':'● SIMULATION PAUSED');
@@ -411,6 +434,14 @@ function updateUI(d){current={...d};
 }
 function drawChart(){const a=state.records.slice(-12);if(a.length<2)return;const v=a.map(x=>x.hr??0),mn=Math.min(...v)-5,mx=Math.max(...v)+5,p=v.map((x,i)=>[i*600/(v.length-1),160-(x-mn)/(mx-mn||1)*125]),d=p.map((x,i)=>(i?'L':'M')+x[0]+' '+x[1]).join(' ');$('linePath')?.setAttribute('d',d);$('areaPath')?.setAttribute('d',d+' L600 180 L0 180 Z')}
 function ruleAnalyzeLocal(d){const flags=[];if(d.hr!==null&&(d.hr<50||d.hr>120))flags.push('HR 超出模擬提示區間');if(d.spo2!==null&&d.spo2<92)flags.push('SpO₂ 低於 92% 模擬門檻');if(d.sys!==null&&d.dia!==null){if(d.sys>=180||d.dia>=120)flags.push('血壓達模擬危急範圍');else if(d.sys>=140||d.dia>=90)flags.push('血壓達模擬偏高範圍');else if(d.sys>=130||d.dia>=80)flags.push('血壓達模擬警示範圍');else if(d.sys<90||d.dia<60)flags.push('血壓偏低模擬提示')}if(d.temp!==null&&d.temp>=38)flags.push('體溫 ≥ 38°C 模擬提示');if(d.turb!==null&&d.turb>=55)flags.push('透析液混濁型態：真實情況請立即聯絡PD團隊');if(d.uf!==null&&d.uf<0)flags.push('合成淨超濾量為負值');else if(d.uf!==null&&d.uf<80)flags.push('合成淨超濾量偏低提示');const box=$('ruleAiFlags'),summary=$('ruleAiSummary'),status=$('ruleAiStatus');if(box){box.innerHTML='';flags.forEach(f=>{const li=document.createElement('li');li.textContent=f;box.appendChild(li)});}if(summary)summary.textContent=flags.length?`目前觸發 ${flags.length} 項規則提示。請搭配症狀、數據趨勢與量測品質解讀。`:'目前沒有觸發模擬規則；這不代表可確認病人狀況正常。';if(status)status.textContent=flags.length?'規則提示更新 · '+flags.length+' flag(s)':'未觸發規則 · 僅供模擬';}
+function analyzeCurrentData(){
+ const d=state.records.length?state.records[state.records.length-1]:current||{...state.base};
+ ruleAnalyzeLocal(d);
+ const status=$('ruleAiStatus'),summary=$('ruleAiSummary');
+ if(status)status.textContent='分析完成 · '+new Date().toLocaleTimeString('zh-TW');
+ const trend=state.records.length>=2?(()=>{const first=state.records[0],last=state.records[state.records.length-1];const delta=(a,b)=>a==null||b==null?'—':(Number(b)-Number(a)>0?'+':'')+(Number(b)-Number(a));return `趨勢摘要（${state.records.length} 筆）：HR ${delta(first.hr,last.hr)} bpm；SBP ${delta(first.sys,last.sys)} mmHg；DBP ${delta(first.dia,last.dia)} mmHg；體溫 ${delta(first.temp,last.temp)} °C。`;})():'目前資料筆數不足以建立趨勢比較，已針對最新數值執行規則分析。';
+ if(summary)summary.textContent=(summary.textContent||'')+' '+trend+' 分析僅為模擬規則輸出，不能取代醫療評估。';
+}
 function downloadJSON(){if(!state.records.length){alert('請先開始模擬，產生資料後再匯出。');return}const payload={schema_version:'1.1',exported_at:new Date().toISOString(),project:'PD Guardian',source:'browser_synthetic_simulation',records:state.records};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pd_guardian_session.json';a.click();URL.revokeObjectURL(url)}
 function tick(){const d=scenarioData();state.n++;state.records.push(d);updateUI(d);ruleAnalyzeLocal(d);const r=document.createElement('tr');r.innerHTML=`<td style="padding:9px;border-top:1px solid #eef2f3">${new Date(d.time).toLocaleTimeString()}</td><td>${d.hr??'—'}</td><td>${d.sys===null||d.dia===null?'—':d.sys+'/'+d.dia}</td><td>${d.temp??'—'}</td><td>${d.turb??'—'}</td><td>${d.uf??'—'}</td><td>${d.scenario}</td>`;if(state.records.length===1)$('log').innerHTML='';$('log').prepend(r);while($('log').children.length>30)$('log').lastElementChild.remove();setText('recordCount',state.records.length+' records');setText('historySummary',`本次瀏覽器工作階段已產生 ${state.records.length} 筆合成資料。`)}
 function toggleSimulation(){if(state.running){clearInterval(state.timer);state.timer=null;state.running=false;$('startBtn').textContent='▶ Resume'}else{if(!state.records.length)tick();state.running=true;$('startBtn').textContent='Ⅱ Pause';state.timer=setInterval(tick,Number($('speed').value))}updatePatientScene(current);setText('monitorClock',state.running?'● LIVE SIMULATION':'MONITOR STANDBY')}

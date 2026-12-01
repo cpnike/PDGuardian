@@ -11,3 +11,10 @@ const store=new SessionStore();store.appendRecord({timestamp:'test'});store.appe
 const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
 assert.match(html,/const WAVE_RATE=120, WAVE_WINDOW_SECONDS=8, WAVE_SAMPLES=WAVE_RATE\*WAVE_WINDOW_SECONDS/);assert.match(html,/ecg\.phase\+0\.68/);assert.match(html,/bpTrace\.buffer\.push\(arterialPulseAtPhase/);assert.match(html,/function downloadJSON\(\)/);assert.match(html,/function ruleAnalyzeLocal\(d\)/);
 console.log('Event, alerts, sensors, store, shared waveform, frontend rules, JSON export: PASS');
+// UI integration smoke checks for the updated HTML monitor and analysis action.
+import { readFileSync } from 'node:fs';
+const uiHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+for (const token of ['patientTempStatus', 'setTemperatureMonitorLevel', 'temperatureLevel', 'Analyze Current Data', 'analyzeCurrentData']) {
+  if (!uiHtml.includes(token)) throw new Error(`Missing UI feature token: ${token}`);
+}
+console.log('Temperature monitor alerts and AI Analysis action UI checks: PASS');
