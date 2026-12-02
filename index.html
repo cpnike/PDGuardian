@@ -1748,5 +1748,71 @@ const baseUpdatePatientScene=window.updatePatientScene;if(typeof baseUpdatePatie
 })();
 </script>
 
+
+<style id="pdg-ifttt-style">
+.pdg-ifttt-panel{margin:14px 0;padding:17px 18px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #17394a05}
+.pdg-ifttt-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}.pdg-ifttt-head h3{font-size:14px;margin:0}.pdg-ifttt-head p{font-size:10px;color:var(--muted);margin:5px 0 0;line-height:1.6}
+.pdg-ifttt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pdg-ifttt-field label{display:block;font-size:10px;font-weight:700;color:#526b75;margin-bottom:5px}.pdg-ifttt-field input{width:100%;padding:9px 10px;border:1px solid #dce6e8;border-radius:8px;font-size:11px;background:#fbfdfd;color:var(--ink)}
+.pdg-ifttt-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.pdg-ifttt-actions button{border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:10px;font-weight:700;background:#f7faf9;color:#31545e}.pdg-ifttt-actions button.primary{background:var(--teal);border-color:var(--teal);color:#fff}.pdg-ifttt-status{font-size:10px;color:#617982;line-height:1.6;margin-top:9px}.pdg-ifttt-note{font-size:10px;line-height:1.65;color:#866b3e;background:#fff9ed;border:1px solid #f0e2c5;border-radius:8px;padding:9px 11px;margin-top:11px}
+@media(max-width:700px){.pdg-ifttt-grid{grid-template-columns:1fr}.pdg-ifttt-head{align-items:flex-start;flex-direction:column}}
+</style>
+<script id="pdg-ifttt-alerts">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const STORE='pdguardian_ifttt_session_v1';
+const activeEpisodes=new Set();
+let lastTestAt=0;
+function getConfig(){return {key:$('pdgIftttKey')?.value.trim()||'',event:$('pdgIftttEvent')?.value.trim()||'pd_guardian_alert',enabled:!!$('pdgIftttEnabled')?.checked};}
+function status(msg){const el=$('pdgIftttStatus');if(el)el.textContent=msg;}
+function validEvent(v){return /^[A-Za-z0-9_]+$/.test(v);}
+function sendEvent(title,detail,priority='WARNING'){
+ const c=getConfig();if(!c.enabled)return Promise.resolve(false);
+ if(!c.key){status('尚未設定 Webhooks Key；警示未送出。');return Promise.resolve(false);}
+ if(!validEvent(c.event)){status('Event Name 僅能使用英文字母、數字與底線。');return Promise.resolve(false);}
+ const now=new Date();
+ const stamp=now.toLocaleString('zh-TW',{hour12:false});
+ const headline=`${priority==='HIGH PRIORITY'?'🔴 緊急注意':'🟠 警示'}｜${title}`;
+ const url=`https://maker.ifttt.com/trigger/${encodeURIComponent(c.event)}/with/key/${encodeURIComponent(c.key)}`;
+ const body=new URLSearchParams({value1:headline,value2:detail,value3:stamp});
+ // IFTTT Webhooks no-cors request: browser cannot verify downstream Applet delivery.
+ return fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:body.toString(),keepalive:true})
+  .then(()=>{status(`已發出「${title}」通知請求（${stamp}）；請至 IFTTT Activity 確認 Applet 是否成功執行。`);return true;})
+  .catch(err=>{status(`Webhooks 傳送失敗：${err?.message||'Network error'}。請檢查網路、Event Name 與 Key。`);return false;});
+}
+function evaluate(d){
+ if(!d)return;
+ const phase=String(d.phase||d.exchange?.phase||'').toLowerCase();
+ const findings=[];
+ const add=(id,title,detail,priority)=>findings.push({id,title,detail,priority});
+ if((phase==='drain'||phase==='completed')&&d.turb!=null&&(Number(d.turb)>50||d.appearance==='Cloudy'||d.effluentAppearance==='Cloudy'))add('cloudy_effluent','透析液混濁警示',`引流液外觀=${d.appearance||d.effluentAppearance||'Cloudy'}；濁度=${d.turb}。此為模擬警示，真實混濁透析液應立即聯絡 PD 團隊並依指示送檢。`,'HIGH PRIORITY');
+ if(d.temp!=null&&Number(d.temp)>=38)add('fever','體溫警示',`Temperature ${Number(d.temp).toFixed(1)} °C；請確認量測方式、症狀與重複量測。`,'WARNING');
+ if(d.spo2!=null&&Number(d.spo2)<92)add('low_spo2','SpO₂ 偏低警示',`SpO₂ ${Number(d.spo2).toFixed(0)}%；需先確認探頭與訊號品質，並依醫療團隊指示處理。`,'HIGH PRIORITY');
+ if(d.hr!=null&&(Number(d.hr)<50||Number(d.hr)>120))add('heart_rate','心率異常提示',`HR ${Number(d.hr).toFixed(0)} bpm；請搭配症狀、量測品質及個人基準判讀。`,'WARNING');
+ if(d.sys!=null&&d.dia!=null&&(Number(d.sys)>=180||Number(d.dia)>=120||Number(d.sys)<90||Number(d.dia)<60))add('blood_pressure','血壓警示',`BP ${d.sys}/${d.dia} mmHg；請確認姿勢、袖帶與重複量測，並評估症狀。`,'HIGH PRIORITY');
+ if(phase==='completed'&&d.uf!=null&&!d.ufProvisional&&Number(d.uf)<0)add('negative_uf','本次交換負 Net UF',`Final Net UF ${Number(d.uf).toFixed(0)} mL；需核對實際輸入／排出量、處方與臨床背景。`,'WARNING');
+ const now=new Set(findings.map(x=>x.id));
+ // One notification per alert episode. A new notification is allowed only after the condition clears and reappears.
+ findings.forEach(f=>{if(!activeEpisodes.has(f.id)){activeEpisodes.add(f.id);sendEvent(f.title,f.detail,f.priority);}});
+ [...activeEpisodes].forEach(id=>{if(!now.has(id))activeEpisodes.delete(id);});
+}
+function mount(){
+ if($('pdgIftttPanel'))return;
+ const timeline=$('aiEventTimeline')?.closest('.ai-event-subsection');if(!timeline)return;
+ const wrap=document.createElement('section');wrap.id='pdgIftttPanel';wrap.className='pdg-ifttt-panel';
+ wrap.innerHTML=`<div class="pdg-ifttt-head"><div><h3>IFTTT Alert Notifications｜外部警示通知</h3><p>當規則引擎首次偵測到異常時，手機推播會顯示異常名稱、數值／說明與發生時間。請在 IFTTT Applet 將 Value1 設為通知標題、Value2 設為內容、Value3 設為時間。</p></div><label style="font-size:10px;font-weight:700"><input id="pdgIftttEnabled" type="checkbox" checked> Enable alert dispatch</label></div>
+ <div class="pdg-ifttt-grid"><div class="pdg-ifttt-field"><label for="pdgIftttEvent">IFTTT Event Name</label><input id="pdgIftttEvent" value="pd_guardian_alert" autocomplete="off"></div><div class="pdg-ifttt-field"><label for="pdgIftttKey">Webhooks Key（不會儲存到檔案）</label><input id="pdgIftttKey" type="password" value="v2.bb_P4U3M7SbkuPoevWlLIg" placeholder="貼上你的 IFTTT Webhooks Key" autocomplete="off"></div></div>
+ <div class="pdg-ifttt-actions"><button type="button" class="primary" id="pdgIftttTest">Send test notification</button><button type="button" id="pdgIftttClear">Clear session key</button><span class="pdg-ifttt-status" id="pdgIftttStatus" role="status" aria-live="polite">尚未測試。請先在 IFTTT 建立 Receive a web request Applet，Event Name 預設為 pd_guardian_alert。</span></div>
+ <div class="pdg-ifttt-note"><b>安全與臨床限制：</b>此為瀏覽器端示範整合。Key 僅保留在目前分頁的記憶體中，不寫入 HTML 或 localStorage；但送出請求時仍可被瀏覽器開發者工具檢視，因此不適合正式患者資料或公開部署。請勿傳送姓名、病歷號、地址等識別資訊。IFTTT 通知不是急救通道，不能取代臨床監測或照護團隊聯絡。傳送狀態只代表瀏覽器已發出請求，實際 Applet 執行須至 IFTTT Activity 確認。手機推播建議格式：標題 {{Value1}}；訊息 {{Value2}}；時間 {{Value3}}。請勿傳送可識別患者身分的資料。</div>`;
+ timeline.insertAdjacentElement('afterend',wrap);
+ $('pdgIftttTest').addEventListener('click',()=>{const c=getConfig();if(!c.key){status('請先輸入 Webhooks Key。');return;}sendEvent('PD Guardian 測試通知','測試通知：PD Guardian Webhooks 連線測試成功。','TEST');});
+ $('pdgIftttClear').addEventListener('click',()=>{$('pdgIftttKey').value='';status('已清除本分頁中的 Key。');});
+}
+const original=window.ruleAnalyzeLocal;
+if(typeof original==='function')window.ruleAnalyzeLocal=function(d){const result=original.apply(this,arguments);try{evaluate(d);}catch(e){status('警示判斷發生錯誤：'+(e?.message||'unknown'));}return result;};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+</script>
+
 </body>
 </html>
