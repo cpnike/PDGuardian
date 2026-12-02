@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PD Guardian | AIoT Peritoneal Dialysis Platform · AI Analysis v6.3 · Firebase Cloud</title>
+<title>PD Guardian | AIoT Peritoneal Dialysis Platform · AI Analysis v7 · Cloud Data Integration</title>
 <style>
 :root{--bg:#f4f7f8;--panel:#fff;--ink:#172b3a;--muted:#71818d;--line:#e5ecef;--teal:#087f83;--teal2:#e6f4f2;--navy:#102b3a;--amber:#b7791f;--red:#c34e4e;--shadow:0 12px 34px rgba(22,52,67,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC",Arial,sans-serif}button{font:inherit;cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:var(--navy);color:#eaf2f4;padding:28px 18px;display:flex;flex-direction:column}.brand{display:flex;gap:12px;align-items:center;padding:0 10px 30px}.logo{width:42px;height:42px;border-radius:13px;background:#d9f0eb;color:#087f83;display:grid;place-items:center;font-size:22px;font-weight:800}.brand strong{font-size:17px;letter-spacing:.3px}.brand small{display:block;color:#9fb5bf;font-size:10px;letter-spacing:1.4px;margin-top:4px}.nav-label{color:#819ba6;font-size:10px;letter-spacing:1.7px;padding:16px 12px 9px}.nav button{border:0;background:transparent;color:#b9cbd1;width:100%;text-align:left;padding:12px;border-radius:10px;margin:2px 0;display:flex;gap:12px;align-items:center;font-size:13px}.nav button.active,.nav button:hover{background:#214454;color:#fff}.nav .ico{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid #31505e;padding:18px 10px 0;color:#9fb5bf;font-size:11px;line-height:1.7}.main{padding:30px 38px 50px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.eyebrow{color:var(--teal);font-size:11px;font-weight:700;letter-spacing:1.6px}.top h1{font-size:26px;margin:7px 0 5px;letter-spacing:-.6px}.sub{color:var(--muted);font-size:13px}.top-right{display:flex;align-items:center;gap:12px}.demo-pill{border:1px solid #cce6e1;background:#eff9f6;color:#16746f;padding:8px 12px;border-radius:30px;font-size:11px;font-weight:700}.avatar{width:38px;height:38px;border-radius:50%;background:#dce9ed;display:grid;place-items:center;color:#365766;font-weight:700}.hero{background:linear-gradient(115deg,#103847,#126a6c);color:#fff;border-radius:18px;padding:27px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff20;border-radius:50%;right:9%;top:-150px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}.hero-copy{position:relative;z-index:1}.hero .tag{font-size:10px;letter-spacing:1.5px;color:#a8d9d2;font-weight:700}.hero h2{font-size:22px;margin:10px 0 7px}.hero p{margin:0;color:#c6dadd;font-size:12px;max-width:570px;line-height:1.7}.hero-actions{display:flex;gap:9px;position:relative;z-index:1}.btn{border:0;border-radius:9px;padding:11px 15px;font-size:12px;font-weight:700}.btn-light{background:#fff;color:#125b61}.btn-outline{background:#ffffff12;color:#fff;border:1px solid #ffffff55}.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.section-head h3{font-size:15px;margin:0}.section-head span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:0 3px 12px #17394a05}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.metric-icon{width:30px;height:30px;background:#edf6f5;color:var(--teal);border-radius:9px;display:grid;place-items:center;font-size:15px}.metric-value{font-size:25px;font-weight:750;letter-spacing:-.7px;margin:13px 0 4px}.metric-unit{font-size:11px;color:var(--muted);font-weight:500}.metric-foot{font-size:10px;color:#82919a}.lower{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-top:14px}.chart-card{min-height:270px}.chart-head{display:flex;justify-content:space-between;align-items:center}.chart-head h3{font-size:14px;margin:0}.chart-head select{border:1px solid var(--line);border-radius:7px;padding:7px;color:#536873;background:#fff;font-size:11px}.chart{height:190px;margin-top:18px;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.chart-labels{display:flex;justify-content:space-between;color:#9aa8af;font-size:9px;margin-top:4px}.alert{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.alert:last-child{border:0}.alert-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;background:#d69a3b;flex:none}.alert strong{font-size:11px;display:block;margin-bottom:4px}.alert p{font-size:10px;color:var(--muted);margin:0;line-height:1.6}.alert-time{margin-left:auto;color:#9aa8af;font-size:9px;white-space:nowrap}.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.module{padding:18px;display:flex;gap:13px;align-items:flex-start}.module-icon{width:38px;height:38px;border-radius:11px;background:#edf6f5;color:var(--teal);display:grid;place-items:center;font-size:18px;flex:none}.module h4{font-size:12px;margin:2px 0 6px}.module p{font-size:10px;color:var(--muted);line-height:1.6;margin:0}.module a{display:inline-block;margin-top:10px;color:var(--teal);font-size:10px;font-weight:700;text-decoration:none}.footer{font-size:10px;color:#98a6ad;margin-top:28px;line-height:1.7}.page{display:none}.page.active{display:block}.sim-controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.sim-controls select,.sim-controls button{border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:white;color:var(--ink);font-size:12px}.sim-controls .primary{background:var(--teal);color:white;border-color:var(--teal)}.notice{padding:13px 15px;border-radius:10px;background:#fff7e8;border:1px solid #f1dfbd;color:#805b21;font-size:11px;line-height:1.7;margin-top:16px}.empty{padding:35px;text-align:center;color:var(--muted);font-size:13px}.hidden{display:none!important}
@@ -249,6 +249,12 @@ body{font-size:14px}
 @media(max-width:900px){.arch-flow-steps{grid-template-columns:1fr}.arch-flow-arrow{transform:rotate(90deg);height:17px}.arch-pipeline{grid-template-columns:1fr}.arch-pipeline>i{transform:rotate(90deg);height:15px}.arch-alert-flow{grid-template-columns:1fr}.arch-alert-flow>i{transform:rotate(90deg);height:15px}.arch-hardware-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.arch-section-title{align-items:flex-start;flex-direction:column}.arch-section-title h3{font-size:16px}.arch-hardware-grid,.arch-db-grid,.arch-analysis-grid,.arch-status-grid{grid-template-columns:1fr}.arch-note-row,.arch-clinical-note{flex-direction:column;gap:4px}.arch-status-strip{gap:10px 15px}.arch-circuit-card{padding:11px}.arch-circuit-heading{align-items:flex-start;flex-direction:column}}
 
+
+/* v7 Cloud Data Integration */
+.pdg-data-mode{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:0 0 16px;padding:15px 16px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #17394a05}
+.pdg-data-mode h3{font-size:13px;margin:0 0 5px}.pdg-data-mode p{font-size:10px;color:var(--muted);line-height:1.6;margin:0}.pdg-mode-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}.pdg-mode-actions button{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:9px 13px;font-size:10px;font-weight:800;cursor:pointer}.pdg-mode-actions button.active{background:var(--teal);border-color:var(--teal);color:#fff}.pdg-mode-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pdg-mode-meta>div{padding:10px;background:#f7fafb;border:1px solid #e8eff0;border-radius:9px;min-width:0}.pdg-mode-meta span,.pdg-mode-meta b{display:block}.pdg-mode-meta span{font-size:9px;color:var(--muted)}.pdg-mode-meta b{font-size:12px;margin-top:5px;overflow-wrap:anywhere}.pdg-mode-foot{grid-column:1/-1;padding:9px 11px;background:#f5f8fa;border-radius:8px;font-size:9px;line-height:1.6;color:#60747d}.pdg-mode-foot strong{color:#3e5c68}
+@media(max-width:700px){.pdg-data-mode{grid-template-columns:1fr}.pdg-mode-foot{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -385,14 +391,14 @@ body{font-size:14px}
       <div class="arch-pipeline-step"><span>02</span><b>Process</b><small>更新本機監測畫面、規則式警示與歷史資料</small></div><i>→</i>
       <div class="arch-pipeline-step"><span>03</span><b>Upload</b><small>寫入 Firebase Realtime Database</small></div><i>→</i>
       <div class="arch-pipeline-step"><span>04</span><b>Listen</b><small>其他瀏覽器監聽 shared/latest</small></div><i>→</i>
-      <div class="arch-pipeline-step"><span>05</span><b>Display</b><small>在 IoT Architecture 顯示團隊最新雲端紀錄</small></div>
+      <div class="arch-pipeline-step"><span>05</span><b>Display</b><small>同步至 Cloud 模式的監測、分析與歷史頁面</small></div>
     </div>
     <div class="arch-db-grid">
       <div class="arch-db-card"><b>pdguardian/shared/latest</b><span>團隊最新一筆資料</span><small>供所有已連線裝置監聽與顯示。</small></div>
       <div class="arch-db-card"><b>pdguardian/shared/records</b><span>團隊共用歷史資料</span><small>每次上傳新增一筆 record。</small></div>
       <div class="arch-db-card"><b>pdguardian/sessions/{sessionId}/records</b><span>單一瀏覽器 Session 紀錄</span><small>依瀏覽器 Session 分開保存。</small></div>
     </div>
-    <div class="arch-note-row"><b>目前同步範圍</b><span>其他裝置可讀取並顯示團隊最新雲端資料；目前不會將遠端資料自動覆蓋本機 Live Monitoring，也尚未把所有雲端歷史紀錄匯入本機 History。</span></div>
+    <div class="arch-note-row"><b>目前同步範圍</b><span>v7 可在 Local / Cloud 間切換；Cloud 模式會將最近最多 300 筆團隊雲端紀錄套用至 Live Monitoring、AI Analysis 與 History。兩種來源仍分開保存。</span></div>
 
     <div class="arch-section-title"><div><span>04 / ANALYSIS & ALERT</span><h3>分析邏輯與警示流程</h3><p>目前以規則式判斷與情境模擬呈現；AI 模型與影像辨識仍屬未來擴充方向。</p></div></div>
     <div class="arch-alert-flow">
@@ -445,7 +451,7 @@ body{font-size:14px}
   </section>
 
   <section class="page" id="monitor">
-    <div class="hero"><div class="hero-copy"><div class="tag">LIVE MONITORING</div><h2>Virtual Patient · SYNTHETIC_PD_001</h2><p>目前展示由瀏覽器即時產生的合成生命徵象與透析數據。尚未連接真實感測器或雲端平台。</p></div><div class="hero-actions"><button class="btn btn-light" onclick="showPage('monitor')">Configure simulation</button></div></div>
+    <div class="hero"><div class="hero-copy"><div class="tag">LIVE MONITORING</div><h2>Virtual Patient · SYNTHETIC_PD_001</h2><p>可切換本機合成資料或 Firebase 團隊共用雲端資料流；尚未連接真實感測器。</p></div><div class="hero-actions"><button class="btn btn-light" onclick="showPage('monitor')">Configure simulation</button></div></div>
     <div class="section-head"><h3>Simulation Controls</h3><span>Scenario-driven synthetic patient data</span></div>
     <div class="card"><div class="multi-sim-config">
       <div class="preset-row"><label for="presetSelect">Quick presets · 快速複合情境</label><select id="presetSelect"><option value="">選擇預設臨床組合（套用會覆蓋目前勾選）</option><option value="peritonitis">疑似腹膜炎（Peritonitis）</option><option value="fluidOverload">體液過多／液體移除不足（Volume Overload）</option><option value="outflowProblem">引流異常（Outflow Dysfunction）</option><option value="ufFailure">超濾不足合併體液過多（UF Failure Pattern）</option><option value="combined">腹膜炎疑慮＋超濾下降（Combined Complications）</option></select></div>
@@ -465,6 +471,20 @@ body{font-size:14px}
       <div class="notice" id="clinicalInsight" style="margin-top:8px;background:#f5f8fb;border-color:#dce8ef;color:#526b79"><strong>Clinical Combination Insight</strong><br>尚未選取異常。選擇 Preset 或自行勾選 complication，可查看目前臨床情境。</div>
       <div class="sim-controls"><select id="speed"><option value="1000" selected>每 1 秒更新</option><option value="3000">每 3 秒更新</option><option value="5000">每 5 秒更新</option><option value="10000">每 10 秒更新</option></select><button class="primary" id="startBtn" onclick="toggleSimulation()">▶ Start</button><button onclick="resetSimulation()">↺ Reset</button><button onclick="downloadCSV()">↓ Export CSV</button><button onclick="downloadJSON()">↓ Export JSON</button></div></div><div class="notice" id="scenarioNote">正常基準：未勾選異常。可自由選擇多項異常組合。</div><div class="notice" style="background:#f1f6fa;border-color:#dce8ef;color:#526b79">本平台僅使用合成資料，未連接真實醫療設備，亦未經臨床驗證。此原型不提供診斷或治療決策。</div></div>
 
+    <div class="pdg-data-mode" id="pdgDataModePanel">
+      <div>
+        <h3>Data Source｜監測資料來源</h3>
+        <p>選擇本機 Simulation 或 Firebase 團隊共用資料流。切換來源會同步更新 Live Monitoring、AI Analysis 與 History；兩種來源的紀錄彼此分開保存。</p>
+        <div class="pdg-mode-actions"><button type="button" id="pdgLocalModeBtn" class="active" onclick="setDataMode('local')">● Local Simulation</button><button type="button" id="pdgCloudModeBtn" onclick="setDataMode('cloud')">☁ Cloud Live Stream</button></div>
+      </div>
+      <div class="pdg-mode-meta">
+        <div><span>ACTIVE DATA SOURCE</span><b id="pdgActiveSource">Local Simulation</b></div>
+        <div><span>CLOUD STREAM STATUS</span><b id="pdgCloudFreshness">等待雲端資料</b></div>
+        <div><span>ACTIVE RECORDS</span><b id="pdgActiveCount">0</b></div>
+        <div><span>REMOTE SESSION</span><b id="pdgRemoteSession">—</b></div>
+      </div>
+      <div class="pdg-mode-foot"><strong>同步說明：</strong>Cloud 模式會將共用資料流套用到目前監測與分析畫面。若本裝置同時啟動 Simulation，也會持續發布本機合成資料，可能成為團隊最新資料來源。資料皆為合成展示，非真實病患監測。</div>
+    </div>
     <div class="section-head"><h3>Virtual Bedside Patient</h3><span>Interactive synthetic patient visualization</span></div>
     <div class="patient-stage">
       <div class="patient-scene-card">
@@ -697,7 +717,7 @@ body{font-size:14px}
     <div class="hero"><div class="hero-copy"><div class="tag">HISTORY & REPORTS</div><h2>Simulation records and event history.</h2><p>集中檢視模擬資料、情境紀錄與後續雲端資料整合結果。</p></div><div class="hero-actions"><button class="btn btn-light" onclick="showPage('monitor')">Open Simulator</button></div></div>
     <div class="section-head"><h3>Local Session Records</h3><span>Current browser session · Synthetic data</span></div>
     <div class="history-metrics"><div class="history-metric"><span>Total records</span><b id="historyTotalRecords">0</b></div><div class="history-metric"><span>Rule events</span><b id="historyRiskCount">0</b></div><div class="history-metric"><span>Latest scenario</span><b id="historyScenario" style="font-size:14px">—</b></div><div class="history-metric"><span>Latest update</span><b id="historyLastUpdate" style="font-size:14px">—</b></div></div>
-    <div class="history-panel"><h3>Session Summary</h3><p id="historySummary">目前尚無模擬紀錄。請至 Live Monitoring 開始產生資料。</p><div id="historyTrendSummary" class="ai-footnote">尚無可比較的趨勢。</div><div class="history-toolbar"><button class="primary" onclick="downloadCSV()">↓ Export CSV</button><button onclick="downloadJSON()">↓ Export JSON</button><button onclick="showPage('monitor')">↗ Open Live Monitoring</button></div></div>
+    <div class="history-panel"><h3>Session Summary</h3><p id="pdgHistorySource" style="font-weight:800;color:#287f78">目前檢視：Local Simulation</p><p id="historySummary">目前尚無模擬紀錄。請至 Live Monitoring 開始產生資料。</p><div id="historyTrendSummary" class="ai-footnote">尚無可比較的趨勢。</div><div class="history-toolbar"><button class="primary" onclick="downloadCSV()">↓ Export CSV</button><button onclick="downloadJSON()">↓ Export JSON</button><button onclick="showPage('monitor')">↗ Open Live Monitoring</button></div></div>
     <div class="history-panel"><h3>Recent Simulation Data</h3><p>顯示最近 30 筆紀錄；完整工作階段資料可匯出 CSV / JSON。</p><div class="history-table-wrap"><table class="history-table"><thead><tr><th>Time</th><th>Scenario</th><th>HR</th><th>BP</th><th>Temp</th><th>SpO₂</th><th>Turbidity</th><th>Fill</th><th>Drain</th><th>Net UF</th></tr></thead><tbody id="historyDataRows"><tr><td colspan="10">等待模擬資料</td></tr></tbody></table></div></div>
     <div class="history-panel"><h3>Rule-based Event History</h3><p>依原型規則從同一批模擬紀錄整理；事件不代表確診。</p><div class="history-table-wrap"><table class="history-table"><thead><tr><th>Time</th><th>Scenario</th><th>Event / Finding</th></tr></thead><tbody id="historyEventRows"><tr><td colspan="3">目前沒有事件</td></tr></tbody></table></div></div>
     <div class="notice">紀錄僅保存在目前瀏覽器工作階段記憶體中；重新整理或關閉頁面後不保證保留。這不是雲端病歷或長期儲存服務。</div>
@@ -725,6 +745,7 @@ const PDG_FIREBASE_CONFIG={
 };
 const PDG_SESSION_ID='session_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);
 let pdgDb=null,pdgUploadCount=0,pdgLastCloudKey=null;
+let pdgDataMode='local',pdgLocalRecords=state.records,pdgCloudRecords=[],pdgCloudRecordMap={},pdgRemoteLatest=null,pdgLastCloudReceivedAt=0;
 function fbStatus(connection,live,message){
   const c=$('fbConnection'),l=$('fbLiveState'),m=$('fbMessage');
   if(c)c.textContent=connection;if(l)l.textContent=live;if(m)m.textContent=message||'';
@@ -736,18 +757,23 @@ function initFirebaseCloud(){
     pdgDb=firebase.database();
     pdgDb.ref('.info/connected').on('value',snap=>{
       const online=snap.val()===true;
-      fbStatus(online?'已連線':'連線中斷',online?'監聽中':'等待連線',online?'Firebase Realtime Database 已連線；等待團隊最新資料。':'Firebase 尚未連線，請檢查網路與 Database Rules。');
-    });
+      fbStatus(online?'已連線':'連線中斷',online?'監聽中':'等待連線',online?'Firebase Realtime Database 已連線；正在監聽團隊共用資料流。':'Firebase 尚未連線，請檢查網路與 Database Rules。');
+      updateCloudFreshness();
+    },err=>fbStatus('連線錯誤','無法連線',err.message));
+    // Keep a bounded rolling window for cloud History / trend analysis.
+    pdgDb.ref('pdguardian/shared/records').limitToLast(300).on('child_added',snap=>{
+      acceptCloudRecord(snap.key,snap.val());
+    },err=>fbStatus('讀取失敗','無法讀取歷史',err.message));
+    // Latest is the low-latency live pointer; it also covers a record arriving before child_added.
     pdgDb.ref('pdguardian/shared/latest').on('value',snap=>{
       if(!snap.exists())return;
-      const value=snap.val();
-      const time=value&&value.time?new Date(value.time):new Date();
-      const last=$('fbLastUpdate');if(last)last.textContent=time.toLocaleTimeString();
+      const value=snap.val()||{};
+      pdgRemoteLatest=value;
+      const key=value.cloudKey||('latest_'+String(value.time||value.uploadedAt||Date.now()));
+      acceptCloudRecord(key,value);
+      const time=recordDate(value);
+      const last=$('fbLastUpdate');if(last)last.textContent=time.toLocaleTimeString('zh-TW');
       const live=$('fbLiveState');if(live)live.textContent='收到團隊資料';
-      if(value&&value.sessionId!==PDG_SESSION_ID){
-        const msg=$('fbMessage');if(msg)msg.textContent='已接收其他組員上傳的最新模擬資料（僅顯示雲端同步狀態，不覆蓋本機模擬畫面）。';
-      }
-      pdgLastCloudKey=value&&value.cloudKey||null;
       const put=(id,v)=>{const el=$(id);if(el)el.textContent=(v===undefined||v===null)?'—':String(v)};
       put('fbRemoteHr',value.hr);
       put('fbRemoteBp',value.sys==null||value.dia==null?'—':value.sys+'/'+value.dia);
@@ -756,9 +782,27 @@ function initFirebaseCloud(){
       put('fbRemoteTurb',value.turb==null?'—':value.turb+'/100');
       put('fbRemoteUf',value.uf==null?'—':value.uf+' mL');
       const source=$('fbRemoteSource');
-      if(source)source.textContent='來源：'+(value.sessionId===PDG_SESSION_ID?'本裝置':'組員裝置')+' · 情境：'+(value.scenario||'—')+' · '+time.toLocaleString();
+      if(source)source.textContent='來源：'+(value.sessionId===PDG_SESSION_ID?'本裝置':'組員裝置')+' · Session：'+(value.sessionId||'—')+' · 情境：'+(value.scenario||'—')+' · '+time.toLocaleString('zh-TW');
+      if(value.sessionId!==PDG_SESSION_ID){const msg=$('fbMessage');if(msg)msg.textContent='已接收團隊共用雲端資料；可切換至 Cloud Live Stream，將遠端資料套用至監測、分析與歷史頁面。'}
+      updateCloudFreshness();
     },err=>fbStatus('讀取失敗','無法監聽',err.message));
   }catch(err){fbStatus('初始化失敗','未連線',err.message);}
+}
+function recordDate(value){const raw=value&&(value.time||value.uploadedAt);const n=typeof raw==='number'?raw:Date.parse(raw);return Number.isFinite(n)?new Date(n):new Date()}
+function acceptCloudRecord(key,value){
+  if(!value||typeof value!=='object')return;
+  const record={...value,cloudKey:key};
+  if(!record.time)record.time=recordDate(value).getTime();
+  pdgCloudRecordMap[key]=record;
+  pdgCloudRecords=Object.values(pdgCloudRecordMap).sort((a,b)=>Number(a.time||0)-Number(b.time||0)).slice(-300);
+  pdgLastCloudReceivedAt=Date.now();
+  if(pdgDataMode==='cloud'){
+    state.records=pdgCloudRecords;
+    const latest=pdgCloudRecords[pdgCloudRecords.length-1];
+    if(latest){updateUI(latest);ruleAnalyzeLocal(applyAIQuality(latest));renderAdvancedAI(latest);}
+    renderHistoryDashboard();renderActiveLog();
+  }
+  updateDataModeUI();
 }
 async function uploadFirebaseRecord(record){
   if(!pdgDb)return;
@@ -770,11 +814,51 @@ async function uploadFirebaseRecord(record){
     await pdgDb.ref('pdguardian/sessions/'+PDG_SESSION_ID+'/records/'+recordRef.key).set(payload);
     pdgUploadCount++;
     const count=$('fbUploadCount');if(count)count.textContent=String(pdgUploadCount);
-    const last=$('fbLastUpdate');if(last)last.textContent=new Date().toLocaleTimeString();
+    const last=$('fbLastUpdate');if(last)last.textContent=new Date().toLocaleTimeString('zh-TW');
     const msg=$('fbMessage');if(msg)msg.textContent='雲端上傳成功：資料已寫入團隊共用資料流與本次 Session。';
-  }catch(err){
-    fbStatus('上傳失敗','需檢查設定',err.message+'（請確認 Realtime Database Rules 允許目前測試帳號讀寫）');
+  }catch(err){fbStatus('上傳失敗','需檢查設定',err.message+'（請確認 Realtime Database Rules 允許目前測試帳號讀寫）');}
+}
+function updateDataModeUI(){
+  const cloud=pdgDataMode==='cloud';
+  const localBtn=$('pdgLocalModeBtn'),cloudBtn=$('pdgCloudModeBtn');
+  if(localBtn)localBtn.classList.toggle('active',!cloud);if(cloudBtn)cloudBtn.classList.toggle('active',cloud);
+  setText('pdgActiveSource',cloud?'Firebase Cloud Live Stream':'Local Simulation');
+  setText('pdgActiveCount',String((state.records||[]).length));
+  setText('pdgRemoteSession',pdgRemoteLatest?.sessionId||'—');
+  const historySource=$('pdgHistorySource');if(historySource)historySource.textContent='目前檢視：'+(cloud?'Firebase Cloud Live Stream':'Local Simulation');
+  updateCloudFreshness();
+}
+function updateCloudFreshness(){
+  const el=$('pdgCloudFreshness');if(!el)return;
+  if(!pdgDb){el.textContent='Firebase 未初始化';return;}
+  if(!pdgLastCloudReceivedAt){el.textContent='等待雲端資料';return;}
+  const age=Math.max(0,Math.floor((Date.now()-pdgLastCloudReceivedAt)/1000));
+  el.textContent=age<=5?'● 即時 · '+age+'s':age<=15?'◆ 延遲 · '+age+'s':'○ 資料可能已過期 · '+age+'s';
+  el.style.color=age<=5?'#27805f':age<=15?'#a87525':'#b24c45';
+}
+function renderActiveLog(){
+  const log=$('log');if(!log)return;
+  const rows=(state.records||[]).slice(-30).reverse();
+  log.innerHTML=rows.length?rows.map(d=>`<tr><td style="padding:9px;border-top:1px solid #eef2f3">${d.time?new Date(d.time).toLocaleTimeString('zh-TW'):'—'}</td><td>${d.hr??'—'}</td><td>${d.sys==null||d.dia==null?'—':d.sys+'/'+d.dia}</td><td>${d.temp??'—'}</td><td>${d.turb??'—'}</td><td>${d.uf??'—'}</td><td>${d.scenario||'—'}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">此資料來源目前沒有紀錄</td></tr>';
+  setText('recordCount',rows.length+' records');
+}
+function setDataMode(mode){
+  if(mode!=='local'&&mode!=='cloud')return;
+  if(mode==='cloud'&&!pdgCloudRecords.length&&pdgRemoteLatest){acceptCloudRecord(pdgRemoteLatest.cloudKey||'latest_fallback',pdgRemoteLatest);}
+  if(mode==='cloud'&&!pdgCloudRecords.length){setText('fbMessage','目前尚未收到雲端紀錄。請確認其他裝置已啟動 Simulation，並稍候資料同步。');}
+  pdgDataMode=mode;
+  state.records=mode==='cloud'?pdgCloudRecords:pdgLocalRecords;
+  const latest=state.records[state.records.length-1];
+  if(latest){updateUI(latest);ruleAnalyzeLocal(applyAIQuality(latest));renderAdvancedAI(latest);}
+  else if(mode==='cloud'){
+    const empty={hr:null,spo2:null,sys:null,dia:null,temp:null,weight:null,turb:null,uf:null,fillVolume:null,drainVolume:null,appearance:null,time:null,scenario:'cloud_waiting',note:'等待 Firebase 團隊資料。'};
+    updateUI(empty);ruleAnalyzeLocal(empty);renderAdvancedAI(empty);
+    setText('ruleAiStatus','等待雲端資料');setText('ruleAiSummary','尚未接收到 Firebase 團隊資料。請確認發布端 Simulation 正在運作。');
+  }else{
+    current={...state.base};updateUI({...state.base,fillVolume:2000,drainVolume:2200,note:'正常基準：尚未啟動本機 Simulation。'});ruleAnalyzeLocal(current);renderAdvancedAI(current);
   }
+  renderHistoryDashboard();renderActiveLog();updateDataModeUI();
+  const msg=$('fbMessage');if(msg&&mode==='cloud'&&latest)msg.textContent='目前已將 Firebase 共用資料流套用至 Live Monitoring、AI Analysis 與 History。';
 }
 function rand(a){return (Math.random()*2-1)*a}
 function mixColor(a,b,t){const x=a.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16)),y=b.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16));return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*clamp(t,0,1)).toString(16).padStart(2,'0')).join('')}
@@ -993,7 +1077,7 @@ function renderAdvancedAI(raw){const d=applyAIQuality(raw||current||state.base),
 }
 
 function recordFlags(r){const f=[];if(r.turb!=null&&r.turb>50)f.push('High turbidity / cloudy simulation');else if(r.turb!=null&&r.turb>=25)f.push('Rising turbidity');if(r.temp!=null&&r.temp>=38)f.push('Fever');else if(r.temp!=null&&r.temp>=37.5)f.push('Elevated temperature');if(r.spo2!=null&&r.spo2<92)f.push('Low SpO₂');else if(r.spo2!=null&&r.spo2<95)f.push('SpO₂ below reference');if(r.sys!=null&&(r.sys>=180||r.dia>=120))f.push('Critical BP');else if(r.sys!=null&&(r.sys>=130||r.dia>=80||r.sys<90||r.dia<60))f.push('BP alert');if(r.hr!=null&&(r.hr<50||r.hr>120))f.push('HR alert');if(r.uf!=null&&r.uf<0)f.push('Negative UF');else if(r.uf!=null&&r.uf<80)f.push('Low UF');return f}
-function renderHistoryDashboard(){const records=state.records||[],put=(id,v)=>setText(id,v),last=records[records.length-1];put('historyTotalRecords',records.length);const events=records.map(r=>({r,flags:recordFlags(r)})).filter(x=>x.flags.length);put('historyRiskCount',events.length);put('historyScenario',last?String(last.scenario||'normal').replaceAll('+',' + '):'—');put('historyLastUpdate',last?.time?new Date(last.time).toLocaleTimeString('zh-TW'):'—');put('historySummary',records.length?`本次工作階段共 ${records.length} 筆合成紀錄，整理出 ${events.length} 筆至少觸發一項規則的事件。資料未上傳至雲端，僅存在目前頁面記憶體。`:'目前尚無模擬紀錄。請至 Live Monitoring 開始產生資料。');
+function renderHistoryDashboard(){const records=state.records||[],put=(id,v)=>setText(id,v),last=records[records.length-1];put('historyTotalRecords',records.length);const events=records.map(r=>({r,flags:recordFlags(r)})).filter(x=>x.flags.length);put('historyRiskCount',events.length);put('historyScenario',last?String(last.scenario||'normal').replaceAll('+',' + '):'—');put('historyLastUpdate',last?.time?new Date(last.time).toLocaleTimeString('zh-TW'):'—');put('historySummary',records.length?`${pdgDataMode==='cloud'?'目前載入的雲端資料流':'本機模擬工作階段'}共 ${records.length} 筆合成紀錄，整理出 ${events.length} 筆至少觸發一項規則的事件。${pdgDataMode==='cloud'?'資料來自 Firebase shared/records，最多保留最近 300 筆。':'本機紀錄與雲端紀錄分開保存。'}`:'目前此資料來源尚無紀錄。');
  const trend=$('historyTrendSummary');if(trend){if(records.length<2)trend.textContent='至少需要兩筆資料才能計算首末變化。';else{const a=records[0],b=last,delta=k=>a[k]==null||b[k]==null?'—':`${Number(b[k])-Number(a[k])>0?'+':''}${(Number(b[k])-Number(a[k])).toFixed(1)}`;trend.textContent=`首末筆變化：HR ${delta('hr')} bpm · SBP ${delta('sys')} mmHg · Temperature ${delta('temp')} °C · Turbidity ${delta('turb')} · Net UF ${delta('uf')} mL。趨勢需搭配完整紀錄與臨床背景解讀。`}}
  const dataBody=$('historyDataRows');if(dataBody){const recent=records.slice(-30).reverse();dataBody.innerHTML=recent.length?recent.map(r=>`<tr><td>${r.time?new Date(r.time).toLocaleTimeString('zh-TW'):'—'}</td><td>${r.scenario||'normal'}</td><td>${r.hr??'—'}</td><td>${r.sys==null||r.dia==null?'—':r.sys+'/'+r.dia}</td><td>${r.temp??'—'}</td><td>${r.spo2??'—'}</td><td>${r.turb??'—'}</td><td>${r.fillVolume??'—'}</td><td>${r.drainVolume??'—'}</td><td>${r.uf??'—'}</td></tr>`).join(''):'<tr><td colspan="10">等待模擬資料</td></tr>'}
  const eventBody=$('historyEventRows');if(eventBody)eventBody.innerHTML=events.length?events.slice(-30).reverse().map(x=>`<tr><td>${x.r.time?new Date(x.r.time).toLocaleTimeString('zh-TW'):'—'}</td><td>${x.r.scenario||'normal'}</td><td>${x.flags.join(' · ')}</td></tr>`).join(''):'<tr><td colspan="3">目前沒有觸發本原型事件規則的紀錄。</td></tr>';
@@ -1002,11 +1086,11 @@ function updateEducationInsights(raw){const d=applyAIQuality(raw||current||state
 
 function applyFiltrationScenario(){const key=$('filtrationScenario')?.value||'normalDrainage',map={normalDrainage:[],reducedDrainage:['drainage'],negativeUF:['negative'],progressiveUFDecline:['uf'],drainageInterruption:['drainage','negative']};document.querySelectorAll('.complication').forEach(x=>x.checked=(map[key]||[]).includes(x.value));activePresetKey='';if($('presetSelect'))$('presetSelect').value='';state.n=0;renderComplicationNotesForSelection();const d=applyAIQuality(scenarioData());updateUI(d);setText('scenarioNote','Filtration scenario applied: '+$('filtrationScenario').selectedOptions[0].textContent+'。此為合成資料情境。');}
 
-function analyzeCurrentData(){const raw=state.records.length?state.records[state.records.length-1]:current||{...state.base};updateAIOverview(raw);const d=applyAIQuality(raw);ruleAnalyzeLocal(d);renderAdvancedAI(d);const status=$('ruleAiStatus');if(status)status.textContent='分析完成 · '+new Date().toLocaleTimeString('zh-TW')+' · Local rule engine';}
-function downloadJSON(){if(!state.records.length){alert('請先開始模擬，產生資料後再匯出。');return}const payload={schema_version:'1.3',exported_at:new Date().toISOString(),project:'PD Guardian',source:'browser_synthetic_simulation',device_status_simulation:getDeviceHealthState(),records:state.records};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pd_guardian_session.json';a.click();URL.revokeObjectURL(url)}
-function tick(){const d=scenarioData();state.n++;state.records.push(d);uploadFirebaseRecord(d);updateUI(d);ruleAnalyzeLocal(d);const r=document.createElement('tr');r.innerHTML=`<td style="padding:9px;border-top:1px solid #eef2f3">${new Date(d.time).toLocaleTimeString()}</td><td>${d.hr??'—'}</td><td>${d.sys===null||d.dia===null?'—':d.sys+'/'+d.dia}</td><td>${d.temp??'—'}</td><td>${d.turb??'—'}</td><td>${d.uf??'—'}</td><td>${d.scenario}</td>`;if(state.records.length===1)$('log').innerHTML='';$('log').prepend(r);while($('log').children.length>30)$('log').lastElementChild.remove();setText('recordCount',state.records.length+' records');setText('historySummary',`本次瀏覽器工作階段已產生 ${state.records.length} 筆合成資料。`);renderHistoryDashboard()}
+function analyzeCurrentData(){const raw=state.records.length?state.records[state.records.length-1]:current||{...state.base};updateAIOverview(raw);const d=applyAIQuality(raw);ruleAnalyzeLocal(d);renderAdvancedAI(d);const status=$('ruleAiStatus');if(status)status.textContent='分析完成 · '+new Date().toLocaleTimeString('zh-TW')+' · '+(pdgDataMode==='cloud'?'Cloud':'Local')+' rule engine';}
+function downloadJSON(){if(!state.records.length){alert('請先開始模擬，產生資料後再匯出。');return}const payload={schema_version:'1.3',exported_at:new Date().toISOString(),project:'PD Guardian',source:pdgDataMode==='cloud'?'firebase_shared_stream':'browser_synthetic_simulation',data_mode:pdgDataMode,device_status_simulation:getDeviceHealthState(),records:state.records};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=pdgDataMode==='cloud'?'pd_guardian_cloud_session.json':'pd_guardian_session.json';a.click();URL.revokeObjectURL(url)}
+function tick(){const d=scenarioData();state.n++;pdgLocalRecords.push(d);uploadFirebaseRecord(d);if(pdgDataMode==='local'){state.records=pdgLocalRecords;updateUI(d);ruleAnalyzeLocal(d);const r=document.createElement('tr');r.innerHTML=`<td style="padding:9px;border-top:1px solid #eef2f3">${new Date(d.time).toLocaleTimeString()}</td><td>${d.hr??'—'}</td><td>${d.sys===null||d.dia===null?'—':d.sys+'/'+d.dia}</td><td>${d.temp??'—'}</td><td>${d.turb??'—'}</td><td>${d.uf??'—'}</td><td>${d.scenario}</td>`;if(state.records.length===1)$('log').innerHTML='';$('log').prepend(r);while($('log').children.length>30)$('log').lastElementChild.remove();setText('recordCount',state.records.length+' records');renderHistoryDashboard();}updateDataModeUI()}
 function toggleSimulation(){if(state.running){clearInterval(state.timer);state.timer=null;state.running=false;$('startBtn').textContent='▶ Resume'}else{if(!state.records.length)tick();state.running=true;$('startBtn').textContent='Ⅱ Pause';state.timer=setInterval(tick,Number($('speed').value))}updatePatientScene(current);setText('monitorClock',state.running?'● LIVE SIMULATION':'MONITOR STANDBY')}
-function resetSimulation(){activePresetKey='';if($('presetSelect'))$('presetSelect').value='';document.querySelectorAll('.complication').forEach(x=>x.checked=false);renderComplicationNotesForSelection();clearInterval(state.timer);state.timer=null;state.running=false;state.records=[];state.n=0;current={...state.base};$('startBtn').textContent='▶ Start';$('log').innerHTML='<tr><td colspan="7" class="empty">按下 Start 開始模擬</td></tr>';setText('recordCount','0 records');setText('historySummary','目前尚無模擬紀錄。');updateUI({...state.base,note:'正常情境：觀察日常數值波動與趨勢。'});renderHistoryDashboard()}
+function resetSimulation(){activePresetKey='';if($('presetSelect'))$('presetSelect').value='';document.querySelectorAll('.complication').forEach(x=>x.checked=false);renderComplicationNotesForSelection();clearInterval(state.timer);state.timer=null;state.running=false;pdgLocalRecords=[];if(pdgDataMode==='local')state.records=pdgLocalRecords;state.n=0;current={...state.base};$('startBtn').textContent='▶ Start';$('log').innerHTML='<tr><td colspan="7" class="empty">按下 Start 開始模擬</td></tr>';setText('recordCount','0 records');setText('historySummary','目前尚無模擬紀錄。');if(pdgDataMode==='local')updateUI({...state.base,note:'正常情境：觀察日常數值波動與趨勢。'});renderHistoryDashboard();renderActiveLog();updateDataModeUI()}
 $('speed').addEventListener('change',()=>{if(state.running){clearInterval(state.timer);state.timer=setInterval(tick,Number($('speed').value))}});
 document.querySelectorAll('.complication').forEach(x=>x.addEventListener('change',()=>{state.n=0;activePresetKey='';if($('presetSelect'))$('presetSelect').value='';renderComplicationNotesForSelection();if(!state.running)updateUI(scenarioData())}));$('presetSelect').addEventListener('change',e=>{const key=e.target.value;if(key){applyPreset(key);if(!state.running)updateUI(scenarioData())}});
 function downloadCSV(){if(!state.records.length){alert('請先開始模擬，產生資料後再匯出。');return}const keys=['time','scenario','hr','spo2','sys','dia','temp','weight','turb','uf','fillVolume','drainVolume','appearance'],lines=[keys.join(','),...state.records.map(r=>keys.map(k=>r[k]??'').join(','))],blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pd_guardian_simulation.csv';a.click();URL.revokeObjectURL(url)}
@@ -1042,7 +1126,7 @@ function drawBPTrace(){
 function ecgFrame(now){resizeECG();resizeBPTrace();const step=1000/ecg.rate;let n=Math.floor((now-ecg.lastSample)/step);n=Math.min(n,Math.ceil(ecg.rate*.25));for(let i=0;i<n;i++){ecg.phase+=step/ecg.rr;if(ecg.phase>=1){ecg.phase-=1;if(current.hr!==null)ecg.rr=60000/clamp(current.hr,35,180)}ecg.buffer.push(current.hr===null?null:beat(ecg.phase));const sys=current.sys??120,dia=current.dia??78;const pulsePhase=(ecg.phase+0.68)%1;bpTrace.buffer.push(arterialPulseAtPhase(pulsePhase,sys,dia));if(ecg.buffer.length>WAVE_SAMPLES)ecg.buffer.shift();if(bpTrace.buffer.length>WAVE_SAMPLES)bpTrace.buffer.shift()}ecg.lastSample+=n*step;drawECG();drawBPTrace();ecg.raf=requestAnimationFrame(ecgFrame)}
 function drawECG(){const c=ecg.canvas,x=ecg.ctx,w=c.width,h=c.height;x.clearRect(0,0,w,h);x.fillStyle='#081820';x.fillRect(0,0,w,h);x.strokeStyle='#17343b';x.lineWidth=1;for(let a=0;a<=w;a+=Math.max(12,w/50)){x.beginPath();x.moveTo(a,0);x.lineTo(a,h);x.stroke()}for(let a=0;a<=h;a+=Math.max(12,h/8)){x.beginPath();x.moveTo(0,a);x.lineTo(w,a);x.stroke()}if(current.hr===null){x.fillStyle='#f0c36b';x.font=`${Math.max(12,h*.09)}px Arial`;x.fillText('ECG / HR SIGNAL UNAVAILABLE',12,h/2)}else{x.beginPath();x.strokeStyle='#55e6a5';x.lineWidth=Math.max(1.5,w/500);x.lineJoin='round';x.lineCap='round';const samples=ecg.buffer,denom=Math.max(1,samples.length-1);for(let a=0;a<w;a++){const idx=Math.round(a/w*denom),v=samples[idx]??0,y=h*.48-v*h*.28;if(a===0)x.moveTo(a,y);else x.lineTo(a,y)}x.stroke()}x.fillStyle='#d7f5ef';x.font=`bold ${Math.max(16,h*.14)}px Arial`;x.fillText(current.hr===null?'--':String(current.hr),w-88,h*.30);x.fillStyle='#8fcdb3';x.font=`${Math.max(10,h*.07)}px Arial`;x.fillText('HR',w-88,h*.39);x.fillStyle='#54c9ef';x.font=`bold ${Math.max(15,h*.12)}px Arial`;x.fillText(current.spo2===null?'--':String(current.spo2),w-88,h*.77);x.font=`${Math.max(10,h*.07)}px Arial`;x.fillText('SpO₂',w-88,h*.86)}
 window.addEventListener('resize',()=>{resizeECG();resizeBPTrace()});
-function startApp(){initFirebaseCloud();renderComplicationNotesForSelection();renderClinicalInsight([]);const initial={...state.base,fillVolume:2000,drainVolume:2200,note:'正常情境：觀察日常數值波動與趨勢。'};updateUI(initial);ruleAnalyzeLocal(initial);renderHistoryDashboard();document.querySelectorAll('.device-health-select').forEach(el=>el.addEventListener('change',()=>{updateAIOverview(current);ruleAnalyzeLocal(applyAIQuality(current));}));initECG()}startApp();
+function startApp(){initFirebaseCloud();renderComplicationNotesForSelection();renderClinicalInsight([]);const initial={...state.base,fillVolume:2000,drainVolume:2200,note:'正常情境：觀察日常數值波動與趨勢。'};updateUI(initial);ruleAnalyzeLocal(initial);renderHistoryDashboard();document.querySelectorAll('.device-health-select').forEach(el=>el.addEventListener('change',()=>{updateAIOverview(current);ruleAnalyzeLocal(applyAIQuality(current));}));initECG();updateDataModeUI();setInterval(updateCloudFreshness,1000)}startApp();
 </script>
 </body>
 </html>
