@@ -107,6 +107,72 @@ body{font-size:14px}
 
 @media(max-width:700px){.nav button{font-size:13px}.hero p{font-size:12px}.alert p{font-size:11px}}
 
+
+/* AI Analysis redesign: detailed clinical dashboard */
+.ai-hero{background:linear-gradient(115deg,#103847,#126a6c);color:#fff;border-radius:18px;padding:25px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:var(--shadow)}
+.ai-hero .tag{font-size:10px;letter-spacing:1.5px;color:#a8d9d2;font-weight:800}.ai-hero h2{font-size:23px;margin:9px 0 7px}.ai-hero p{max-width:780px;margin:0;color:#c6dadd;font-size:12px;line-height:1.75}.ai-hero-status{min-width:145px;border:1px solid #ffffff35;background:#ffffff12;border-radius:12px;padding:12px 14px;font-size:10px;font-weight:800;letter-spacing:.8px}.ai-hero-status small{display:block;color:#c6dadd;font-size:10px;font-weight:500;letter-spacing:0;margin-top:7px}.ai-live-dot,.ai-pending-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#53c69b;margin-right:7px;box-shadow:0 0 0 4px #53c69b22}.ai-pending-dot{background:#d69a3b;box-shadow:0 0 0 4px #d69a3b22}
+.ai-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 17px;margin-top:14px}.ai-toolbar strong,.ai-toolbar small{display:block}.ai-toolbar strong{font-size:13px}.ai-toolbar small{font-size:10px;color:var(--muted);margin-top:4px}.ai-toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}.ai-toolbar-actions button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 13px;font-size:11px;color:var(--ink);font-weight:700}.ai-toolbar-actions .primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ai-section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:27px 0 13px}.ai-section-title>div{position:relative;padding-left:42px}.ai-section-title>div>span{position:absolute;left:0;top:0;color:var(--teal);font-size:12px;font-weight:800;background:#e5f3f0;border-radius:8px;padding:7px}.ai-section-title h3{font-size:16px;margin:0 0 4px}.ai-section-title p{font-size:10px;color:var(--muted);margin:0;line-height:1.5}.ai-section-meta{font-size:9px;color:#71818d;letter-spacing:.8px;font-weight:800;white-space:nowrap}
+.ai-vitals-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ai-data-card,.ai-pd-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 16px;min-width:0;box-shadow:0 3px 12px #17394a05}.ai-card-head,.ai-pd-top{display:flex;align-items:center;gap:9px}.ai-symbol,.ai-pd-icon{width:32px;height:32px;display:grid;place-items:center;background:#edf6f5;color:var(--teal);border-radius:9px;font-size:17px;flex:none}.ai-card-name{font-size:11px;font-weight:800;flex:1}.ai-card-name small,.ai-pd-card h4 small{display:block;font-size:9px;font-weight:500;color:var(--muted);margin-top:3px}.ai-status{font-size:9px;font-weight:800;padding:4px 7px;border-radius:20px;background:#edf6f1;color:#32805d;white-space:nowrap}.ai-status.warn{background:#fff5e5;color:#a66a12}.ai-status.danger{background:#fff0ef;color:#bf4545}.ai-status.neutral{background:#eef1f3;color:#687984}.ai-reading{font-size:27px;letter-spacing:-.7px;font-weight:800;margin:13px 0 9px;color:var(--ink)}.ai-reading small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}.ai-range{border-top:1px solid #edf1f2;padding-top:9px;display:flex;justify-content:space-between;gap:8px;font-size:9px;color:var(--muted)}.ai-range b{color:#526974;text-align:right}.ai-source{font-size:9px;color:#91a0a8;margin-top:9px;line-height:1.5}.ai-data-card.state-warn,.ai-pd-card.state-warn{border-color:#e6c98f;background:linear-gradient(180deg,#fffdfa,#fff)}.ai-data-card.state-danger,.ai-pd-card.state-danger{border-color:#e4a7a3;background:linear-gradient(180deg,#fffafa,#fff)}.ai-data-card.state-neutral,.ai-pd-card.state-neutral{border-color:#d8e0e4;background:#f8fafb}.ai-data-card.state-warn .ai-reading,.ai-pd-card.state-warn .ai-reading{color:#a66a12}.ai-data-card.state-danger .ai-reading,.ai-pd-card.state-danger .ai-reading{color:#bf4545}.ai-footnote{font-size:9px;color:#82919a;line-height:1.7;margin-top:9px}
+.ai-pd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ai-pd-card h4{font-size:12px;margin:11px 0 0}.ai-pd-icon{width:38px;height:38px;font-size:20px}.ai-turb-meter{height:9px;background:#edf1f2;border-radius:20px;overflow:hidden;margin:12px 0 8px}.ai-turb-meter>div{height:100%;width:0;background:#48a58b;border-radius:20px;transition:width .3s,background .3s}.ai-description{font-size:10px;color:var(--muted);line-height:1.6;min-height:30px;margin:9px 0 0}.ai-appearance-row{display:flex;align-items:center;gap:13px;margin:12px 0;min-height:66px}.ai-effluent-vial{height:62px;width:39px;border:2px solid #aabcc1;border-radius:7px 7px 10px 10px;position:relative;overflow:hidden;background:#ffffff;flex:none}.ai-effluent-vial:before{content:"";position:absolute;top:-3px;left:10px;width:15px;height:6px;border:2px solid #aabcc1;border-bottom:0;border-radius:4px 4px 0 0}.ai-effluent-vial span{position:absolute;bottom:2px;left:2px;right:2px;height:70%;border-radius:2px 2px 6px 6px;background:rgba(112,193,171,.35);transition:background .3s}.ai-appearance-value{font-size:18px;font-weight:800}.ai-uf-flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:13px 0 5px;font-size:9px;color:var(--muted)}.ai-uf-flow b{font-size:11px;color:#405a66}.ai-uf-flow i{font-style:normal;color:var(--teal)}.ai-notice{margin-top:12px;padding:12px 14px;border:1px solid #efd7a9;background:#fff8eb;border-radius:10px;color:#805b21;font-size:10px;line-height:1.7}.ai-notice strong{color:#765015}
+.ai-hardware-layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:13px}.ai-hardware-main,.ai-hardware-side{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.ai-device-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ai-device{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid #e8eef0;border-radius:10px;min-width:0}.ai-device-icon{width:31px;height:31px;border-radius:9px;background:#edf6f5;display:grid;place-items:center;color:var(--teal);flex:none}.ai-device>div{min-width:0;flex:1}.ai-device b,.ai-device small,.ai-device em{display:block}.ai-device b{font-size:10px}.ai-device small{font-size:9px;color:var(--muted);margin-top:3px}.ai-device em{font-style:normal;font-size:8px;color:#32805d;margin-top:4px}.ai-device .ai-device-led{width:7px;height:7px;border-radius:50%;background:#52b98d;flex:none}.ai-device .ai-device-led.pending{background:#d69a3b}.ai-device.device-warning{border-color:#e4a7a3;background:#fffafa}.ai-device.device-warning em{color:#bf4545}.ai-device.device-warning .ai-device-led{background:#bf4545}.ai-flow-diagram{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:17px;padding:15px 8px;background:#f6f9fa;border-radius:11px}.ai-flow-node{min-width:0;flex:1;text-align:center;padding:11px 7px;border:1px solid #dce8e9;border-radius:9px;background:#fff}.ai-flow-node b,.ai-flow-node small{display:block}.ai-flow-node b{font-size:10px}.ai-flow-node small{font-size:8px;color:var(--muted);line-height:1.5;margin-top:4px}.ai-flow-node.esp{background:#eaf5f2;border-color:#a9d5c9}.ai-esp-chip{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1px;color:#087f83;background:#d6eee7;border-radius:5px;padding:3px 8px;margin-bottom:5px}.ai-flow-arrow{color:#68a39a;font-size:17px;font-weight:800}.ai-architecture-caption{font-size:9px;color:#87969e;line-height:1.6;margin-top:9px}.ai-hardware-side h4{font-size:12px;margin:0 0 10px}.ai-controller-visual{height:90px;border-radius:10px;background:linear-gradient(135deg,#163d4a,#286a70);display:grid;place-items:center}.ai-esp-board{width:150px;height:55px;border:2px solid #b5d7c8;border-radius:7px;background:#24565b;color:#e7f5ed;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 4px #ffffff12}.ai-esp-board span{font-size:16px;font-weight:900;letter-spacing:2px}.ai-esp-board small{font-size:8px;color:#c2ded4}.ai-hardware-side dl{margin:11px 0}.ai-hardware-side dl div{display:flex;justify-content:space-between;gap:9px;padding:7px 0;border-bottom:1px solid #edf1f2;font-size:9px}.ai-hardware-side dt{color:var(--muted)}.ai-hardware-side dd{margin:0;text-align:right;font-weight:700}.ai-connection-state,.ai-model-state{display:flex;align-items:center;gap:8px;padding:10px;background:#fff8eb;border-radius:9px}.ai-connection-state b,.ai-connection-state small,.ai-model-state b,.ai-model-state small{display:block}.ai-connection-state b,.ai-model-state b{font-size:9px}.ai-connection-state small,.ai-model-state small{font-size:8px;color:var(--muted);margin-top:3px}
+.ai-analysis-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr);gap:12px}.ai-analysis-primary{padding:17px}.ai-analysis-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.ai-kicker{font-size:8px;color:var(--teal);letter-spacing:1px;font-weight:900}.ai-analysis-heading h4{font-size:15px;margin:5px 0}.ai-analysis-badge{font-size:8px;font-weight:900;letter-spacing:.8px;padding:6px 8px;background:#eaf5f2;color:#287c71;border-radius:6px}.ai-analysis-primary>p{font-size:11px;line-height:1.7;color:#5f727c}.ai-flag-list{font-size:10px;line-height:1.8;padding-left:18px;color:#8b5b1c}.ai-flag-list:empty{display:none}.ai-analysis-output{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:10px;line-height:1.7;color:#536873}.ai-analysis-side{padding:17px}.ai-analysis-side h4{font-size:12px;margin:0 0 12px}.ai-analysis-side ol{padding-left:18px;margin:0;display:grid;gap:10px}.ai-analysis-side li{font-size:10px}.ai-analysis-side li small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.ai-model-state{margin-top:15px}
+.ai-diagnostics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ai-diagnostic-card{padding:13px 14px;background:#fff;border:1px solid var(--line);border-radius:10px}.ai-diagnostic-card span,.ai-diagnostic-card b,.ai-diagnostic-card small{display:block}.ai-diagnostic-card span{font-size:9px;color:var(--muted)}.ai-diagnostic-card b{font-size:12px;margin:7px 0 4px}.ai-diagnostic-card small{font-size:9px;color:#87969e;line-height:1.5}.good{color:#32805d}.pending-text{color:#a66a12}.ai-trend-card{padding:15px}.ai-trend-card>div:first-child{font-size:10px;color:#637680;line-height:1.7}.ai-trend-table-wrap{overflow:auto;margin-top:10px}.ai-trend-table{width:100%;border-collapse:collapse;font-size:9px;min-width:450px}.ai-trend-table th,.ai-trend-table td{text-align:left;padding:9px;border-bottom:1px solid #edf1f2}.ai-trend-table th{color:#81919a;font-weight:700}.ai-modules-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.ai-modules-grid .card{padding:14px}.ai-modules-grid b{display:block;font-size:10px}.ai-module-state{display:inline-block;font-size:8px;font-weight:800;margin:8px 0 4px}.ai-modules-grid p{font-size:9px;color:var(--muted);line-height:1.6;margin:4px 0 0}
+@media(max-width:1100px){.ai-vitals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-hardware-layout{grid-template-columns:1fr 230px}}
+@media(max-width:760px){.ai-hero,.ai-toolbar{align-items:flex-start;flex-direction:column}.ai-hero-status{width:100%}.ai-toolbar-actions{width:100%}.ai-pd-grid{grid-template-columns:1fr}.ai-hardware-layout,.ai-analysis-grid{grid-template-columns:1fr}.ai-flow-diagram{flex-direction:column}.ai-flow-node{width:100%}.ai-flow-arrow{transform:rotate(90deg)}.ai-diagnostics-grid,.ai-modules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-section-title{align-items:flex-start}.ai-section-meta{display:none}}
+@media(max-width:480px){.ai-vitals-grid,.ai-device-grid,.ai-diagnostics-grid,.ai-modules-grid{grid-template-columns:1fr}.ai-toolbar-actions button{flex:1}.ai-reading{font-size:24px}}
+/* AI Analysis readability pass */
+#ai .ai-hero .tag{font-size:11px}
+#ai .ai-hero h2{font-size:26px}
+#ai .ai-hero p{font-size:14px}
+#ai .ai-hero-status{font-size:11px}
+#ai .ai-hero-status small{font-size:11px}
+#ai .ai-toolbar strong{font-size:15px}
+#ai .ai-toolbar small{font-size:12px}
+#ai .ai-toolbar-actions button{font-size:13px}
+#ai .ai-section-title h3{font-size:18px}
+#ai .ai-section-title p{font-size:12px}
+#ai .ai-section-meta{font-size:10px}
+#ai .ai-card-name{font-size:13px}
+#ai .ai-card-name small,#ai .ai-pd-card h4 small{font-size:11px}
+#ai .ai-status{font-size:10px}
+#ai .ai-reading{font-size:30px}
+#ai .ai-reading small{font-size:13px}
+#ai .ai-range{font-size:11px}
+#ai .ai-source{font-size:11px}
+#ai .ai-footnote{font-size:11px}
+#ai .ai-pd-card h4{font-size:14px}
+#ai .ai-description{font-size:12px}
+#ai .ai-uf-flow{font-size:11px}
+#ai .ai-uf-flow b{font-size:13px}
+#ai .ai-notice{font-size:12px}
+#ai .ai-device b{font-size:12px}
+#ai .ai-device small{font-size:11px}
+#ai .ai-device em{font-size:10px;line-height:1.45}
+#ai .ai-flow-node b{font-size:12px}
+#ai .ai-flow-node small{font-size:10px}
+#ai .ai-architecture-caption{font-size:11px}
+#ai .ai-hardware-side h4{font-size:14px}
+#ai .ai-hardware-side dl div{font-size:11px}
+#ai .ai-connection-state b,#ai .ai-model-state b{font-size:11px}
+#ai .ai-connection-state small,#ai .ai-model-state small{font-size:10px}
+#ai .ai-analysis-primary>p{font-size:13px}
+#ai .ai-flag-list{font-size:12px}
+#ai .ai-analysis-output{font-size:12px}
+#ai .ai-analysis-side h4{font-size:14px}
+#ai .ai-analysis-side li{font-size:12px}
+#ai .ai-analysis-side li small{font-size:11px}
+#ai .ai-diagnostic-card span{font-size:11px}
+#ai .ai-diagnostic-card b{font-size:14px}
+#ai .ai-diagnostic-card small{font-size:11px}
+#ai .ai-trend-card>div:first-child{font-size:12px}
+#ai .ai-trend-table{font-size:11px}
+#ai .ai-modules-grid b{font-size:12px}
+#ai .ai-module-state{font-size:10px}
+#ai .ai-modules-grid p{font-size:11px}
+@media(max-width:480px){#ai .ai-reading{font-size:27px}}
+
+
 </style>
 </head>
 <body>
@@ -272,24 +338,72 @@ body{font-size:14px}
   </section>
 
   <section class="page" id="ai">
-    <div class="hero"><div class="hero-copy"><div class="tag">AI INTELLIGENCE</div><h2>From signals to understandable insights.</h2><p>依據最新模擬數值提供規則式分析、趨勢摘要與照護提醒；本頁目前使用透明規則，尚非訓練完成的機器學習模型。</p></div></div>
-    <div class="sim-controls" style="margin-top:14px"><button class="primary" onclick="analyzeCurrentData()">✳ Analyze Current Data</button><button onclick="showPage('monitor')">↗ Live Monitoring</button><span style="align-self:center;color:var(--muted);font-size:11px">可先啟動 Simulation，再執行分析</span></div>
-    <div class="section-head"><h3>Latest Vital Snapshot</h3><span id="aiSnapshotTime">Waiting for data</span></div>
-    <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr))" id="aiSnapshotCards">
-      <div class="card"><div class="metric-top">Heart Rate</div><div class="metric-value" id="aiHR">— <span class="metric-unit">bpm</span></div><div class="metric-foot" id="aiHRStatus">No data</div></div>
-      <div class="card"><div class="metric-top">Blood Pressure</div><div class="metric-value" id="aiBP">— <span class="metric-unit">mmHg</span></div><div class="metric-foot" id="aiBPStatus">No data</div></div>
-      <div class="card"><div class="metric-top">Temperature</div><div class="metric-value" id="aiTemp">— <span class="metric-unit">°C</span></div><div class="metric-foot" id="aiTempStatus">No data</div></div>
-      <div class="card"><div class="metric-top">SpO₂</div><div class="metric-value" id="aiSpO2">— <span class="metric-unit">%</span></div><div class="metric-foot" id="aiSpO2Status">No data</div></div>
+    <div class="ai-hero">
+      <div><div class="tag">PATIENT INTELLIGENCE CENTER · AIoT</div><h2>Patient Data & Clinical Intelligence</h2><p>整合患者生命徵象、腹膜透析指標、IoT 感測設備與可解釋規則分析。所有目前顯示的設備狀態與患者數值均為瀏覽器模擬資料，並非真實硬體連線。</p></div>
+      <div class="ai-hero-status"><span class="ai-live-dot"></span><span>SIMULATION DATA</span><small id="aiSnapshotTime">等待資料</small></div>
     </div>
-    <div class="section-head"><h3>Rule-based Simulation Insight</h3><span>Explainable rule flags</span></div>
-    <div class="card" style="padding:16px;margin-bottom:14px"><div id="ruleAiStatus" style="font-weight:800;color:#317d73;margin-bottom:8px">等待分析</div><div id="ruleAiSummary" style="line-height:1.7">請啟動模擬或按 Analyze Current Data，系統將分析最新數值並列出規則提示。</div><ul id="ruleAiFlags" style="margin:8px 0;padding-left:20px;line-height:1.75"></ul><div class="notice" style="margin-top:10px">此為示範規則，不是機器學習模型、診斷或治療建議。若為真實患者且透析液混濁，請立即聯絡 PD 照護團隊，不可等待 AI 判讀。</div></div>
-    <div class="section-head"><h3>Trend Comparison</h3><span id="aiTrendCount">0 records</span></div>
-    <div class="card" style="margin-bottom:14px"><div id="aiTrendSummary" style="line-height:1.7;color:var(--muted)">累積至少兩筆模擬資料後，分析按鈕會提供首末筆變化摘要。</div></div>
-    <div class="section-head"><h3>AI Modules</h3><span>Readiness</span></div><div class="modules">
-      <div class="card module"><div class="module-icon">▧</div><div><h4>Effluent Image Classification</h4><p><b>Not trained.</b> 影像分類介面規劃中；尚未訓練或驗證 CNN，不提供診斷。</p></div></div>
-      <div class="card module"><div class="module-icon">⌁</div><div><h4>Trend Anomaly Detection</h4><p><b>Rule engine active.</b> 目前執行可解釋規則提示；統計／ML 模型需標註資料與驗證。</p></div></div>
-      <div class="card module"><div class="module-icon">✳</div><div><h4>Patient-friendly Explanation</h4><p><b>Prototype active.</b> 根據旗標產生簡明提示，不能取代醫療團隊評估。</p></div></div>
-    </div><div class="notice">本機規則分析可在無網路下運作。API 與 Firebase 串接需依 README 設定服務與憑證；本版未連接真實醫療設備。</div>
+
+    <div class="ai-toolbar">
+      <div><strong>Patient overview</strong><small>Patient ID: PD-001 · Synthetic patient · 即時模擬資料</small></div>
+      <div class="ai-toolbar-actions"><button class="primary" onclick="analyzeCurrentData()">✳ Analyze Current Data</button><button onclick="showPage('monitor')">↗ 前往 Live Monitoring</button></div>
+    </div>
+
+    <div class="ai-section-title"><div><span>01</span><h3>Patient Vital Signs</h3><p>患者生命徵象｜目前數值、參考範圍、判讀狀態與資料來源</p></div><span class="ai-section-meta" id="aiVitalCount">4 個監測項目</span></div>
+    <div class="ai-vitals-grid">
+      <article class="ai-data-card" id="aiHRCard"><div class="ai-card-head"><span class="ai-symbol">♥</span><span class="ai-card-name">Heart Rate <small>心率</small></span><span class="ai-status" id="aiHRStatus">等待資料</span></div><div class="ai-reading" id="aiHR">— <small>bpm</small></div><div class="ai-range"><span>常見成人參考範圍</span><b>60–100 bpm</b></div><div class="ai-source">來源：ECG / 心率訊號 · 模擬資料</div></article>
+      <article class="ai-data-card" id="aiBPCard"><div class="ai-card-head"><span class="ai-symbol">⌁</span><span class="ai-card-name">Blood Pressure <small>血壓</small></span><span class="ai-status" id="aiBPStatus">等待資料</span></div><div class="ai-reading" id="aiBP">— <small>mmHg</small></div><div class="ai-range"><span>一般成人參考</span><b>低於 120/80</b></div><div class="ai-source">來源：BP cuff / 血壓量測 · 模擬資料</div></article>
+      <article class="ai-data-card" id="aiTempCard"><div class="ai-card-head"><span class="ai-symbol">♨</span><span class="ai-card-name">Temperature <small>體溫</small></span><span class="ai-status" id="aiTempStatus">等待資料</span></div><div class="ai-reading" id="aiTemp">— <small>°C</small></div><div class="ai-range"><span>本原型參考區間</span><b>36.0–37.4 °C</b></div><div class="ai-source">來源：Temperature sensor · 模擬資料</div></article>
+      <article class="ai-data-card" id="aiSpO2Card"><div class="ai-card-head"><span class="ai-symbol">◉</span><span class="ai-card-name">SpO₂ <small>血氧飽和度</small></span><span class="ai-status" id="aiSpO2Status">等待資料</span></div><div class="ai-reading" id="aiSpO2">— <small>%</small></div><div class="ai-range"><span>常見成人參考範圍</span><b>95–100%</b></div><div class="ai-source">來源：Pulse oximeter · 模擬資料</div></article>
+    </div>
+    <div class="ai-footnote">參考範圍僅供原型展示與一般成人衛教，實際判讀需依個人病史、醫囑、量測方式及醫療團隊設定；不可用單一門檻診斷。</div>
+
+    <div class="ai-section-title"><div><span>02</span><h3>Peritoneal Dialysis Indicators</h3><p>腹膜透析專屬指標｜以圖示、數值與顏色辨識引流液及超濾狀態</p></div><span class="ai-section-meta">PD FLUID MONITORING</span></div>
+    <div class="ai-pd-grid">
+      <article class="ai-pd-card" id="aiTurbCard"><div class="ai-pd-top"><div class="ai-pd-icon turbidity-icon">◌</div><span class="ai-status" id="aiTurbStatus">等待資料</span></div><h4>Turbidity <small>濁度</small></h4><div class="ai-reading" id="aiTurb">— <small>/ 100</small></div><div class="ai-turb-meter"><div id="aiTurbMeterFill"></div></div><div class="ai-range"><span>模擬量尺</span><b>0 清澈 → 100 高濁度</b></div><p class="ai-description" id="aiTurbDescription">等待濁度資料。</p><div class="ai-source">來源：Optical turbidity sensor · 模擬對應</div></article>
+      <article class="ai-pd-card" id="aiAppearanceCard"><div class="ai-pd-top"><div class="ai-pd-icon">🧪</div><span class="ai-status" id="aiAppearanceStatus">等待資料</span></div><h4>Effluent Appearance <small>透析液外觀</small></h4><div class="ai-appearance-row"><div class="ai-effluent-vial" id="aiEffluentVial"><span></span></div><div><div class="ai-appearance-value" id="aiAppearance">—</div><p class="ai-description" id="aiAppearanceDescription">等待外觀資料。</p></div></div><div class="ai-range"><span>視覺分類</span><b>Clear / Slightly cloudy / Cloudy</b></div><div class="ai-source">來源：Camera / Visual inspection · 模擬分類</div></article>
+      <article class="ai-pd-card" id="aiUFCard"><div class="ai-pd-top"><div class="ai-pd-icon">💧</div><span class="ai-status" id="aiUFStatus">等待資料</span></div><h4>Net UF <small>淨超濾量</small></h4><div class="ai-reading" id="aiUF">— <small>mL</small></div><div class="ai-uf-flow"><span>Fill</span><b id="aiFillVolume">未提供</b><i>→</i><span>Drain</span><b id="aiDrainVolume">未提供</b></div><div class="ai-range"><span>計算方式</span><b>Drain − Fill = Net UF</b></div><p class="ai-description" id="aiUFDescription">UF 目標需依個人處方與治療方案設定。</p><div class="ai-source">來源：Fluid / weight measurement concept · 模擬資料</div></article>
+    </div>
+    <div class="ai-notice"><strong>重要臨床提醒：</strong>透析液混濁可能是腹膜炎警訊；真實患者若發現混濁透析液，應立即依透析中心指示聯絡醫療團隊，不可等待感測器或 AI 判讀。濁度數值沒有可通用於所有患者的診斷門檻。</div>
+
+    <div class="ai-section-title"><div><span>03</span><h3>IoT Hardware & Sensor Architecture</h3><p>本系統預定硬體配置｜感測端、ESP32 中央控制器、通訊層及應用端</p></div><span class="ai-section-meta">HARDWARE INTEGRATION</span></div>
+    <div class="ai-hardware-layout">
+      <div class="ai-hardware-main">
+        <div class="ai-device-grid">
+          <div class="ai-device" id="aiDeviceECG"><span class="ai-device-icon">♥</span><div><b>ECG / Heart Rate</b><small>心電圖與心率輸入</small><em id="aiDeviceECGStatus">Ag/AgCl 一次性電極 + AD8232 ECG 訊號擷取模組</em></div><span class="ai-device-led"></span></div>
+          <div class="ai-device" id="aiDeviceBP"><span class="ai-device-icon">⌁</span><div><b>BP Cuff / Monitor</b><small>血壓量測輸入</small><em id="aiDeviceBPStatus">示波法電子血壓計 + 數位資料介面</em></div><span class="ai-device-led"></span></div>
+          <div class="ai-device" id="aiDeviceTemp"><span class="ai-device-icon">♨</span><div><b>Temperature Sensor</b><small>體溫感測</small><em id="aiDeviceTempStatus">接觸式溫度探頭（DS18B20）</em></div><span class="ai-device-led"></span></div>
+          <div class="ai-device" id="aiDeviceTurb"><span class="ai-device-icon">◌</span><div><b>Optical Turbidity Sensor</b><small>透析液光學濁度</small><em id="aiDeviceTurbStatus">LED 光源 + 光電二極體濁度感測模組</em></div><span class="ai-device-led"></span></div>
+          <div class="ai-device" id="aiDeviceCamera"><span class="ai-device-icon">▣</span><div><b>Camera Module</b><small>透析液外觀影像輸入</small><em>ESP32-CAM（OV2640）影像模組</em></div><span class="ai-device-led pending"></span></div>
+          <div class="ai-device" id="aiDeviceFluid"><span class="ai-device-icon">⚖</span><div><b>Fluid / Load Sensor</b><small>重量或流量監測概念</small><em>Load Cell 荷重元 + HX711 訊號放大器</em></div><span class="ai-device-led pending"></span></div>
+        </div>
+        <div class="ai-flow-diagram">
+          <div class="ai-flow-node sensors"><b>Sensor Layer</b><small>AD8232 · BP Monitor · Temp Probe · Optical Sensor · Camera · Load Cell</small></div><div class="ai-flow-arrow">→</div>
+          <div class="ai-flow-node esp"><span class="ai-esp-chip">ESP32</span><b>Edge Controller</b><small>讀取、時間戳、封包整理</small></div><div class="ai-flow-arrow">→</div>
+          <div class="ai-flow-node network"><b>Wi-Fi / API</b><small>無線傳輸 · REST endpoint</small></div><div class="ai-flow-arrow">→</div>
+          <div class="ai-flow-node cloud"><b>PD Guardian</b><small>Dashboard · Rules · AI</small></div>
+        </div>
+        <div class="ai-architecture-caption">本系統硬體架構：各感測器與量測設備 → ESP32 → Wi-Fi / API → PD Guardian。感測端負責擷取生理訊號、透析液光學特徵、影像與重量資料；ESP32 負責資料讀取、時間戳記與封包整理，再透過 Wi-Fi 傳送至平台。目前網頁仍以模擬資料展示，實體硬體整合完成後即可依此架構接入量測資料。</div>
+      </div>
+      <aside class="ai-hardware-side"><h4>Controller Specification</h4><div class="ai-controller-visual"><div class="ai-esp-board"><span>ESP32</span><small>Wi-Fi · BLE</small></div></div><dl><div><dt>主控制器</dt><dd>ESP32 DevKit</dd></div><div><dt>無線通訊</dt><dd>Wi-Fi / BLE</dd></div><div><dt>資料傳輸</dt><dd>JSON over HTTP</dd></div><div><dt>電源與安全</dt><dd>隔離供電及醫療電氣安全待設計</dd></div></dl><div class="ai-connection-state"><span class="ai-pending-dot"></span><div><b>Hardware implementation</b><small>ESP32 DevKit + 感測器整合待實作</small></div></div></aside>
+    </div>
+    <div class="ai-section-title"><div><span>04</span><h3>AI Clinical Analysis</h3><p>可解釋規則判讀｜列出觸發項目、趨勢與需留意的情況</p></div><span class="ai-section-meta">EXPLAINABLE ANALYSIS</span></div>
+    <div class="ai-analysis-grid">
+      <div class="ai-analysis-primary card"><div class="ai-analysis-heading"><div><span class="ai-kicker">CURRENT DATA INTERPRETATION</span><h4 id="ruleAiStatus">尚未執行分析</h4></div><span class="ai-analysis-badge">RULE ENGINE</span></div><p id="ruleAiSummary">請先啟動 Live Monitoring 的 Simulation，再按「Analyze Current Data」。系統將整理目前數值與規則提示。</p><ul id="ruleAiFlags" class="ai-flag-list"><li>等待分析資料</li></ul><div id="aiAnalysisOutput" class="ai-analysis-output">分析完成後，這裡會顯示摘要、觸發規則及後續注意事項。</div></div>
+      <div class="ai-analysis-side card"><h4>Analysis Pipeline</h4><ol><li><b>Data acquisition</b><small>取得最新模擬數值</small></li><li><b>Data quality check</b><small>檢查缺失與感測器狀態</small></li><li><b>Clinical rule evaluation</b><small>執行透明規則門檻</small></li><li><b>Insight generation</b><small>產生可讀摘要與警示</small></li></ol><div class="ai-model-state"><span class="ai-pending-dot"></span><div><b>Machine-learning model</b><small>Not trained / not clinically validated</small></div></div></div>
+    </div>
+    <div class="ai-section-title"><div><span>05</span><h3>System Diagnostics & Data Quality</h3><p>區分患者數值異常、感測器失聯及尚未建置的服務</p></div><span class="ai-section-meta">SYSTEM HEALTH</span></div>
+    <div class="ai-diagnostics-grid">
+      <div class="ai-diagnostic-card"><span>Sensor data quality</span><b id="aiDataQuality">Waiting for data</b><small id="aiDataQualityNote">尚未取得模擬紀錄</small></div>
+      <div class="ai-diagnostic-card"><span>Browser simulation</span><b class="good">Available</b><small>本機模擬資料引擎</small></div>
+      <div class="ai-diagnostic-card"><span>Backend API</span><b class="pending-text">Not connected</b><small>需啟動 FastAPI 服務並設定端點</small></div>
+      <div class="ai-diagnostic-card"><span>Firebase</span><b class="pending-text">Not configured</b><small>需填入專案設定及安全規則</small></div>
+      <div class="ai-diagnostic-card"><span>AI / ML model</span><b class="pending-text">Not trained</b><small>需標註資料、訓練與獨立驗證</small></div>
+      <div class="ai-diagnostic-card"><span>Hardware connection</span><b class="pending-text">Concept only</b><small>目前未連接實體 ESP32 或感測器</small></div>
+    </div>
+    <div class="ai-section-title"><div><span>06</span><h3>Trend Comparison & AI Modules</h3><p>歷史模擬趨勢及各分析模組建置狀態</p></div><span class="ai-section-meta" id="aiTrendCount">0 records</span></div>
+    <div class="card ai-trend-card"><div id="aiTrendSummary">累積至少兩筆模擬資料後，這裡會顯示首末筆變化摘要。</div><div class="ai-trend-table-wrap"><table class="ai-trend-table"><thead><tr><th>Metric</th><th>First</th><th>Latest</th><th>Change</th></tr></thead><tbody id="aiTrendRows"><tr><td colspan="4">等待模擬紀錄</td></tr></tbody></table></div></div>
+    <div class="ai-modules-grid"><div class="card"><b>Effluent Image Classification</b><span class="ai-module-state pending-text">Not trained</span><p>預留影像分類流程；尚未接入相機或訓練 CNN。</p></div><div class="card"><b>Trend Anomaly Detection</b><span class="ai-module-state good">Rule engine active</span><p>目前執行可解釋規則；統計或機器學習模型待資料驗證。</p></div><div class="card"><b>Patient-friendly Explanation</b><span class="ai-module-state good">Prototype active</span><p>依觸發規則產生簡明提示，不能取代醫療團隊評估。</p></div></div>
+    <div class="ai-footnote">本頁面為教育與系統展示原型。參考範圍及提示門檻並非個人化醫囑；目前患者數值仍由模擬引擎產生。本系統硬體設計以 ESP32 為核心，整合 ECG、血壓、體溫、濁度、影像及重量感測。正式臨床應用前仍須完成校正、電氣安全、資料驗證及相關法規評估。</div>
   </section>
   <section class="page" id="education">
     <div class="hero"><div class="hero-copy"><div class="tag">PATIENT EDUCATION</div><h2>Learn what to watch. Know when to ask for help.</h2><p>以患者能理解的方式呈現腹膜透析居家照護知識與異常應對。</p></div></div>
@@ -443,14 +557,33 @@ function updateUI(d){updateAIOverview(d);current={...d};
 }
 function drawChart(){const a=state.records.slice(-12);if(a.length<2)return;const v=a.map(x=>x.hr??0),mn=Math.min(...v)-5,mx=Math.max(...v)+5,p=v.map((x,i)=>[i*600/(v.length-1),160-(x-mn)/(mx-mn||1)*125]),d=p.map((x,i)=>(i?'L':'M')+x[0]+' '+x[1]).join(' ');$('linePath')?.setAttribute('d',d);$('areaPath')?.setAttribute('d',d+' L600 180 L0 180 Z')}
 function ruleAnalyzeLocal(d){const flags=[];if(d.hr!==null&&(d.hr<50||d.hr>120))flags.push('HR 超出模擬提示區間');if(d.spo2!==null&&d.spo2<92)flags.push('SpO₂ 低於 92% 模擬門檻');if(d.sys!==null&&d.dia!==null){if(d.sys>=180||d.dia>=120)flags.push('血壓達模擬危急範圍');else if(d.sys>=140||d.dia>=90)flags.push('血壓達模擬偏高範圍');else if(d.sys>=130||d.dia>=80)flags.push('血壓達模擬警示範圍');else if(d.sys<90||d.dia<60)flags.push('血壓偏低模擬提示')}if(d.temp!==null&&d.temp>=38)flags.push('體溫 ≥ 38°C 模擬提示');if(d.turb!==null&&d.turb>=55)flags.push('透析液混濁型態：真實情況請立即聯絡PD團隊');if(d.uf!==null&&d.uf<0)flags.push('合成淨超濾量為負值');else if(d.uf!==null&&d.uf<80)flags.push('合成淨超濾量偏低提示');const box=$('ruleAiFlags'),summary=$('ruleAiSummary'),status=$('ruleAiStatus');if(box){box.innerHTML='';flags.forEach(f=>{const li=document.createElement('li');li.textContent=f;box.appendChild(li)});}if(summary)summary.textContent=flags.length?`目前觸發 ${flags.length} 項規則提示。請搭配症狀、數據趨勢與量測品質解讀。`:'目前沒有觸發模擬規則；這不代表可確認病人狀況正常。';if(status)status.textContent=flags.length?'規則提示更新 · '+flags.length+' flag(s)':'未觸發規則 · 僅供模擬';}
-function updateAIOverview(d){if(!d)return;const put=(id,val)=>{const el=$(id);if(el)el.textContent=val};put('aiHR',d.hr==null?'—':`${d.hr} bpm`);put('aiBP',d.sys==null||d.dia==null?'—':`${d.sys}/${d.dia}`);put('aiTemp',d.temp==null?'—':`${Number(d.temp).toFixed(1)} °C`);put('aiSpO2',d.spo2==null?'—':`${d.spo2} %`);put('aiHRStatus',d.hr==null?'Unavailable':d.hr<50||d.hr>120?'Rule threshold crossed':'Available');put('aiBPStatus',d.sys==null||d.dia==null?'Unavailable':d.sys>=140||d.dia>=90?'Rule threshold crossed':d.sys<90||d.dia<60?'Low range flag':'Available');put('aiTempStatus',d.temp==null?'Unavailable':d.temp<35?'Low temperature flag':d.temp>=39?'High fever flag':d.temp>=38?'Fever flag':d.temp>=37.5?'Elevated flag':'Available');put('aiSpO2Status',d.spo2==null?'No signal':d.spo2<92?'Low SpO₂ flag':'Available');put('aiSnapshotTime',d.time?new Date(d.time).toLocaleTimeString('zh-TW'):'Latest simulation value');put('aiTrendCount',`${state.records.length} records`);const t=$('aiTrendSummary');if(t){if(state.records.length<2)t.textContent='累積至少兩筆模擬資料後，按 Analyze Current Data 可查看首末筆變化摘要。';else{const a=state.records[0],b=state.records[state.records.length-1],delta=(x,y)=>x==null||y==null?'—':`${Number(y)-Number(x)>0?'+':''}${Number(y)-Number(x)}`;t.textContent=`目前 ${state.records.length} 筆資料：HR ${delta(a.hr,b.hr)} bpm；SBP ${delta(a.sys,b.sys)} mmHg；DBP ${delta(a.dia,b.dia)} mmHg；體溫 ${delta(a.temp,b.temp)} °C。`;}}}
+function setAIState(cardId,statusId,level,label){const card=$(cardId),status=$(statusId);if(card)card.classList.remove('state-normal','state-warn','state-danger','state-neutral');if(card)card.classList.add('state-'+level);if(status){status.className='ai-status'+(level==='warn'?' warn':level==='danger'?' danger':level==='neutral'?' neutral':'');status.textContent=label}}
+function updateAIOverview(d){
+ if(!d)return;const put=(id,val)=>{const el=$(id);if(el)el.textContent=val};
+ const hrLevel=d.hr==null?'neutral':(d.hr<50||d.hr>120?'danger':(d.hr<60||d.hr>100?'warn':'normal'));
+ const bpLevel=d.sys==null||d.dia==null?'neutral':(d.sys>=180||d.dia>=120?'danger':(d.sys>=140||d.dia>=90||d.sys<90||d.dia<60?'warn':(d.sys>=130||d.dia>=80?'warn':'normal')));
+ const tempLevel=d.temp==null?'neutral':(d.temp<35||d.temp>=39?'danger':(d.temp>=38||d.temp>=37.5?'warn':'normal'));
+ const spoLevel=d.spo2==null?'neutral':(d.spo2<92?'danger':(d.spo2<95?'warn':'normal'));
+ const statusLabel={normal:'● 正常',warn:'◆ 注意',danger:'▲ 異常',neutral:'資料缺失'};
+ put('aiHR',d.hr==null?'— bpm':`${d.hr} bpm`);put('aiBP',d.sys==null||d.dia==null?'— mmHg':`${d.sys}/${d.dia} mmHg`);put('aiTemp',d.temp==null?'— °C':`${Number(d.temp).toFixed(1)} °C`);put('aiSpO2',d.spo2==null?'— %':`${d.spo2} %`);
+ setAIState('aiHRCard','aiHRStatus',hrLevel,statusLabel[hrLevel]);setAIState('aiBPCard','aiBPStatus',bpLevel,statusLabel[bpLevel]);setAIState('aiTempCard','aiTempStatus',tempLevel,statusLabel[tempLevel]);setAIState('aiSpO2Card','aiSpO2Status',spoLevel,statusLabel[spoLevel]);
+ const turb=d.turb==null?null:Number(d.turb),turbLevel=turb==null?'neutral':turb>=55?'danger':turb>=25?'warn':'normal';
+ put('aiTurb',turb==null?'— / 100':`${turb.toFixed(1)} / 100`);setAIState('aiTurbCard','aiTurbStatus',turbLevel,turb==null?'資料缺失':turbLevel==='danger'?'▲ 高濁度':turbLevel==='warn'?'◆ 濁度升高':'● 低濁度');
+ const meter=$('aiTurbMeterFill');if(meter){meter.style.width=(turb==null?0:Math.max(0,Math.min(100,turb)))+'%';meter.style.background=turbLevel==='danger'?'#bf4545':turbLevel==='warn'?'#d69a3b':'#48a58b'}
+ put('aiTurbDescription',turb==null?'濁度資料不可用。':turb>=55?'模擬高濁度警示；請搭配透析液外觀及臨床狀況判讀。':turb>=25?'模擬濁度升高；建議觀察變化及確認外觀。':'模擬濁度偏低；單一濁度數值不能排除感染。');
+ const cloudy=turb!=null&&turb>50,slight=turb!=null&&turb>=25&&turb<=50,appearanceLevel=turb==null?'neutral':cloudy?'danger':slight?'warn':'normal';
+ put('aiAppearance',turb==null?'Unavailable':cloudy?'Cloudy · 混濁':slight?'Slightly cloudy · 略混濁':'Clear · 清澈');put('aiAppearanceDescription',turb==null?'外觀分類資料不可用。':cloudy?'混濁外觀是重要警訊；真實患者應立即聯絡 PD 團隊。':slight?'外觀需持續觀察；若有疑慮應聯絡照護團隊。':'目前為模擬清澈外觀；清澈不代表可排除腹膜炎。');setAIState('aiAppearanceCard','aiAppearanceStatus',appearanceLevel,statusLabel[appearanceLevel]);const vial=$('aiEffluentVial');if(vial){vial.classList.toggle('cloudy',cloudy);const liquid=vial.querySelector('span');if(liquid)liquid.style.background=turb==null?'#e5eaec':cloudy?'rgba(177,116,83,.72)':slight?'rgba(202,177,117,.55)':'rgba(112,193,171,.35)'}
+ const uf=d.uf==null?null:Number(d.uf),ufLevel=uf==null?'neutral':uf<0?'danger':uf<80?'warn':'normal';put('aiUF',uf==null?'— mL':`${uf>0?'+':''}${uf} mL`);setAIState('aiUFCard','aiUFStatus',ufLevel,uf==null?'資料缺失':uf<0?'▲ 負超濾':uf<80?'◆ 偏低（原型提示）':'● 數值可用');put('aiUFDescription',uf==null?'尚無 Net UF 數據。':uf<0?'模擬負超濾量；需由醫療團隊評估原因。':uf<80?'低於本原型示範提示值 80 mL；實際目標依個人處方。':'數值達本原型示範提示值；實際目標依個人處方。');
+ put('aiFillVolume','未提供');put('aiDrainVolume','未提供');put('aiSnapshotTime',d.time?new Date(d.time).toLocaleString('zh-TW'):'最新模擬資料');put('aiTrendCount',`${state.records.length} records`);
+ const quality=$('aiDataQuality'),qualityNote=$('aiDataQualityNote');if(quality){quality.textContent=d.spo2==null?'Degraded · SpO₂ missing':'Simulation data available';quality.className=d.spo2==null?'pending-text':'good'}if(qualityNote)qualityNote.textContent=d.spo2==null?'偵測到 SpO₂ 缺失；不可將缺失值視為 0 或正常。':'目前讀取到合成生命徵象及 PD 指標，非實體感測器讀值。';
+ const device=(id,statusId,missing)=>{const el=$(id),st=$(statusId);if(el)el.classList.remove('device-warning');if(st)st.textContent=st.dataset.hardwareLabel||st.textContent};
+ device('aiDeviceECG','aiDeviceECGStatus',d.hr==null);device('aiDeviceBP','aiDeviceBPStatus',d.sys==null||d.dia==null);device('aiDeviceTemp','aiDeviceTempStatus',d.temp==null);device('aiDeviceTurb','aiDeviceTurbStatus',d.turb==null);const led=$('aiDeviceTurb')?.querySelector('.ai-device-led');if(led)led.classList.toggle('pending',d.turb==null);
+ const trend=$('aiTrendSummary'),rows=$('aiTrendRows');if(state.records.length<2){if(trend)trend.textContent='目前累積 '+state.records.length+' 筆資料；至少兩筆模擬紀錄才能比較趨勢。';if(rows)rows.innerHTML='<tr><td colspan="4">等待至少兩筆模擬紀錄</td></tr>'}else{const first=state.records[0],last=state.records[state.records.length-1],defs=[['HR','hr','bpm'],['SBP','sys','mmHg'],['DBP','dia','mmHg'],['Temperature','temp','°C'],['Turbidity','turb','/100'],['Net UF','uf','mL']];const delta=(x,y)=>x==null||y==null?'—':`${Number(y)-Number(x)>0?'+':''}${(Number(y)-Number(x)).toFixed(1)}`;if(trend)trend.textContent=`已累積 ${state.records.length} 筆模擬資料。以下比較第一筆與最新一筆紀錄；趨勢僅供原型展示。`;if(rows)rows.innerHTML=defs.map(([n,k,u])=>`<tr><td>${n}</td><td>${first[k]??'—'} ${u}</td><td>${last[k]??'—'} ${u}</td><td>${delta(first[k],last[k])} ${u}</td></tr>`).join('')}
+}
 function analyzeCurrentData(){
- const d=state.records.length?state.records[state.records.length-1]:current||{...state.base};
- updateAIOverview(d);ruleAnalyzeLocal(d);
- const status=$('ruleAiStatus'),summary=$('ruleAiSummary');
- if(status)status.textContent='分析完成 · '+new Date().toLocaleTimeString('zh-TW');
- const trend=state.records.length>=2?(()=>{const first=state.records[0],last=state.records[state.records.length-1];const delta=(a,b)=>a==null||b==null?'—':(Number(b)-Number(a)>0?'+':'')+(Number(b)-Number(a));return `趨勢摘要（${state.records.length} 筆）：HR ${delta(first.hr,last.hr)} bpm；SBP ${delta(first.sys,last.sys)} mmHg；DBP ${delta(first.dia,last.dia)} mmHg；體溫 ${delta(first.temp,last.temp)} °C。`;})():'目前資料筆數不足以建立趨勢比較，已針對最新數值執行規則分析。';
- if(summary)summary.textContent=(summary.textContent||'')+' '+trend+' 分析僅為模擬規則輸出，不能取代醫療評估。';
+ const d=state.records.length?state.records[state.records.length-1]:current||{...state.base};updateAIOverview(d);ruleAnalyzeLocal(d);
+ const status=$('ruleAiStatus'),summary=$('ruleAiSummary'),out=$('aiAnalysisOutput');const flags=[];if(d.hr!=null&&(d.hr<50||d.hr>120))flags.push('心率超出本原型提示區間');if(d.spo2!=null&&d.spo2<92)flags.push('SpO₂ 低於本原型 92% 提示值');if(d.spo2==null)flags.push('SpO₂ 感測資料缺失，不能判讀血氧狀態');if(d.sys!=null&&d.dia!=null&&(d.sys>=140||d.dia>=90||d.sys<90||d.dia<60))flags.push('血壓偏離一般參考區間，需確認量測並結合個人狀況');if(d.temp!=null&&d.temp>=38)flags.push('體溫達發燒提示範圍');if(d.turb!=null&&d.turb>50)flags.push('透析液外觀呈混濁模擬狀態：真實患者應立即聯絡 PD 團隊');if(d.uf!=null&&d.uf<0)flags.push('Net UF 為負值');else if(d.uf!=null&&d.uf<80)flags.push('Net UF 低於原型示範提示值，需依個人處方判讀');
+ if(status)status.textContent='分析完成 · '+new Date().toLocaleTimeString('zh-TW');if(summary)summary.textContent=flags.length?`本次分析辨識到 ${flags.length} 項需留意的模擬旗標。請先確認資料品質，再依症狀、治療處方與照護團隊建議判讀。`:'目前未觸發本原型設定的規則旗標；這不代表可確認患者臨床狀況正常。';if(out)out.textContent=(flags.length?'主要發現：'+flags.join('；')+'。':'目前未發現觸發規則的項目。')+' 本結果由本機規則引擎產生，並非訓練完成的 AI 模型或醫療診斷。';
 }
 function downloadJSON(){if(!state.records.length){alert('請先開始模擬，產生資料後再匯出。');return}const payload={schema_version:'1.1',exported_at:new Date().toISOString(),project:'PD Guardian',source:'browser_synthetic_simulation',records:state.records};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pd_guardian_session.json';a.click();URL.revokeObjectURL(url)}
 function tick(){const d=scenarioData();state.n++;state.records.push(d);updateUI(d);ruleAnalyzeLocal(d);const r=document.createElement('tr');r.innerHTML=`<td style="padding:9px;border-top:1px solid #eef2f3">${new Date(d.time).toLocaleTimeString()}</td><td>${d.hr??'—'}</td><td>${d.sys===null||d.dia===null?'—':d.sys+'/'+d.dia}</td><td>${d.temp??'—'}</td><td>${d.turb??'—'}</td><td>${d.uf??'—'}</td><td>${d.scenario}</td>`;if(state.records.length===1)$('log').innerHTML='';$('log').prepend(r);while($('log').children.length>30)$('log').lastElementChild.remove();setText('recordCount',state.records.length+' records');setText('historySummary',`本次瀏覽器工作階段已產生 ${state.records.length} 筆合成資料。`)}
